@@ -1038,6 +1038,64 @@ body {
   background: rgba(255, 224, 138, 0.16);
 }
 
+/* the press: what it will print, the composing stick, the case of letters */
+.m-headline {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px 8px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background: #efe6cc;
+  color: #2f2a26;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.25;
+}
+.m-headline small {
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #8a8474;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.m-headline span {
+  font-size: 13px;
+}
+.m-headline b {
+  min-height: 1.3em;
+  font-size: 23px;
+  letter-spacing: 0.06em;
+  opacity: 0.3;
+}
+.m-headline-done b {
+  opacity: 1;
+}
+.m-type-stick {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.m-type-case {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.m-type-sort,
+.m-type-gone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.m-type-gone {
+  border: 1px dashed rgba(230, 138, 128, 0.6);
+  border-radius: 10px;
+  color: rgba(230, 138, 128, 0.75);
+  text-decoration: line-through;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;

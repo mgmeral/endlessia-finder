@@ -156,6 +156,17 @@ const ITEMS: Record<string, ReactNode> = {
       <circle cx="51" cy="14" r="4.5" fill="none" stroke="#e0b354" strokeWidth="2.6" />
     </>
   ),
+  // a composing stick: a steel tray, its brass slide, two letters still standing in it
+  'item-stick': (
+    <g transform="rotate(-18 32 32)">
+      <path d="M4 20h7v20h50v10H4z" fill="#8b959b" stroke={INK} strokeWidth="1.5" />
+      <path d="M6.5 22.5h2V43H59v2.5H6.5z" fill="#d5dce0" />
+      <path d="M12 22h11v18H12zM24 22h11v18H24z" fill="#aab3b9" stroke={INK} strokeWidth="1.2" />
+      <path d="M20 36l-2.6-10-2.6 10M15.8 32.6h3.4M32 36h-4v-10h4M28 31h3.4" fill="none" stroke="#2f3639" strokeWidth="1.8" />
+      <path d="M36.5 15h9v25h-9z" fill="#e0b354" stroke={INK} strokeWidth="1.5" />
+      <circle cx="41" cy="21" r="2.6" fill="#7a5a20" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

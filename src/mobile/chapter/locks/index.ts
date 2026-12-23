@@ -9,6 +9,7 @@ import { LampPanel } from './LampPanel';
 import { MapPanel } from './MapPanel';
 import { PlacePanel } from './PlacePanel';
 import { PlatePanel } from './PlatePanel';
+import { TypePanel } from './TypePanel';
 import type { LockProps } from './useLock';
 import { ValvePanel } from './ValvePanel';
 import { WeightPanel } from './WeightPanel';
@@ -25,4 +26,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   cords: { label: 'plugCords', Panel: CordPanel },
   bells: { label: 'ringBells', Panel: BellPanel },
   plates: { label: 'setPlates', Panel: PlatePanel },
+  type: { label: 'setType', Panel: TypePanel },
 };
