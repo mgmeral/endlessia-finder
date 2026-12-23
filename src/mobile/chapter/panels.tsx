@@ -12,10 +12,10 @@ import { Glyph, Seal } from './icons';
 import { useChapter } from './useChapter';
 
 /**
- * A full-screen layer over the scene (document, keypad, chapter end); Android back closes it.
+ * A full-screen layer over the scene (document, lock, chapter end); Android back closes it.
  * Rendered into <body> so it covers the tab bar from any tab (see BottomSheet).
  */
-function Overlay({ label, onClose, children, className = '' }: { label: string; onClose: () => void; children: ReactNode; className?: string }) {
+export function Overlay({ label, onClose, children, className = '' }: { label: string; onClose: () => void; children: ReactNode; className?: string }) {
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const box = useRef<HTMLDivElement>(null);
@@ -29,13 +29,14 @@ function Overlay({ label, onClose, children, className = '' }: { label: string; 
   );
 }
 
-/** A document page (04 §8): the full text, as found. */
-export function DocumentView({ s, doc, onClose }: { s: MobileStrings; doc: string; onClose: () => void }) {
+/** A document page (04 §8): the full text, as found. `lead`: what the thing looks like, when read on the spot. */
+export function DocumentView({ s, doc, lead, onClose }: { s: MobileStrings; doc: string; lead?: string; onClose: () => void }) {
   const { chapter, authority, ct } = useChapter();
   const d = authority.content.documents.find((x) => x.id === doc);
   if (!d) return null;
   return (
     <Overlay label={ct(d.title)} onClose={onClose} className="m-paper">
+      {lead && <p className="m-doc-lead">{lead}</p>}
       <article className="m-doc">
         <h2>{ct(d.title)}</h2>
         {ct(d.body)

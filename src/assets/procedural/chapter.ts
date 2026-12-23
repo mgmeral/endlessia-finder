@@ -1,8 +1,9 @@
 import type { AssetDef, Params } from '../types';
+import { PAINTS } from './paints';
 import { h2, pen } from './pixel';
 import { eachDot, SYMBOL_IDS, type SymbolId } from './symbols';
 
-/** Wall art of the chapters (Chapter 1, the Silent Observatory, 05 §10; Chapter 2, the Archive Below). Same flat-asset contract as decor.ts. */
+/** Wall art of the chapters (Chapter 1, the Silent Observatory, 05 §10; Chapter 2, the Archive Below; Chapter 3, the Drowned Cistern). Same flat-asset contract as decor.ts. */
 
 type Pen = ReturnType<typeof pen>;
 type DrawFn = (S: Pen, p: Params, f: number) => void;
@@ -166,4 +167,68 @@ const rulesFrame = wall('rulesFrame', 18, 24, (S) => {
   }
 });
 
-export const chapterAssets: AssetDef[] = [archiveDoor, keypad, meridianSeal, plaque, symbolChart, starChart, faintMarks, inscription, vaultDoor, vaultDial, archivePlan, rulesFrame];
+// ---------------------------------------------------------------- chapter 3
+
+/** Watertight iron door: dogs round the rim, a hand wheel, and the cistern's water behind the round window. */
+const floodDoor = wall('floodDoor', 32, 40, (S) => {
+  S(0, 0, 32, 40, '#2c3a3f');
+  S(2, 2, 28, 38, '#4d646b');
+  S(3, 3, 26, 36, '#5c767e');
+  S(3, 3, 26, 1, '#7a959d');
+  for (const x of [1, 29]) for (const y of [6, 18, 30]) {
+    S(x, y, 2, 4, '#a9b4b8');
+    S(x, y + 3, 2, 1, '#69767b');
+  }
+  for (let k = 0; k < 9; k++) S(5 + k * 2 + (k > 3 ? 4 : 0) - (k > 7 ? 2 : 0), 37, 1, 1, '#9db0b6');
+  // the window: water up to the top of the glass, a few bubbles in it
+  disc(S, 16, 13, 8, '#a38140');
+  disc(S, 16, 13, 6, '#1f5a74');
+  S(12, 9, 9, 1, '#3f8aa3');
+  S(11, 11, 4, 1, '#3f8aa3');
+  S(18, 14, 4, 1, '#2f7690');
+  for (const [x, y] of [[14, 16], [18, 11], [16, 13], [13, 13]]) S(x, y, 1, 1, '#b9e3ec');
+  S(12, 8, 2, 1, '#e4f6fa');
+  // the wheel that locks it
+  disc(S, 16, 29, 6, '#a8322a');
+  disc(S, 16, 29, 4, '#5c767e');
+  S(10, 29, 13, 1, '#a8322a');
+  S(16, 23, 1, 13, '#a8322a');
+  disc(S, 16, 29, 1, '#c9a14a');
+  // it leaks a little
+  S(8, 38, 16, 2, '#3f8aa3');
+  S(24, 34, 1, 4, '#8fc3cf');
+});
+
+/** The water gauge: an enamel scale under a crust of limescale, or cleaned (`p.marks`: its painted lines from the top down, from the reveal). */
+const waterGauge = wall('waterGauge', 16, 46, (S, p) => {
+  const marks = String(p.marks ?? '').split(',').filter((c) => PAINTS[c]);
+  S(0, 0, 16, 46, '#8a6d2f');
+  S(1, 1, 14, 44, '#c9a14a');
+  S(2, 2, 12, 42, '#f3f1e6');
+  for (let y = 4; y < 43; y += 2) S(2, y, y % 4 ? 1 : 2, 1, '#4a5358');
+  if (marks.length) {
+    marks.forEach((c, k) => {
+      S(4, 4 + k * 8, 10, 6, '#5f6a6e');
+      S(5, 5 + k * 8, 8, 4, PAINTS[c]);
+    });
+    return;
+  }
+  // scale: chalky lumps over everything, dull stains where the paint is
+  S(2, 2, 12, 42, '#cbc6b4');
+  for (let k = 0; k < 90; k++) S(2 + (h2(k, 3) % 11), 2 + (h2(k, 5) % 41), 1 + (h2(k, 6) % 2), 1 + (h2(k, 8) % 2), ['#dedaca', '#b5af9b', '#e8e5d8', '#a9a38f'][h2(k, 9) % 4]);
+  for (let k = 0; k < 5; k++) S(5 + (h2(k, 11) % 3), 6 + k * 8, 5, 1, '#8f8c80');
+  for (const [x, y] of [[0, 9], [14, 20], [0, 31], [15, 38]]) S(x, y, 2, 4, '#dedaca');
+});
+
+/** What the water left on the cistern's walls: a ragged line, slime and drips below it. */
+const tideMark = wall('tideMark', 64, 42, (S, p) => {
+  const v = Number(p.v ?? 0);
+  for (let x = 0; x < 64; x++) {
+    const top = h2(x >> 2, v) % 3;
+    S(x, top, 1, 1, '#c3c6b8');
+    S(x, top + 1, 1, 41 - top, 'rgba(36,54,46,0.42)');
+    if (h2(x, v, 2) % 5 === 0) S(x, top + 1, 1, 4 + (h2(x, v, 3) % 16), 'rgba(70,104,72,0.55)');
+  }
+});
+
+export const chapterAssets: AssetDef[] = [archiveDoor, keypad, meridianSeal, plaque, symbolChart, starChart, faintMarks, inscription, vaultDoor, vaultDial, archivePlan, rulesFrame, floodDoor, waterGauge, tideMark];

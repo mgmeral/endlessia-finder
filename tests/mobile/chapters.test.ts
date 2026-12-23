@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../shared/content/chapters';
 import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { CHAPTER_002 } from '../../shared/content/chapters/chapter-002';
+import { CHAPTER_003 } from '../../shared/content/chapters/chapter-003';
 import { initialState } from '../../shared/puzzle/engine';
 import { solve } from '../../shared/puzzle/graph';
 import { LocalAuthority } from '../../src/mobile/chapter/authority';
@@ -14,11 +15,12 @@ const done = (c = CHAPTER_001) => solve(c.content, c.secrets, 0).state;
 const rows = (...states: ReturnType<typeof fresh>[]) => overview(CHAPTERS, new Map(states.map((s) => [s.chapter, s])));
 
 describe('chapter list', () => {
-  it('opens Chapter 2 only when Chapter 1 is completed', () => {
-    expect(rows(fresh(), fresh(CHAPTER_002)).map((r) => r.status)).toEqual(['new', 'locked']);
-    expect(rows({ ...fresh(), seen: ['a-seal'] }, fresh(CHAPTER_002)).map((r) => r.status)).toEqual(['active', 'locked']);
+  it('opens each chapter only when the one before it is completed', () => {
+    expect(rows(fresh(), fresh(CHAPTER_002)).map((r) => r.status)).toEqual(['new', 'locked', 'locked']);
+    expect(rows({ ...fresh(), seen: ['a-seal'] }, fresh(CHAPTER_002)).map((r) => r.status)).toEqual(['active', 'locked', 'locked']);
     const after = rows(done(), fresh(CHAPTER_002));
-    expect(after.map((r) => r.status)).toEqual(['completed', 'new']);
+    expect(after.map((r) => r.status)).toEqual(['completed', 'new', 'locked']);
+    expect(rows(done(), done(CHAPTER_002)).map((r) => r.status)).toEqual(['completed', 'completed', 'new']);
     expect(after[0].records).toEqual(['record-meridian-001']);
   });
 
@@ -26,9 +28,11 @@ describe('chapter list', () => {
     expect(chooseChapter(rows(fresh()), 'chapter-002')).toBe(CHAPTER_001); // still locked
     expect(chooseChapter(rows(done()), null)).toBe(CHAPTER_002);
     expect(chooseChapter(rows(done()), 'chapter-001')).toBe(CHAPTER_001);
-    expect(chooseChapter(rows(done(), done(CHAPTER_002)), null)).toBe(CHAPTER_002);
+    expect(chooseChapter(rows(done(), done(CHAPTER_002)), null)).toBe(CHAPTER_003);
+    expect(chooseChapter(rows(done(), done(CHAPTER_002), done(CHAPTER_003)), null)).toBe(CHAPTER_003); // all finished: the last one
     expect(nextChapter(CHAPTERS, 'chapter-001')).toBe(CHAPTER_002);
-    expect(nextChapter(CHAPTERS, 'chapter-002')).toBeUndefined();
+    expect(nextChapter(CHAPTERS, 'chapter-002')).toBe(CHAPTER_003);
+    expect(nextChapter(CHAPTERS, 'chapter-003')).toBeUndefined();
   });
 
   it('fills known values into a text and leaves the rest alone', () => {

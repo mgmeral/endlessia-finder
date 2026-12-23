@@ -1,4 +1,4 @@
-/** Every new game changes the start room, where the hidden thing lies and the code; all of them must stay fair. */
+/** Every new game changes the start room, where the hidden thing lies and the code or order; all of them must stay fair. */
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../shared/content/chapters';
 import { iidOf } from '../../shared/content/chapters/kit';
@@ -8,7 +8,7 @@ import { fillVars } from '../../src/mobile/chapter/chapters';
 const VARIANTS = Array.from({ length: 300 }, (_, i) => (i * 7919 * 104729) % 0x7fffffff);
 
 describe.each(CHAPTERS.map((c) => [c.content.id, c] as const))('%s variants', (_id, c) => {
-  const lock = c.content.puzzles.find((p) => p.type === 'numeric-lock')!.id;
+  const { id: lock, type } = c.content.puzzles.find((p) => p.type === 'numeric-lock' || p.type === 'sequence')!;
   const lockHint = c.secrets.hints[lock][2];
 
   it('variant 0 is the chapter as designed', () => {
@@ -28,12 +28,14 @@ describe.each(CHAPTERS.map((c) => [c.content.id, c] as const))('%s variants', (_
     }
   });
 
-  it('the strongest lock hint tells the code of this game', () => {
+  it('the strongest lock hint tells the code or the order of this game', () => {
     for (const n of VARIANTS.slice(0, 20)) {
       const v = c.vary(n);
       for (const lang of ['tr', 'en'] as const) {
         const text = fillVars(c.text[lang][lockHint], v.vars);
-        expect(text).toContain(v.secrets.puzzles[lock].answer);
+        const answer = v.secrets.puzzles[lock].answer!;
+        // an order is told in colour names, in the player's language
+        expect(text).toContain(type === 'sequence' ? answer.split(',').map((id) => c.text[lang][`${c.key}.colour.${id}`]).join(', ') : answer);
         expect(text).not.toContain('{');
       }
     }

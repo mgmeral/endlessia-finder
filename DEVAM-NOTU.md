@@ -31,7 +31,15 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 | **SEC-007** gece temizliği | ✅ 2026-12-05, yerel; yayına alınmadı | `docs/mobile/SEC-007-IMPLEMENTATION-REPORT.md` |
 | **NATIVE-VAL-001 / Android (MuMu emülatörü)** | ◐ APK derlendi ve kuruldu; A1–A13, A15, A17 geçti; A14 kısmi; A16 kaldı (bilinen T-1). Ara öneri: Go (emülatör, koşullu). Gerçek cihaz testi **değil**. | MOB-001 raporu, "NATIVE-VAL-001" bölümü |
 
-## 2.1 Kaldığımız yer (2026-12-05, akşam): DİKEY DİLİM
+## 2.0 Kaldığımız yer (2026-12-23): ÜÇ BÖLÜM
+
+- **Bölüm 2 "Yeraltı Arşivi"** `main`'de. **Bölüm 3 "Batık Sarnıç"** `bolum-3` dalında.
+- **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve kod ya da sıra (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
+- **Yeni puzzle tipi `sequence`** (Bölüm 3): beş renkli vana doğru sırayla açılır. Su ölçeğindeki çizgiler alttan yukarı okunur, kazan borusunun rengi sona kalır. Panel: `src/mobile/chapter/valves.tsx`; renkler: `src/assets/procedural/paints.ts`.
+- Bölüm 3 tarayıcıda telefon genişliğinde (390 ve 320 px) baştan sona oynandı. Emülatörde ve gerçek cihazda denenmedi.
+- Aşağıdaki bölümler (§2.1 ve sonrası) o günkü durumu anlatır.
+
+## 2.1 Önceki durum (2026-12-05, akşam): DİKEY DİLİM
 
 **PO kararı (2026-12-05, akşam):** Google/Apple girişi ertelendi; sıradaki büyük hedef **oynanabilir dikey dilim**. Ayrıntı: `docs/mobile/DECISION-2026-12-05-AUTH-DEFERRED.md`, görevler 08'de **VS-001…VS-008** (2026-12-05 PO kararı: VS-008 artık oda başlığı düzeltmesi; eski "Rapor ve belge güncellemesi" işi **DOC-002** oldu). AUTH-004/006 yapılmayacak, OAuth client yapılandırılmayacak, AUTH-002 kodu korunuyor, üretimde misafir oturumu yok.
 

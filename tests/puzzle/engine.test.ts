@@ -90,11 +90,24 @@ describe('registries (PUZ-003)', () => {
   });
 
   it('has a handler for every puzzle type, and the engine has no switch per type', async () => {
-    expect(Object.keys(handlers).sort()).toEqual(['document', 'environmental-reveal', 'hidden-object', 'numeric-lock', 'symbol-cipher']);
+    expect(Object.keys(handlers).sort()).toEqual(['document', 'environmental-reveal', 'hidden-object', 'numeric-lock', 'sequence', 'symbol-cipher']);
     const { readFileSync } = await import('node:fs');
     const src = readFileSync('shared/puzzle/engine.ts', 'utf8');
     expect(src).not.toMatch(/switch\s*\(/);
-    expect(src).not.toMatch(/'hidden-object'|'numeric-lock'|'environmental-reveal'/);
+    expect(src).not.toMatch(/'hidden-object'|'numeric-lock'|'environmental-reveal'|'sequence'/);
+  });
+
+  it('sequence: every step once, and only the right order opens it', () => {
+    const node = { id: 'pz-valves', type: 'sequence' as const, steps: ['a', 'b', 'c'], requires: [], onSolve: [] };
+    const { judge, validate, solution } = handlers.sequence;
+    const s = initialState(tiny().content, 0);
+    const turn = (answer: string) => judge(node, { answer: 'c,a,b' }, { type: 'submit', puzzle: 'pz-valves', answer });
+    expect([turn('c,a,b'), turn('a,b,c'), turn('c,a')]).toEqual(['solve', 'wrong', 'wrong']);
+    expect(judge(node, { answer: 'c,a,b' }, { type: 'submit', puzzle: 'pz-other', answer: 'c,a,b' })).toBe('skip');
+    expect(validate(node, { answer: 'c,a,b' })).toEqual([]);
+    expect(validate(node, { answer: 'c,a,a' })).toEqual(['sequence answer must use every step once']);
+    expect(validate({ ...node, steps: ['a', 'a', 'b'] }, { answer: 'a,a,b' })).toEqual(['sequence needs at least three different steps']);
+    expect(solution(node, { answer: 'c,a,b' })).toEqual({ type: 'submit', puzzle: 'pz-valves', answer: 'c,a,b' });
   });
 
   it('compares answers in full', () => {

@@ -2,12 +2,14 @@
  * Isometric props of the chapters, drawn with the scenery kit like the rest of the world.
  * Chapter 1, the Silent Observatory (05 §10): telescopes, tubes, books, the lectern, the coat rack,
  * the record case. Chapter 2, the Archive Below: the spiral stair, card catalogues, typewriter,
- * ledger, archive boxes and deposit boxes. `p.lift` raises a prop onto a table (px).
+ * ledger, archive boxes and deposit boxes. Chapter 3, the Drowned Cistern: valves, pumps, the boiler
+ * and its feed pipe, buckets, columns, the watchman's things. `p.lift` raises a prop onto a table (px).
  */
 import type { IsoItem } from '../../shared/world/iso/types';
+import { PAINTS } from '../assets/procedural/paints';
 import { faceLabel } from './furniture-kit';
 import { h2, px, shade } from './raster';
-import { grit, noise, propMaker, wood, type Hit, type Kit, type KitSprite } from './scenery-kit';
+import { ZS, grit, noise, propMaker, wood, type Hit, type Kit, type KitSprite } from './scenery-kit';
 
 const prop = propMaker(96, 12);
 
@@ -373,6 +375,225 @@ function depositWall(it: IsoItem): KitSprite {
   });
 }
 
+// ---------------------------------------------------------------- chapter 3
+
+const IRON = '#4a5358';
+const CAST = '#4f6f66';
+
+/** Hand wheel of a valve facing +Y: rim, spokes and hub; `turn` rotates the spokes. */
+function handWheel(k: Kit, i: number, j: number, z: number, r: number, c: string, turn: number) {
+  const at = (an: number, q: number): [number, number, number] => [i + Math.cos(an) * q, j, z + Math.sin(an) * q * ZS];
+  for (let n = 0; n < 5; n++) k.rod([i, j, z], at(turn + (n / 5) * Math.PI * 2, r), 0.32, shade(c, 0.82));
+  for (let n = 0; n < 24; n++) k.rod(at((n / 24) * Math.PI * 2, r), at(((n + 1) / 24) * Math.PI * 2, r), 0.62, c, 0.62, { gloss: true });
+  k.wheel('j', i, j + 0.3, z, 0.95, 1.2, BRASS);
+}
+
+/** Five valves in a row on one header pipe, each with a wheel in its own paint. `open`: the wheels are turned and the needles up. */
+function valveManifold(it: IsoItem): KitSprite {
+  const open = !!it.p.open;
+  const ids = Object.keys(PAINTS);
+  const step = it.a / ids.length;
+  return prop(it.a, it.b, (k) => {
+    const steel = grit(STEEL, 0.06);
+    k.wheel('i', it.a / 2, 4, 7, 2, it.a, (h) => (h.f && h.v % step < 0.8 ? '#6c767c' : steel(h)));
+    for (const [n, id] of ids.entries()) {
+      const c = PAINTS[id];
+      const i = step * (n + 0.5);
+      k.box(i - 2, 2, 0, 4, 4, 3, '#5c6469', { soft: 0.3 });
+      k.tube(i, 4, 7, 1.5, 32, (h) => (h.f && h.v > 17 && h.v < 25 ? c : steel(h)));
+      k.tube(i, 4, 11, 2.1, 1.4, '#6c767c');
+      k.tube(i, 4, 36, 2.1, 1.4, '#6c767c');
+      k.path([[i, 4, 39], [i, 3, 41], [i, 0, 41]], 1.5, steel);
+      k.ell(i, 4.2, 20, 2.3, 2.3, 5, shade(c, 0.9));
+      k.wheel('j', i, 6.4, 20, 0.6, 3.6, BRASS);
+      handWheel(k, i, 8.2, 20, 3.4, c, open ? 1.2 : 0.3);
+      // pressure gauge above each wheel
+      k.wheel('j', i, 5.8, 32, 1.3, 1.2, (h) => (h.f ? BRASS : Math.hypot(h.u, h.v) > 1 ? BRASS : Math.abs(h.u + (open ? -0.7 : 0.7) * h.v) < 0.22 && h.v > -0.2 ? '#a83232' : '#f2f0e6'));
+    }
+  });
+}
+
+/** Two cast-iron pumps on one concrete bed, each with its flywheel and a steel outlet. */
+function pumpSet(): KitSprite {
+  return prop(24, 12, (k) => {
+    k.box(0, 0, 0, 24, 12, 3.4, grit('#8d8a83', 0.08), { soft: 0.3 });
+    for (const i of [6, 18]) {
+      k.box(i - 4, 2, 3.4, 8, 7, 2, shade(CAST, 0.75), { soft: 0.3 });
+      k.wheel('j', i - 0.6, 4.6, 14, 3.6, 5, (h) => (h.f === 0 && Math.abs(Math.hypot(h.u, h.v) - 3) < 0.3 ? shade(CAST, 0.75) : CAST), { gloss: true });
+      k.tube(i + 2.6, 3.6, 12, 1.2, 14, grit(STEEL, 0.06));
+      k.tube(i + 2.6, 3.6, 25, 1.9, 1.3, '#6c767c');
+      k.turn(i - 2.6, 4, [[20, 1.4], [26, 1.4], [29, 0.8], [30, 0.2]], '#6f8f86', { gloss: true });
+      handWheel(k, i - 0.6, 8.2, 14, 3, '#a8322a', 0.4);
+    }
+  });
+}
+
+/** Sump: a pit with a stone kerb. Brimful of water, or `dry` with mud at the bottom. */
+function sumpPit(it: IsoItem): KitSprite {
+  const { a, b } = it;
+  const stone = grit('#98948b', 0.08);
+  return prop(a, b, (k, f) => {
+    for (const [i, j, w, d] of [[0, 0, a, 1.4], [0, 0, 1.4, b], [a - 1.4, 0, 1.4, b], [0, b - 1.4, a, 1.4]]) k.box(i, j, 0, w, d, 2.6, stone, { soft: 0.2 });
+    k.quad([1.4, 1.4, 1.4], [a - 1.4, 1.4, 1.4], [a - 1.4, b - 1.4, 1.4], [1.4, b - 1.4, 1.4], (h) => {
+      const x = h.i - 1.4;
+      const y = h.j - 1.4;
+      if (!it.p.dry) return Math.sin(x * 1.1 + y * 0.5 + f * 2) + Math.sin(y * 1.7 - f) > 1.5 ? '#8fc3cf' : noise(x * 0.5, y * 0.5, 4) > 0.6 ? '#2f6d83' : '#275f76';
+      // looking down: the back walls show as far as the view reaches, then the bottom
+      const t = Math.min(x, y);
+      if (t > 5.4) return noise(x, y, 6) > 0.55 ? '#4a3d2c' : '#3b3124';
+      return shade(t % 1.8 < 0.2 ? '#4c4a45' : '#6d6a63', 1 - t * 0.09);
+    });
+    for (const j of [3.4, b - 3.4]) k.path([[0.7, j, 2.6], [0.7, j, 11]], 0.3, BRASS);
+    k.path([[0.7, 3.4, 11], [0.7, b - 3.4, 11]], 0.3, BRASS);
+  }, it.p.dry ? 1 : 2, 1);
+}
+
+/** The steam boiler: a riveted drum on a brick bed, the firebox glowing at its end, the chimney going up. */
+function boilerTank(): KitSprite {
+  return prop(36, 18, (k, f) => {
+    const brick = (h: Hit) => {
+      const row = Math.floor(h.v / 2.6);
+      const u = h.u + (row % 2) * 1.4;
+      return h.f && (h.v % 2.6 < 0.4 || u % 2.8 < 0.22) ? '#5d4a40' : shade('#96553f', 0.92 + (h2(Math.floor(u / 2.8), row) % 4) * 0.05);
+    };
+    k.box(0, 1, 0, 34, 16, 11, brick);
+    k.wheel('i', 16.5, 9, 27, 7.6, 31, (h) => {
+      if (h.f === 0) {
+        const d = Math.hypot(h.u, h.v);
+        if (Math.abs(h.u) < 3 && h.v > -5 && h.v < -1.2) return Math.abs(h.u) > 2.5 || h.v > -1.7 || h.v < -4.5 ? '#2b2f32' : (h.u * 3 + f) % 1.6 < 0.5 && h.u % 1 !== 0 ? '#2b2f32' : f ? '!#ff9a3c' : '!#ffb04d';
+        return d > 7 ? '#39424a' : d > 6 && (Math.atan2(h.v, h.u) * 6 + 20) % 1 < 0.35 ? '#87929a' : IRON;
+      }
+      const seam = h.v % 7.6;
+      return seam < 0.9 ? ((h.u * 7 + 40) % 1 < 0.4 ? '#8d989f' : '#39424a') : IRON;
+    }, { gloss: true });
+    // pressure gauge and the water glass beside it
+    k.wheel('i', 32.4, 9, 36.5, 1.7, 0.8, (h) => (h.f ? BRASS : Math.hypot(h.u, h.v) > 1.35 ? BRASS : Math.abs(h.u - h.v * 0.6) < 0.25 && h.v > 0 ? '#a83232' : '#f2f0e6'));
+    k.rod([32.6, 13.6, 20], [32.6, 13.6, 32], 0.4, '#9fd3e6');
+    k.tube(7, 9, 43, 2.6, 34, (h) => (h.f && h.v % 11 < 1 ? '#39424a' : '#2f373d'));
+    k.tube(20, 9, 45, 1.6, 5, BRASS, { r2: 1.1 });
+    k.path([[20, 9, 50], [20, 5, 53], [20, 0, 53]], 0.7, BRASS);
+  }, 2, 2);
+}
+
+/** The feed pipe: out of the floor and into the boiler behind it, painted like one of the valves (`paint`). */
+function boilerPipe(it: IsoItem): KitSprite {
+  const c = PAINTS[String(it.p.paint)] ?? STEEL;
+  return prop(7, 7, (k) => {
+    k.tube(3.5, 3.5, 0, 3, 1.4, '#6c767c');
+    k.tube(3.5, 3.5, 1.4, 1.75, 19, c, { gloss: true });
+    k.path([[3.5, 3.5, 20], [3.5, 2.6, 23.4], [3.5, 0.8, 24.6], [3.5, -2.4, 24.6]], 1.75, c, { gloss: true });
+    k.tube(3.5, 3.5, 9, 2.3, 1.6, '#6c767c');
+    for (const an of [0.2, 0.8, 1.4]) k.dot(3.5 + Math.cos(an) * 2.7, 3.5 + Math.sin(an) * 2.7, 1.8, 2, 2, '#c4ccd0');
+  });
+}
+
+/** A heap of coal with a shovel stuck in it. */
+function coalHeap(it: IsoItem): KitSprite {
+  const { a, b } = it;
+  return prop(a, b, (k) => {
+    const top = (i: number, j: number) => Math.max(0, 15 * (1 - Math.hypot((i - a / 2) / (a / 2), (j - b / 2) / (b / 2)) ** 1.5));
+    k.skin(20, 16, (u, v) => [u * a, v * b, top(u * a, v * b) * 0.9], '#1d2023', { keep: (i, j) => top(i, j) > 0.2 });
+    for (let n = 0; n < 150; n++) {
+      const i = ((h2(n, 1) % 1000) / 1000) * a;
+      const j = ((h2(n, 2) % 1000) / 1000) * b;
+      const z = top(i, j);
+      if (z < 0.6) continue;
+      const s = 0.8 + (h2(n, 3) % 5) * 0.16;
+      k.ell(i, j, z * 0.92, s, s * 0.8, s * 1.9, ['#24282c', '#2f3439', '#17191c', '#3d444a'][h2(n, 4) % 4], { gloss: h2(n, 5) % 5 === 0 });
+    }
+    k.rod([a * 0.62, b * 0.6, 11], [a * 0.86, b * 0.72, 33], 0.42, wood('#a4744a', 'z'));
+    k.rod([a * 0.86 - 1.1, b * 0.72 + 1.1, 33], [a * 0.86 + 1.1, b * 0.72 - 1.1, 33], 0.42, wood('#8a5f3a'));
+  });
+}
+
+/** Galvanised ash pail; `brush`: the wooden handle of the wire brush sticks out of it. */
+function ashBucket(it: IsoItem): KitSprite {
+  return prop(8, 8, (k) => {
+    k.tube(4, 4, 0, 2.5, 9, (h) => {
+      if (h.f) return h.v > 8 || Math.abs(h.v - 2.4) < 0.4 ? '#b9c3c8' : '#8d999f';
+      const d = Math.hypot(h.u, h.v);
+      return d > 2.9 ? '#b9c3c8' : h.u + h.v < -1.4 ? '#5b656b' : noise(h.u * 2, h.v * 2, 5) > 0.55 ? '#6f6a64' : '#57534e';
+    }, { r2: 3.3 });
+    // the bail hangs over the front rim
+    k.path([[7.2, 2.6, 8.4], [6.9, 5.4, 4.6], [5.4, 6.9, 4.6], [2.6, 7.2, 8.4]], 0.22, '#5b656b');
+    if (it.p.brush) {
+      k.rod([4.6, 4.4, 8], [2.6, 3, 20], 0.85, wood('#c08a4e', 'z'), 0.7);
+      k.ell(2.5, 2.9, 20.6, 0.85, 0.85, 1.7, '#a8322a');
+      for (let n = 0; n < 7; n++) k.wire([4 + n * 0.28, 5 - n * 0.2, 8.6], [4.4 + n * 0.36, 5.4 - n * 0.3, 12], '#dfe6e9');
+    }
+  });
+}
+
+/** A column of the cistern: square foot, round shaft, a capital; dark and slimy up to the old waterline. */
+function stoneColumn(it: IsoItem): KitSprite {
+  const v = Number(it.p.v ?? 0);
+  const LINE = 46;
+  return prop(10, 10, (k) => {
+    const stone = (h: Hit) => {
+      const wet = h.z < LINE + noise(h.i * 0.8 - h.j * 0.8, v, 3) * 3;
+      const c = wet ? (noise(h.i * 0.7 - h.j * 0.7, h.z * 0.18, v) > 0.62 ? '#5d7a62' : '#6b746d') : '#a9a698';
+      return grit(Math.abs(h.z - LINE - 1.5) < 1 && !wet ? '#c9c6b6' : c, 0.07)(h);
+    };
+    k.box(0, 0, 0, 10, 10, 6, stone, { soft: 0.4 });
+    k.tube(5, 5, 6, 4.2, 3, stone, { r2: 3.6 });
+    k.tube(5, 5, 9, 3.6, 49, (h) => (h.f && h.v % 12.4 < 0.7 ? '#4f5751' : stone(h)), { r2: 3.3 });
+    k.tube(5, 5, 58, 3.4, 5, stone, { r2: 4.8 });
+    k.box(0.2, 0.2, 63, 9.6, 9.6, 4, stone, { soft: 0.3 });
+  });
+}
+
+/** A bottle sealed with red wax on a squared stone, the folded paper inside it. */
+function noteBottle(it: IsoItem): KitSprite {
+  const { a, b } = it;
+  return prop(a, b, (k) => {
+    k.box(0, 0, 0, a, b, 9, grit('#9a988c', 0.09), { soft: 0.5 });
+    const ci = a / 2;
+    const cj = b / 2;
+    k.turn(ci, cj, [[9, 1.6], [10, 1.9], [17, 1.9], [20, 1.4], [22, 0.75], [26, 0.7]], (h) => (h.z > 10.6 && h.z < 18 && Math.abs(h.u - 0.15 - (h.z - 14) * 0.012) < 0.06 ? '#f1e8cd' : '#3f8a68'), { gloss: true });
+    k.tube(ci, cj, 25.4, 0.95, 3, '#a83232');
+  });
+}
+
+/** Folding camp bed: canvas on crossed legs, a pillow and the blanket folded at the foot. */
+function campBed(it: IsoItem): KitSprite {
+  const { a, b } = it;
+  return prop(a, b, (k) => {
+    for (const j of [2.5, b / 2, b - 2.5]) for (const s of [0, 1]) k.rod([s ? a - 0.6 : 0.6, j, 0], [s ? 1 : a - 1, j, 9], 0.38, wood('#8a5f3a', 'z'));
+    for (const i of [0.5, a - 0.5]) k.rod([i, 0, 9.6], [i, b, 9.6], 0.5, wood('#9b6c42', 'j'));
+    k.box(0.5, 0.6, 8.8, a - 1, b - 1.2, 1.6, grit('#8c8a63', 0.06), { soft: 0.3 });
+    k.ell(a / 2, 3.4, 12, 3.4, 1.9, 2.4, '#e6e2d3');
+    for (const [n, c] of ['#5a6f86', '#4d6077', '#5a6f86'].entries()) k.box(1.2, b - 7, 10.4 + n * 1.5, a - 2.4, 5.4, 1.5, (h) => (h.f === 0 && Math.abs(h.v - 2.7) < 0.4 ? '#c9c2ae' : c), { soft: 0.4 });
+  });
+}
+
+/** The watchman's log lying open: written pages, a ribbon and a pencil. */
+function dutyLog(it: IsoItem): KitSprite {
+  const z = lift(it);
+  return prop(8, 6, (k) => {
+    k.box(0, 0, z, 8, 6, 0.6, '#6b2f2a', { soft: 0.2 });
+    k.skin(16, 6, (u, v) => [0.3 + u * 7.4, 0.3 + v * 5.4, z + 0.9 + Math.sin(Math.min(u, 1 - u) * 2 * 1.5) * 1.5], (h) => {
+      if (Math.abs(h.u - 0.5) < 0.02) return '#b9ab8c';
+      const side = h.u < 0.5 ? h.u * 2 : h.u * 2 - 1;
+      if (side > 0.12 && side < (h.u > 0.5 && h.v > 0.6 ? 0.5 : 0.86) && h.v > 0.1 && h.v < 0.9 && (h.v * 7) % 1 < 0.34) return '#5b6475';
+      return '#f5eeda';
+    });
+    k.quad([4, 0.4, z + 1.2], [4.5, 0.4, z + 1.2], [4.5, 6.8, z + 0.8], [4, 6.8, z + 0.8], '#a83232');
+    k.rod([5.2, 5, z + 2.6], [7.8, 3.2, z + 2.4], 0.2, '#e0a83a');
+  });
+}
+
+/** Storm lantern, lit: tin base, a glass with a flame, a cap and the carrying wire. */
+function stormLantern(it: IsoItem): KitSprite {
+  const z = lift(it);
+  return prop(4, 4, (k, f) => {
+    k.tube(2, 2, z, 1.7, 2.4, '#8c3b2e', { r2: 1.4, gloss: true });
+    k.turn(2, 2, [[z + 2.4, 0.9], [z + 4.6, 1.4], [z + 7.4, 1.2], [z + 9, 0.8]], (h) => (Math.abs(h.z - z - 5.4 - f * 0.4) < 2 && h.u > 0.04 && h.u < 0.22 ? '!#fff0a8' : f ? '!#ffc864' : '!#ffbe55'));
+    k.tube(2, 2, z + 9, 1.2, 1.4, '#8c3b2e', { r2: 0.7 });
+    for (const [i, j] of [[0.5, 2.6], [2.6, 0.5], [3.3, 2.9]]) k.wire([i, j, z + 2], [i, j, z + 9.6], '#5f2a21', 2);
+    k.path([[0.6, 3.4, z + 9], [1.2, 2.8, z + 14], [2.8, 1.2, z + 14], [3.4, 0.6, z + 9]], 0.16, '#6c767c');
+  }, 2, 3);
+}
+
 export function chapterSprite(it: IsoItem): KitSprite | null {
   switch (it.kind) {
     case 'telescopeBroken': return telescopeBroken();
@@ -393,6 +614,18 @@ export function chapterSprite(it: IsoItem): KitSprite | null {
     case 'woodCrate': return woodCrate();
     case 'writingDesk': return writingDesk(it);
     case 'depositWall': return depositWall(it);
+    case 'valveManifold': return valveManifold(it);
+    case 'pumpSet': return pumpSet();
+    case 'sumpPit': return sumpPit(it);
+    case 'boilerTank': return boilerTank();
+    case 'boilerPipe': return boilerPipe(it);
+    case 'coalHeap': return coalHeap(it);
+    case 'ashBucket': return ashBucket(it);
+    case 'stoneColumn': return stoneColumn(it);
+    case 'noteBottle': return noteBottle(it);
+    case 'campBed': return campBed(it);
+    case 'dutyLog': return dutyLog(it);
+    case 'stormLantern': return stormLantern(it);
     default: return null;
   }
 }

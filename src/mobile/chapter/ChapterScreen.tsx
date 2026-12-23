@@ -9,9 +9,10 @@ import { onAppActive } from '../lifecycle';
 import { outcomeHaptic, tapHaptic } from '../settings';
 import type { MobileStrings } from '../strings';
 import { ChapterSource } from './ChapterSource';
-import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, RoomTitle, startRoom } from './flow';
+import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, opensPage, RoomTitle, startRoom } from './flow';
 import { Glyph } from './icons';
 import { ChapterEnd, chapterLabel, DocumentView, HintSheet, Intro, Keypad } from './panels';
+import { ColourStack, ValvePanel } from './valves';
 import { useChapter } from './useChapter';
 
 /** MOB-002.3: a tap this close (CSS px) to a small object still picks it. */
@@ -22,8 +23,9 @@ export const TITLE_DRAG = 7;
 /**
  * Explore tab in chapter mode (VS-006): the chapter being played, in the existing engine. A tap
  * examines the object under the finger (the authority decides whether that finds something); the
- * inspect sheet offers the object's one action (read, take, enter code). In "use" mode the tap
- * applies the held item instead. The shell keeps this screen mounted under the other tabs.
+ * inspect sheet offers the object's one action (take, open its lock), and a thing to read opens its
+ * page at once. In "use" mode the tap applies the held item instead. The shell keeps this screen
+ * mounted under the other tabs.
  */
 export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; visible: boolean; onRecords: () => void }) {
   const t = useT();
@@ -37,8 +39,8 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const [attempt, setAttempt] = useState(0);
   const [area, setArea] = useState<string | null>(null);
   const [inspect, setInspect] = useState<{ iid: string; result?: Result } | null>(null);
-  const [doc, setDoc] = useState<string | null>(null);
-  const [keypad, setKeypad] = useState<string | null>(null);
+  const [doc, setDoc] = useState<{ id: string; lead: string } | null>(null);
+  const [lock, setLock] = useState<string | null>(null);
   const [hints, setHints] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [intro, setIntro] = useState(false);
@@ -106,6 +108,14 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
         : l.kind === 'symbol' ? s.gainedSymbol : l.kind === 'doc' ? s.gainedDoc : s.gainedNote,
     );
 
+  /** Reads a thing: its page, with what it looks like above the text. */
+  const read = async (it: Interaction) => {
+    const r = await actRef.current({ type: 'activate', iid: it.iid });
+    setInspect(null);
+    setDoc({ id: it.doc!, lead: it.text });
+    if (r.gained.clues.length) setToast(gained(r).join(' '));
+  };
+
   const options = useMemo<IsoOptions>(
     () => ({
       interactive: true,
@@ -139,7 +149,9 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
           if (r.outcome === 'solved' || r.gained.clues.length || r.gained.collectibles.length) outcomeHaptic(r.outcome === 'solved' ? 'medium' : 'light');
           // the item did its job, or is no longer usable: leave use mode
           if (held && leavesUseMode(r.outcome)) setUsing(null);
-          setInspect({ iid, result: r });
+          const it = content.interactions.find((i) => i.iid === iid);
+          if (it && opensPage(it, action, r.outcome)) void read(it);
+          else setInspect({ iid, result: r });
         });
       },
     }),
@@ -156,23 +168,19 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const primary = async () => {
     if (!inter) return;
     tapHaptic();
-    if (inter.verb === 'keypad' && inter.puzzle) {
+    if ((inter.verb === 'keypad' || inter.verb === 'valves') && inter.puzzle) {
       setInspect(null);
-      setKeypad(inter.puzzle);
+      setLock(inter.puzzle);
       return;
     }
+    if (inter.verb === 'read' && inter.doc) return read(inter);
     const r = await act({ type: 'activate', iid: inter.iid });
-    if (inter.verb === 'read' && inter.doc) {
-      setInspect(null);
-      setDoc(inter.doc);
-      if (r.gained.clues.length) setToast(gained(r).join(' '));
-      return;
-    }
     if (r.outcome === 'solved') outcomeHaptic('medium');
     setInspect({ iid: inter.iid, result: r });
   };
 
-  const verbLabel = view?.verb === 'read' ? s.read : view?.verb === 'take' ? s.take : view?.verb === 'keypad' ? s.enterCode : null;
+  const verbLabel = view?.verb ? { read: s.read, take: s.take, keypad: s.enterCode, valves: s.turnValves }[view.verb] : null;
+  const LockPanel = content.puzzles.find((p) => p.id === lock)?.type === 'sequence' ? ValvePanel : Keypad;
 
   return (
     <main
@@ -272,6 +280,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
           <p>{ct(view.text)}</p>
           {view.symbols && <SymbolRow ids={view.symbols} arrows />}
           {view.code && <CodeRow code={view.code} />}
+          {view.colours && <ColourStack ids={view.colours} />}
           {inspect.result &&
             gained(inspect.result).map((l) => (
               <p key={l} className="m-note">
@@ -288,14 +297,14 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
         </BottomSheet>
       )}
 
-      {doc && <DocumentView s={s} doc={doc} onClose={() => setDoc(null)} />}
-      {keypad && (
-        <Keypad
+      {doc && <DocumentView s={s} doc={doc.id} lead={ct(doc.lead)} onClose={() => setDoc(null)} />}
+      {lock && (
+        <LockPanel
           s={s}
-          puzzle={keypad}
-          onClose={() => setKeypad(null)}
+          puzzle={lock}
+          onClose={() => setLock(null)}
           onOpened={(r) => {
-            setKeypad(null);
+            setLock(null);
             // the lock opened a room: say so and go there
             const opened = content.areas.find((a) => r.gained.areas.includes(a.id));
             if (!opened) return;

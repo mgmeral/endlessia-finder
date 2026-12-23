@@ -1,6 +1,6 @@
 import { iidOf } from '../../../shared/content/chapters/kit';
 import { interactionText } from '../../../shared/puzzle/engine';
-import type { Action, ChapterContent, ChapterState, Id, Result, TextKey } from '../../../shared/puzzle/model';
+import type { Action, ChapterContent, ChapterState, Id, Interaction, Result, TextKey } from '../../../shared/puzzle/model';
 import type { IsoCell } from '../../../shared/world/iso/types';
 import type { ChapterSource } from './ChapterSource';
 
@@ -16,6 +16,10 @@ export function actionForPick(cell: IsoCell | undefined, ids: string[], held: Id
   if (!iid) return null;
   return { iid, action: held ? { type: 'use', item: held, iid } : { type: 'examine', iid } };
 }
+
+/** A tap on a thing to read opens its page at once, without the inspect sheet in between. */
+export const opensPage = (inter: Interaction | undefined, action: Action, outcome: Result['outcome']) =>
+  action.type === 'examine' && inter?.verb === 'read' && !!inter.doc && outcome !== 'locked' && outcome !== 'invalid';
 
 type GainedLine =
   | { kind: 'item' | 'collectible' | 'area'; title: TextKey }
@@ -43,11 +47,13 @@ interface InspectView {
   title: TextKey;
   text: TextKey;
   /** The sheet's one button, if it should be offered now. */
-  verb: 'read' | 'take' | 'keypad' | null;
+  verb: NonNullable<Interaction['verb']> | null;
   /** Symbols to draw under the text (the revealed inscription), in order. */
   symbols: string[] | null;
   /** Digits to draw under the text (a revealed number), in the order written. */
   code: string | null;
+  /** Colours to draw under the text (painted marks), from the top down. */
+  colours: string[] | null;
 }
 
 /** What the inspect sheet shows for an object, given the progress after the tap. */
@@ -58,20 +64,20 @@ export function inspectView(content: ChapterContent, state: ChapterState, iid: I
   let verb = inter.verb ?? null;
   // nothing left to do: the record is taken, the lock is open
   if (verb === 'take' && content.puzzles.some((p) => p.target === iid && state.solved.includes(p.id))) verb = null;
-  if (verb === 'keypad' && inter.puzzle && state.solved.includes(inter.puzzle)) verb = null;
-  // what a reveal gave (symbols, a number) keeps showing every time the object is looked at
-  const reveal = content.puzzles.find((p) => p.type === 'environmental-reveal' && p.onSolve.some((e) => e.type === 'setFlag' && inter.after?.some((a) => a.flag === e.id)));
+  if ((verb === 'keypad' || verb === 'valves') && inter.puzzle && state.solved.includes(inter.puzzle)) verb = null;
+  // what a reveal gave (symbols, a number, colours) keeps showing every time the object is looked at
+  const reveal = content.puzzles.find((p) => p.onSolve.some((e) => e.type === 'reveal') && p.onSolve.some((e) => e.type === 'setFlag' && inter.after?.some((a) => a.flag === e.id)));
   const rv = reveal?.onSolve.find((e) => e.type === 'reveal');
-  const payload = rv && 'id' in rv ? (state.reveals[rv.id] as { symbols?: unknown; code?: unknown } | undefined) : undefined;
-  const symbols = Array.isArray(payload?.symbols) ? payload.symbols.filter((x): x is string => typeof x === 'string') : null;
+  const payload = rv && 'id' in rv ? (state.reveals[rv.id] as { symbols?: unknown; code?: unknown; colours?: unknown } | undefined) : undefined;
+  const ids = (list: unknown) => (Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : null);
   const code = typeof payload?.code === 'string' ? payload.code : null;
-  return { title: text.title, text: text.text, verb, symbols, code };
+  return { title: text.title, text: text.text, verb, symbols: ids(payload?.symbols), code, colours: ids(payload?.colours) };
 }
 
-/** 05 §5: after three wrong codes the hint button is highlighted, until the lock opens. */
+/** 05 §5: after three wrong codes (or orders) the hint button is highlighted, until the lock opens. */
 const LOCK_NUDGE_AFTER = 3;
 export function lockNudge(content: ChapterContent, state: ChapterState) {
-  return content.puzzles.some((p) => p.type === 'numeric-lock' && !state.solved.includes(p.id) && (state.attempts[p.id] ?? 0) >= LOCK_NUDGE_AFTER);
+  return content.puzzles.some((p) => (p.type === 'numeric-lock' || p.type === 'sequence') && !state.solved.includes(p.id) && (state.attempts[p.id] ?? 0) >= LOCK_NUDGE_AFTER);
 }
 
 /** After a tap in "use" mode: the item did its job (solved) or can no longer be used (invalid), so use mode ends. */

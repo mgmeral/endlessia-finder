@@ -2,6 +2,7 @@ import type { ChapterContent, ChapterSecrets, Id } from '../../puzzle/model';
 import type { IsoCell } from '../../world/iso/types';
 import { CHAPTER_001 } from './chapter-001';
 import { CHAPTER_002 } from './chapter-002';
+import { CHAPTER_003 } from './chapter-003';
 import type { MapView } from './kit';
 
 /** Turkish and English texts of a chapter (U-6). */
@@ -31,6 +32,6 @@ export interface Variation {
 }
 
 /** The chapters in play order. */
-export const CHAPTERS: readonly ChapterDef[] = [CHAPTER_001, CHAPTER_002];
+export const CHAPTERS: readonly ChapterDef[] = [CHAPTER_001, CHAPTER_002, CHAPTER_003];
 
 export const chapterById = (id: Id) => CHAPTERS.find((c) => c.content.id === id);

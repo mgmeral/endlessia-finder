@@ -4,6 +4,7 @@
  * along the way. No renderer, no engine, no device: visual and native behaviour are NOT covered.
  */
 import { describe, expect, it } from 'vitest';
+import { CHAPTERS } from '../../shared/content/chapters';
 import { CH001 } from '../../shared/content/chapters/chapter-001/content';
 import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { chapter001Cells } from '../../shared/content/chapters/chapter-001/map';
@@ -12,7 +13,7 @@ import type { ChapterState } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
 import { LocalAuthority } from '../../src/mobile/chapter/authority';
 import { ChapterSource } from '../../src/mobile/chapter/ChapterSource';
-import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, RoomTitle } from '../../src/mobile/chapter/flow';
+import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, opensPage, RoomTitle } from '../../src/mobile/chapter/flow';
 import type { ProgressStore } from '../../src/mobile/chapter/store';
 
 class MemoryStore implements ProgressStore {
@@ -158,6 +159,16 @@ describe('Chapter 1 played through the screen logic', () => {
     expect(actionForPick(cell, [`a${window}`], null)).toBeNull();
     expect(actionForPick(cell, [], null)).toBeNull();
     expect(actionForPick(undefined, ['i0'], null)).toBeNull();
+  });
+
+  it('a tap on a thing to read opens its page; the held item, a closed room and other things do not', () => {
+    for (const { content } of CHAPTERS)
+      for (const i of content.interactions) {
+        const look = { type: 'examine' as const, iid: i.iid };
+        expect(opensPage(i, look, 'ok'), i.iid).toBe(i.verb === 'read');
+        expect(opensPage(i, look, 'locked'), i.iid).toBe(false);
+        expect(opensPage(i, { type: 'use', item: 'item-any', iid: i.iid }, 'invalid'), i.iid).toBe(false);
+      }
   });
 
   it('restarting the chapter from Profile empties everything and closes the archive again', async () => {

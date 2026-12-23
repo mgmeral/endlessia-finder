@@ -47,5 +47,18 @@ export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
         <path d="M11 24c-4-4-6-9-3-13" stroke="#c0392b" strokeWidth="2.5" fill="none" strokeLinecap="round" />
       </svg>
     );
+  if (id === 'item-wire-brush')
+    // a wooden handle with a block of steel bristles
+    return (
+      <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+        <g transform="rotate(-28 32 32)">
+          <rect x="4" y="24" width="56" height="10" rx="5" fill="#8a5a32" />
+          <rect x="4" y="24" width="56" height="4" rx="2" fill="#b07a48" />
+          <circle cx="10" cy="29" r="2" fill="#4a2f1a" />
+          <path d="M28 34v13M32 34v14M36 34v13M40 34v14M44 34v13M48 34v14M52 34v13M56 34v12" stroke="#c4ccd2" strokeWidth="2.4" />
+          <path d="M30 34v11M34 34v12M38 34v11M42 34v12M46 34v11M50 34v12M54 34v11" stroke="#7f8a92" strokeWidth="1.6" />
+        </g>
+      </svg>
+    );
   return null;
 }

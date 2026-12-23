@@ -64,7 +64,7 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 | `symbol-cipher` | Sembolleri sayılara ya da harflere çevirir (çıkarım düğümü). İsteğe bağlı olarak sembol dizisi gönderir. | Bağlı kilit çözüldüğünde tamamlanır; gönderim varsa dizi karşılaştırılır | ✔ (çıkarım) |
 | `numeric-lock` | N haneli kod girer | Cevap sırla eşleşiyor mu (sabit zamanlı) | ✔ arşiv kilidi |
 | `mechanical` | Parçaları döndürür ya da kaydırır | Son konfigürasyon hedefle eşleşiyor mu | P3 |
-| `sequence` | Bir sırayı tekrarlar (ses, ışık, basamak) | Dizi eşleşiyor mu | P3 |
+| `sequence` | Adımları ipuçlarından çıkan sırayla yapar (Bölüm 3: renkli vanalar) | Dizi eşleşiyor mu | — (Bölüm 3) |
 | `multi-stage` | Alt puzzle'ları sırayla çözer | Her aşama kendi tipine göre doğrulanır | P3 |
 
 ## 6. İpucu sistemi
@@ -126,4 +126,4 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 
 **Kapsamda:** Bölüm 1 (Sessiz Gözlemevi), envanter, günlük, 3 seviyeli ipucu, kayıtlar ekranı, bölüm listesi (1 bölüm), Google + misafir girişi (iOS'ta ayrıca Apple), ilerleme senkronizasyonu, kısmi çevrimdışı oynanış, tr + en metinler, hesap silme.
 
-**Kapsam dışı (P3):** Bölüm 2+, mechanical/sequence/multi-stage tipleri, push bildirimleri, liderlik tablosu, bölüm modunun web'de sunulması, kalan 8 dil, rozetler, sesli anlatım.
+**Kapsam dışı (P3):** Bölüm 2+, mechanical/multi-stage tipleri, push bildirimleri, liderlik tablosu, bölüm modunun web'de sunulması, kalan 8 dil, rozetler, sesli anlatım.

@@ -8,6 +8,7 @@ import { CodeRow, SymbolRow } from '../chapter/ChapterScreen';
 import { ItemIcon, Seal } from '../chapter/icons';
 import { chapterLabel, DocumentView } from '../chapter/panels';
 import { useChapter } from '../chapter/useChapter';
+import { ColourStack } from '../chapter/valves';
 
 /** Inventory, Journal and Records (04 §7–9, VS-006), filled from the chapter's progress. */
 
@@ -169,9 +170,10 @@ export function JournalScreen({ s }: { s: MobileStrings }) {
 function ClueFigure({ show, reveals }: { show: ClueShow; reveals: Record<string, unknown> }) {
   if ('seal' in show) return <Seal size={40} />;
   if ('glyphs' in show) return <SymbolRow ids={show.glyphs} />;
-  const got = reveals[show.reveal] as { symbols?: string[]; code?: string } | undefined;
+  const got = reveals[show.reveal] as { symbols?: string[]; code?: string; colours?: string[] } | undefined;
   if (got?.symbols) return <SymbolRow ids={got.symbols} arrows />;
   if (got?.code) return <CodeRow code={got.code} />;
+  if (got?.colours) return <ColourStack ids={got.colours} />;
   return null;
 }
 
@@ -207,8 +209,8 @@ export function RecordsScreen({ s }: { s: MobileStrings }) {
                 </strong>
                 {r.status === 'locked' && before && <small>{fill(s.chapterLockedWhy, { x: ct(before.def.content.title) })}</small>}
                 {playing && <small>{s.chapterPlaying}</small>}
+                <span className={r.status === 'completed' ? 'm-badge m-badge-done' : 'm-badge'}>{badge[r.status]}</span>
               </div>
-              <span className={r.status === 'completed' ? 'm-badge m-badge-done' : 'm-badge'}>{badge[r.status]}</span>
               {!playing && r.status !== 'locked' && (
                 <button
                   className="m-btn"

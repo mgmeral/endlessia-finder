@@ -101,6 +101,21 @@ export const handlers: Record<PuzzleType, PuzzleHandler> = {
     },
     solution: (n, sec) => (sec?.answer ? { type: 'submit', puzzle: n.id, answer: sec.answer } : null),
   },
+  sequence: {
+    on: ['submit'],
+    judge: (n, sec, a) => {
+      if (a.type !== 'submit' || a.puzzle !== n.id) return 'skip';
+      return sec?.answer !== undefined && sameAnswer(a.answer, sec.answer) ? 'solve' : 'wrong';
+    },
+    validate: (n, sec) => {
+      const out: string[] = [];
+      const steps = n.steps ?? [];
+      if (steps.length < 3 || new Set(steps).size !== steps.length) out.push('sequence needs at least three different steps');
+      if (sec?.answer?.split(',').sort().join() !== [...steps].sort().join()) out.push('sequence answer must use every step once');
+      return out;
+    },
+    solution: (n, sec) => (sec?.answer ? { type: 'submit', puzzle: n.id, answer: sec.answer } : null),
+  },
   'symbol-cipher': {
     // Chapter 1 uses it as a deduction node only: it is done when its lock opens (04 §5)
     on: [],
