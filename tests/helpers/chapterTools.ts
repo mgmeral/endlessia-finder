@@ -40,6 +40,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return [answer.split(',').flatMap((v, k) => (v === 'crossed' ? [lock.controls![k].id] : [])).join(', ')];
     case 'glass':
       return answer.split(',').map((id) => name('pane', id));
+    case 'gears':
+      return answer.split(',').flatMap((v, k) => (v === 'off' ? [] : [`${lock.controls![k].id} → ${v}`]));
     default:
       return [answer];
   }

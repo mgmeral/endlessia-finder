@@ -5,6 +5,7 @@ import { Keypad } from '../panels';
 import { BellPanel } from './BellPanel';
 import { ClockPanel } from './ClockPanel';
 import { CordPanel } from './CordPanel';
+import { GearPanel } from './GearPanel';
 import { GlassPanel } from './GlassPanel';
 import { LampPanel } from './LampPanel';
 import { MapPanel } from './MapPanel';
@@ -31,4 +32,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   type: { label: 'setType', Panel: TypePanel },
   points: { label: 'setPoints', Panel: PointsPanel },
   glass: { label: 'setGlass', Panel: GlassPanel },
+  gears: { label: 'setGears', Panel: GearPanel },
 };

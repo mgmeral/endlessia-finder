@@ -188,6 +188,16 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M23 28c4 .5 5-2 7-4.5 2-2.5 6-3 7.5-.5l4 1-3.5 1.5c0 5-4 7.5-8 7.5zM29 24.5c-1-3-3-5-4.5-6-.5 4 .5 7 3 8.5" fill="#ffe3d8" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
     </g>
   ),
+  // the wooden gear from the sack, flour still on it
+  'item-gear': (
+    <g>
+      <path d="M52.4 33.3L60.3 36.7L58.8 42.1L50.3 41M49 43.3L54.1 50.2L50.2 54.1L43.3 49M41 50.3L42.1 58.8L36.7 60.3L33.3 52.4M30.7 52.4L27.3 60.3L21.9 58.8L23 50.3M20.7 49L13.8 54.1L9.9 50.2L15 43.3M13.7 41L5.2 42.1L3.7 36.7L11.6 33.3M11.6 30.7L3.7 27.3L5.2 21.9L13.7 23M15 20.7L9.9 13.8L13.8 9.9L20.7 15M23 13.7L21.9 5.2L27.3 3.7L30.7 11.6M33.3 11.6L36.7 3.7L42.1 5.2L41 13.7M43.3 15L50.2 9.9L54.1 13.8L49 20.7M50.3 23L58.8 21.9L60.3 27.3L52.4 30.7" fill="#b98a54" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="32" cy="32" r="22" fill="#a8713f" stroke={INK} strokeWidth="1.5" />
+      <path d="M32 15v34M15 32h34" stroke="#7a4c2c" strokeWidth="5" />
+      <circle cx="32" cy="32" r="5" fill="#3a2717" stroke={INK} strokeWidth="1.5" />
+      <path d="M16 24c4-8 11-10 17-10-2 4-7 3-9 7-2 4-5 5-8 3zM40 48c4-1 7-4 9-8 1 5-3 10-9 8z" fill="#fbf4e2" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

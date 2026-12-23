@@ -1215,6 +1215,68 @@ body {
   outline: 2px solid var(--m-accent);
 }
 
+/* the gear wall: shafts on two ways, the gears in one row below */
+.m-gears {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #6b4529;
+  user-select: none;
+}
+.m-gears text {
+  text-anchor: middle;
+  font-weight: 700;
+  pointer-events: none;
+}
+.m-gear-num {
+  font-size: 7.4px;
+  fill: #ffffff;
+  stroke: #241a12;
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+.m-gear-side {
+  font-size: 4.6px;
+  fill: #ffffff;
+  stroke: #241a12;
+  stroke-width: 1;
+  paint-order: stroke;
+}
+.m-gear-id {
+  font-size: 7.4px;
+  fill: #ffe9b8;
+}
+.m-gear-shaft {
+  cursor: pointer;
+  outline: none;
+}
+.m-gear-shaft:focus-visible .m-gear-tap {
+  stroke: #ffffff;
+  stroke-width: 0.8;
+}
+.m-gear-spin {
+  animation: m-gear-spin 4s linear infinite;
+}
+@keyframes m-gear-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.m-gear-tray {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+.m-gear-piece svg {
+  width: 100%;
+  max-width: 46px;
+}
+.m-gear-piece b {
+  font-size: 15px;
+  line-height: 1.1;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
