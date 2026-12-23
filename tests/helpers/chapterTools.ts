@@ -36,6 +36,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return answer.split(',').flatMap((corner, k) => (corner === 'off' ? [] : [`${lock.controls![k].id} → ${name('corner', corner)}`]));
     case 'type':
       return [answer.replaceAll(',', '')];
+    case 'points':
+      return [answer.split(',').flatMap((v, k) => (v === 'crossed' ? [lock.controls![k].id] : [])).join(', ')];
     default:
       return [answer];
   }
@@ -76,6 +78,7 @@ export function textKeys(c: ChapterDef): Set<string> {
     if (verb === 'bells') for (const x of p.steps!) add(`${key}.bell.${x}`);
     if (verb === 'plates') for (const o of p.controls![0].options) if (o !== 'off') add(`${key}.corner.${o}`);
     if (verb === 'type') for (const x of ['paper', 'line']) add(`${key}.headline.${x}`);
+    if (verb === 'points') for (const x of ['siding', 'platform']) add(`${key}.board.${x}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

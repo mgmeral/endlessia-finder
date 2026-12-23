@@ -1096,6 +1096,45 @@ body {
   text-decoration: line-through;
 }
 
+/* the switch board: four tracks, eight switches, and the way of the train once it comes */
+.m-points {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+.m-points-knob {
+  cursor: pointer;
+  outline: none;
+}
+.m-points-knob:focus-visible circle {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+.m-points-way {
+  fill: none;
+  stroke: #ffcf5a;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: m-points-way 0.65s ease-in-out both;
+}
+.m-points-train {
+  animation: m-points-train 0.65s ease-in-out both;
+}
+@keyframes m-points-way {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes m-points-train {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 94%;
+  }
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;

@@ -10,7 +10,7 @@ export type TextKey = string;
 
 export type PuzzleType = 'hidden-object' | 'document' | 'environmental-reveal' | 'symbol-cipher' | 'numeric-lock' | 'sequence' | 'mechanical' | 'signal' | 'balance' | 'row';
 /** The kinds of lock a player can work, each with its own panel (src/mobile/chapter/locks). */
-export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map' | 'cords' | 'bells' | 'plates' | 'type';
+export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map' | 'cords' | 'bells' | 'plates' | 'type' | 'points';
 
 /** What must be true before a puzzle can be solved. */
 export type Requirement =

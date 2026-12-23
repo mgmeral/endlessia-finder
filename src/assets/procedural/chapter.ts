@@ -10,6 +10,7 @@ import { chapter011Assets } from './chapters/chapter011';
 import { chapter012Assets } from './chapters/chapter012';
 import { chapter013Assets } from './chapters/chapter013';
 import { chapter014Assets } from './chapters/chapter014';
+import { chapter015Assets } from './chapters/chapter015';
 import { disc, glyph, wall } from './chapters/kit';
 import { PAINTS } from './paints';
 import { h2 } from './pixel';
@@ -226,4 +227,4 @@ const tideMark = wall('tideMark', 64, 42, (S, p) => {
   }
 });
 
-export const chapterAssets: AssetDef[] = [archiveDoor, keypad, meridianSeal, plaque, symbolChart, starChart, faintMarks, inscription, vaultDoor, vaultDial, archivePlan, rulesFrame, floodDoor, waterGauge, tideMark, ...chapter004Assets, ...chapter005Assets, ...chapter006Assets, ...chapter007Assets, ...chapter008Assets, ...chapter009Assets, ...chapter010Assets, ...chapter011Assets, ...chapter012Assets, ...chapter013Assets, ...chapter014Assets];
+export const chapterAssets: AssetDef[] = [archiveDoor, keypad, meridianSeal, plaque, symbolChart, starChart, faintMarks, inscription, vaultDoor, vaultDial, archivePlan, rulesFrame, floodDoor, waterGauge, tideMark, ...chapter004Assets, ...chapter005Assets, ...chapter006Assets, ...chapter007Assets, ...chapter008Assets, ...chapter009Assets, ...chapter010Assets, ...chapter011Assets, ...chapter012Assets, ...chapter013Assets, ...chapter014Assets, ...chapter015Assets];

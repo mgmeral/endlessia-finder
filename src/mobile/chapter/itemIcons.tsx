@@ -167,6 +167,19 @@ const ITEMS: Record<string, ReactNode> = {
       <circle cx="41" cy="21" r="2.6" fill="#7a5a20" />
     </g>
   ),
+  // the crank of the switch board: a square socket, an iron arm, a red grip
+  'item-handle': (
+    <g>
+      <path d="M17 47L47 22" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+      <path d="M17 47L47 22" stroke="#8b959b" strokeWidth="7" strokeLinecap="round" />
+      <path d="M17 45L46 21" stroke="#c9d1d5" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="48" r="10" fill="#8b959b" stroke={INK} strokeWidth="1.5" />
+      <path d="M12 44h8v8h-8z" fill={INK} />
+      <path d="M42 8h12v24a6 6 0 0 1-12 0z" fill="#c0463a" stroke={INK} strokeWidth="1.5" />
+      <path d="M42 8h12v5H42z" fill="#e0b354" stroke={INK} strokeWidth="1.5" />
+      <path d="M45.5 16v15" stroke="#e58a78" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
