@@ -180,6 +180,14 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M45.5 16v15" stroke="#e58a78" strokeWidth="2" strokeLinecap="round" />
     </g>
   ),
+  // the missing glass of the round window: long, red, a bird cut into it
+  'item-glass': (
+    <g>
+      <path d="M20 8Q32 3 44 8L39 57Q32 54 25 57Z" fill="#d94f3d" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M24 11L28 53" stroke="#f39a86" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M23 28c4 .5 5-2 7-4.5 2-2.5 6-3 7.5-.5l4 1-3.5 1.5c0 5-4 7.5-8 7.5zM29 24.5c-1-3-3-5-4.5-6-.5 4 .5 7 3 8.5" fill="#ffe3d8" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
