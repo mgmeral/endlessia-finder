@@ -13,6 +13,7 @@ function tiny(): { content: ChapterContent; secrets: ChapterSecrets } {
       id: 'tiny',
       contentVersion: 1,
       title: 'tiny',
+      intro: 'tiny.intro',
       startAreas: ['room'],
       areas: [
         { id: 'room', cell: { x: 0, y: 0 }, title: 'room' },

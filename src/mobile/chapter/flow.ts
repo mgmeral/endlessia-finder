@@ -1,4 +1,4 @@
-import { iidOf } from '../../../shared/content/chapters/chapter-001/map';
+import { iidOf } from '../../../shared/content/chapters/kit';
 import { interactionText } from '../../../shared/puzzle/engine';
 import type { Action, ChapterContent, ChapterState, Id, Result, TextKey } from '../../../shared/puzzle/model';
 import type { IsoCell } from '../../../shared/world/iso/types';
@@ -46,6 +46,8 @@ interface InspectView {
   verb: 'read' | 'take' | 'keypad' | null;
   /** Symbols to draw under the text (the revealed inscription), in order. */
   symbols: string[] | null;
+  /** Digits to draw under the text (a revealed number), in the order written. */
+  code: string | null;
 }
 
 /** What the inspect sheet shows for an object, given the progress after the tap. */
@@ -57,12 +59,13 @@ export function inspectView(content: ChapterContent, state: ChapterState, iid: I
   // nothing left to do: the record is taken, the lock is open
   if (verb === 'take' && content.puzzles.some((p) => p.target === iid && state.solved.includes(p.id))) verb = null;
   if (verb === 'keypad' && inter.puzzle && state.solved.includes(inter.puzzle)) verb = null;
-  // a revealed inscription keeps showing its symbols every time it is looked at
+  // what a reveal gave (symbols, a number) keeps showing every time the object is looked at
   const reveal = content.puzzles.find((p) => p.type === 'environmental-reveal' && p.onSolve.some((e) => e.type === 'setFlag' && inter.after?.some((a) => a.flag === e.id)));
   const rv = reveal?.onSolve.find((e) => e.type === 'reveal');
-  const payload = rv && 'id' in rv ? (state.reveals[rv.id] as { symbols?: unknown } | undefined) : undefined;
+  const payload = rv && 'id' in rv ? (state.reveals[rv.id] as { symbols?: unknown; code?: unknown } | undefined) : undefined;
   const symbols = Array.isArray(payload?.symbols) ? payload.symbols.filter((x): x is string => typeof x === 'string') : null;
-  return { title: text.title, text: text.text, verb, symbols };
+  const code = typeof payload?.code === 'string' ? payload.code : null;
+  return { title: text.title, text: text.text, verb, symbols, code };
 }
 
 /** 05 §5: after three wrong codes the hint button is highlighted, until the lock opens. */

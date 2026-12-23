@@ -66,14 +66,19 @@ export interface Interaction {
   useText?: Record<Id, TextKey>;
 }
 
+/** What the journal draws under a clue: the Meridian seal, fixed glyphs, or what a reveal gave. */
+export type ClueShow = { seal: true } | { glyphs: string[] } | { reveal: Id };
+
 export interface ChapterContent {
   id: Id;
   contentVersion: number;
   title: TextKey;
+  /** The opening lines shown on the first start. */
+  intro: TextKey;
   startAreas: Id[];
   areas: { id: Id; cell: { x: number; y: number }; title: TextKey }[];
   items: { id: Id; title: TextKey; text: TextKey }[];
-  clues: { id: Id; kind: 'note' | 'symbol'; text: TextKey }[];
+  clues: { id: Id; kind: 'note' | 'symbol'; text: TextKey; show?: ClueShow }[];
   /** `table`: symbol → value rows drawn under the text with the symbols' pictures (what the body says in words). */
   documents: { id: Id; title: TextKey; body: TextKey; table?: { symbol: string; value: string }[] }[];
   records: { id: Id; title: TextKey; quote: TextKey }[];
@@ -94,6 +99,8 @@ export interface ChapterSecrets {
 export interface ChapterState {
   chapter: Id;
   contentVersion: number;
+  /** Drawn once per game: where the game starts, where the hidden thing lies, what the code is. 0 = as designed. */
+  variant: number;
   status: 'active' | 'completed';
   areas: Id[];
   items: Id[];

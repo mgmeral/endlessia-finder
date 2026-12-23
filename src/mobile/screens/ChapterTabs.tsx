@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { fill } from '../../i18n';
+import type { ClueShow } from '../../../shared/puzzle/model';
 import type { MobileStrings } from '../strings';
 import { tapHaptic } from '../settings';
-import { SymbolRow } from '../chapter/ChapterScreen';
+import { CodeRow, SymbolRow } from '../chapter/ChapterScreen';
 import { ItemIcon, Seal } from '../chapter/icons';
-import { DocumentView } from '../chapter/panels';
+import { chapterLabel, DocumentView } from '../chapter/panels';
 import { useChapter } from '../chapter/useChapter';
 
 /** Inventory, Journal and Records (04 §7–9, VS-006), filled from the chapter's progress. */
@@ -84,7 +86,6 @@ export function JournalScreen({ s }: { s: MobileStrings }) {
   const [doc, setDoc] = useState<string | null>(null);
   const c = authority.content;
   const clues = (kind: 'note' | 'symbol') => c.clues.filter((x) => x.kind === kind && state?.clues.includes(x.id));
-  const order = (state?.reveals['rv-inscription'] as { symbols?: string[] } | undefined)?.symbols ?? [];
 
   let body: React.ReactNode;
   if (tab === 'journalDocs') {
@@ -108,6 +109,7 @@ export function JournalScreen({ s }: { s: MobileStrings }) {
         {notes.map((n) => (
           <li key={n.id} className="m-card">
             {ct(n.text)}
+            {n.show && <ClueFigure show={n.show} reveals={state?.reveals ?? {}} />}
           </li>
         ))}
       </ul>
@@ -119,9 +121,7 @@ export function JournalScreen({ s }: { s: MobileStrings }) {
         {syms.map((n) => (
           <li key={n.id} className="m-card">
             <span>{ct(n.text)}</span>
-            {n.id === 'clue-seal' && <Seal size={40} />}
-            {n.id === 'clue-symbol-names' && <SymbolRow ids={['crescent', 'eye', 'key', 'star']} ct={ct} />}
-            {n.id === 'clue-inscription-order' && <SymbolRow ids={order} ct={ct} arrows />}
+            {n.show && <ClueFigure show={n.show} reveals={state?.reveals ?? {}} />}
           </li>
         ))}
       </ul>
@@ -165,11 +165,22 @@ export function JournalScreen({ s }: { s: MobileStrings }) {
   );
 }
 
-/** Meridian records and the chapter list (04 §9). */
+/** What a journal entry draws under its text: the seal, fixed glyphs, or what a reveal gave (symbols or a number). */
+function ClueFigure({ show, reveals }: { show: ClueShow; reveals: Record<string, unknown> }) {
+  if ('seal' in show) return <Seal size={40} />;
+  if ('glyphs' in show) return <SymbolRow ids={show.glyphs} />;
+  const got = reveals[show.reveal] as { symbols?: string[]; code?: string } | undefined;
+  if (got?.symbols) return <SymbolRow ids={got.symbols} arrows />;
+  if (got?.code) return <CodeRow code={got.code} />;
+  return null;
+}
+
+/** Meridian records of every chapter, and the chapter list (04 §9): an open chapter is played from here. */
 export function RecordsScreen({ s }: { s: MobileStrings }) {
-  const { authority, state, ct } = useChapter();
-  const c = authority.content;
-  const recs = c.records.filter((r) => state?.records.includes(r.id));
+  const { chapter, chapters, choose, ct } = useChapter();
+  const nav = useNavigate();
+  const recs = chapters.flatMap((r) => r.def.content.records.filter((x) => r.records.includes(x.id)));
+  const badge = { completed: s.chapterDone, active: s.chapterActive, new: s.chapterNew, locked: s.chapterLocked };
   return (
     <Screen title={s.tabRecords}>
       {recs.length ? (
@@ -185,13 +196,34 @@ export function RecordsScreen({ s }: { s: MobileStrings }) {
       )}
       <h2 className="m-section">{s.chaptersTitle}</h2>
       <ul className="m-list">
-        <li className="m-card m-chapter-row">
-          <strong>
-            {s.chapterLabel} · {ct(c.title)}
-          </strong>
-          <span className={state?.status === 'completed' ? 'm-badge m-badge-done' : 'm-badge'}>{state?.status === 'completed' ? s.chapterDone : s.chapterActive}</span>
-        </li>
-        <li className="m-card m-chapter-row m-muted">{s.chapterSoon}</li>
+        {chapters.map((r) => {
+          const playing = r.def === chapter;
+          const before = r.def.after ? chapters.find((c) => c.def.content.id === r.def.after) : undefined;
+          return (
+            <li key={r.def.content.id} className={r.status === 'locked' ? 'm-card m-chapter-row m-muted' : 'm-card m-chapter-row'}>
+              <div className="m-chapter-name">
+                <strong>
+                  {chapterLabel(s, r.def)} · {ct(r.def.content.title)}
+                </strong>
+                {r.status === 'locked' && before && <small>{fill(s.chapterLockedWhy, { x: ct(before.def.content.title) })}</small>}
+                {playing && <small>{s.chapterPlaying}</small>}
+              </div>
+              <span className={r.status === 'completed' ? 'm-badge m-badge-done' : 'm-badge'}>{badge[r.status]}</span>
+              {!playing && r.status !== 'locked' && (
+                <button
+                  className="m-btn"
+                  onClick={() => {
+                    tapHaptic();
+                    choose(r.def.content.id);
+                    nav('/explore', { replace: true });
+                  }}
+                >
+                  {s.chapterPlay}
+                </button>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Screen>
   );

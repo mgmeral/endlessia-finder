@@ -1,14 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CH001_TEXT } from '../../../shared/content/chapters/chapter-001/text';
+import { CHAPTERS, type ChapterDef, type Variation } from '../../../shared/content/chapters';
 import type { Action, ChapterState, Id, Result } from '../../../shared/puzzle/model';
 import { lang } from '../../i18n';
-import { chapterOne, type ChapterAuthority } from './authority';
+import { localAuthority, type ChapterAuthority } from './authority';
+import { CHOICE_KEY, chooseChapter, fillVars, overview, type ChapterRow } from './chapters';
+import { ChapterSave, preferencesStore, type ProgressStore } from './store';
 
 /**
- * The chapter as the screens see it: the current progress, the one way to change it (`act`, via the
- * authority) and the item the player is holding in "use" mode (04 §7).
+ * The chapter as the screens see it: which one is played, the current progress, the one way to
+ * change it (`act`, via the authority) and the item the player is holding in "use" mode (04 §7).
  */
 interface ChapterCtx {
+  chapter: ChapterDef;
+  /** This game of the chapter (start room, answers); null until the progress is read. */
+  variation: Variation | null;
+  /** Every chapter with its status, for the chapter list. */
+  chapters: ChapterRow[];
+  /** Play another (open) chapter. */
+  choose(id: Id): void;
   authority: ChapterAuthority;
   state: ChapterState | null;
   act(action: Action): Promise<Result>;
@@ -26,60 +35,119 @@ interface ChapterCtx {
 
 const Ctx = createContext<ChapterCtx | null>(null);
 
-/** Chapter texts: Turkish or English, never a raw key on screen for a known key. */
-function chapterText(key: string | undefined) {
+// the keys carry their chapter's prefix, so one table holds them all (the list names every chapter)
+const TEXT = {
+  tr: Object.assign({}, ...CHAPTERS.map((c) => c.text.tr)) as Record<string, string>,
+  en: Object.assign({}, ...CHAPTERS.map((c) => c.text.en)) as Record<string, string>,
+};
+
+/** Chapter texts: Turkish or English, never a raw key on screen for a known key; `{name}` takes this game's value. */
+function chapterText(key: string | undefined, vars: Record<string, string> = {}) {
   if (!key) return '';
-  const table = lang === 'tr' ? CH001_TEXT.tr : CH001_TEXT.en;
-  return table[key] ?? CH001_TEXT.en[key] ?? key;
+  return fillVars((lang === 'tr' ? TEXT.tr : TEXT.en)[key] ?? TEXT.en[key] ?? key, vars);
 }
 
-export function ChapterProvider({ children, authority: given }: { children: ReactNode; authority?: ChapterAuthority }) {
-  const authority = useMemo(() => given ?? chapterOne(), [given]);
+async function loadAll(store: ProgressStore, now: number) {
+  const states = new Map<Id, ChapterState>();
+  for (const c of CHAPTERS) states.set(c.content.id, await new ChapterSave(c.content, store).load(now));
+  return states;
+}
+
+export function ChapterProvider({ children, store = preferencesStore }: { children: ReactNode; store?: ProgressStore }) {
+  const [rows, setRows] = useState<ChapterRow[] | null>(null);
+  const [chapter, setChapter] = useState<ChapterDef | null>(null);
   const [state, setState] = useState<ChapterState | null>(null);
   const [using, setUsing] = useState<Id | null>(null);
   const [justCompleted, setJustCompleted] = useState(false);
   // actions run one after another: a double tap must not apply two actions to the same old state
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
+  const refresh = useCallback(async () => {
+    const r = overview(CHAPTERS, await loadAll(store, Date.now()));
+    setRows(r);
+    return r;
+  }, [store]);
+
+  // the first chapter to show: the one played last, if it is still open
   useEffect(() => {
+    void (async () => {
+      const r = await refresh();
+      let saved: string | null = null;
+      try {
+        saved = await store.get(CHOICE_KEY);
+      } catch {
+        /* storage unavailable */
+      }
+      setChapter(chooseChapter(r, saved));
+    })();
+  }, [refresh, store]);
+
+  const authority = useMemo(() => (chapter ? localAuthority(chapter, store) : null), [chapter, store]);
+  const variant = state?.variant;
+  const variation = useMemo(() => (chapter && variant !== undefined ? chapter.vary(variant) : null), [chapter, variant]);
+  const ct = useCallback((key: string | undefined) => chapterText(key, variation?.vars), [variation]);
+
+  useEffect(() => {
+    if (!authority) return;
+    setState(null);
+    setUsing(null);
+    setJustCompleted(false);
     void authority.load().then(setState);
   }, [authority]);
+
+  const choose = useCallback(
+    (id: Id) => {
+      const row = rows?.find((r) => r.def.content.id === id);
+      if (!row || row.status === 'locked' || row.def === chapter) return;
+      setChapter(row.def);
+      void store.set(CHOICE_KEY, id).catch(() => {});
+    },
+    [rows, chapter, store],
+  );
 
   const act = useCallback(
     (action: Action) => {
       const run = queue.current.then(async () => {
-        const r = await authority.act(action);
+        const r = await authority!.act(action);
         setState(r.state);
-        if (r.completed) setJustCompleted(true);
+        if (r.completed) {
+          setJustCompleted(true);
+          void refresh(); // the next chapter opens
+        }
         return r;
       });
       queue.current = run.catch(() => {});
       return run;
     },
-    [authority],
+    [authority, refresh],
   );
 
   const hint = useCallback(
     async (level: 1 | 2 | 3) => {
-      const h = await authority.hint(level);
+      const h = await authority!.hint(level);
       if (!h) return null;
       setState(h.state);
-      return { target: h.target, text: chapterText(h.text) };
+      return { target: h.target, text: chapterText(h.text, chapter?.vary(h.state.variant).vars) };
     },
-    [authority],
+    [authority, chapter],
   );
 
   const reset = useCallback(async () => {
     setUsing(null);
     setJustCompleted(false);
-    setState(await authority.reset());
-  }, [authority]);
+    setState(await authority!.reset());
+    void refresh();
+  }, [authority, refresh]);
 
-  const value = useMemo<ChapterCtx>(
-    () => ({ authority, state, act, hint, reset, using, setUsing, ct: chapterText, justCompleted, dismissCompleted: () => setJustCompleted(false) }),
-    [authority, state, act, hint, reset, using, justCompleted],
+  const value = useMemo<ChapterCtx | null>(
+    () =>
+      chapter && authority && rows
+        ? { chapter, variation, chapters: rows, choose, authority, state, act, hint, reset, using, setUsing, ct, justCompleted, dismissCompleted: () => setJustCompleted(false) }
+        : null,
+    [chapter, variation, rows, choose, authority, state, act, hint, reset, using, ct, justCompleted],
   );
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  // nothing to show until the chapter list is read (a few ms from local storage)
+  return value ? <Ctx.Provider value={value}>{children}</Ctx.Provider> : null;
 }
 
 export function useChapter() {

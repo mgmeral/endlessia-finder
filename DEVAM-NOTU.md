@@ -176,7 +176,7 @@ cd C:\Projects\coolmet\Endlessia
 npm run check              # typecheck + test + web build + mobil build
 npm test                   # yalnızca testler
 npm run test:coverage      # coverage (coverage/ klasörü)
-npm run build:mobile       # dist-mobile (üretim, API: https://endlessia.fun)
+npm run build:mobile       # dist-mobile (üretim, sunucusuz: hiçbir yere istek atmaz)
 npm run cap:sync           # build:mobile + Android/iOS'a kopyala
 npm run dev:mobile         # http://localhost:5174/mobile.html (yerel Express gerekir: npm run dev:server)
 ```
@@ -205,7 +205,8 @@ npx cap run ios --target <UDID>
 ## 8. Dikkat edilecekler
 
 - **Golden testler:** Dünya üretimi bilerek değiştirilirse önce `WORLD_VERSION` artırılır, sonra `npm run test:golden:update` çalıştırılır. Testler bu ikisinden yalnızca biri değişirse bilerek düşer.
-- **Misafir modu (mobil):** Üretim build'inde derleme anında kapalı. Geliştirme build'i: `ENDLESSIA_DEV_API_BASE=<https dev api> npm run build:mobile:dev` (yayın adresi reddedilir). Cihazda `http` engellenir, HTTPS bir geliştirme API'si gerekir.
+- **Sunucu (mobil):** Üretim build'i sunucusuzdur; hesap bölümü ve sonsuz dünya önizlemesi görünmez. Kendi sunucumuz olunca: `VITE_API_BASE=<https adresimiz> npm run build:mobile`. coolmet'in adresleri (`endlessia.fun`, `*.metehanmeral.workers.dev`) build'de reddedilir.
+- **Misafir modu (mobil):** Üretim build'inde derleme anında kapalı. Geliştirme build'i: `ENDLESSIA_DEV_API_BASE=<https dev api> npm run build:mobile:dev` (coolmet'in adresleri reddedilir). Cihazda `http` engellenir, HTTPS bir geliştirme API'si gerekir.
 - **CapacitorHttp açık:** Worker'da CORS olmadığı için şu an mobilde API'ye erişimin tek yolu bu. MOB-001.11'den önce kapatılmamalı.
 - **Doku büyümesi:** Sonsuz keşifte sınırsız (70 sn'de 4.920 → 15.182). Bölüm modunda PERF-009 ile ele alınacak.
 - **Yerel sunucular:** Arka planda başlatılan node süreçleri, görev durdurulsa da açık kalabiliyor. Port 3001, 5173, 5174 ya da 4173 doluysa önce eski süreci kapat.

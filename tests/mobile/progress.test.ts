@@ -1,5 +1,6 @@
 /** VS-005: local progress survives a restart; a broken or foreign save starts the chapter over. */
 import { describe, expect, it } from 'vitest';
+import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { CH001 } from '../../shared/content/chapters/chapter-001/content';
 import { CH001_SECRETS } from '../../shared/content/chapters/chapter-001/secret';
 import { initialState } from '../../shared/puzzle/engine';
@@ -132,7 +133,7 @@ describe('local progress (VS-005)', () => {
 
 describe('ChapterSource (ENG-001/003)', () => {
   it('keeps the camera out of the closed archive and opens it with the lock', () => {
-    const src = new ChapterSource(CH001, initialState(CH001, 0));
+    const src = new ChapterSource(CHAPTER_001, initialState(CH001, 0));
     expect(src.canEnter(1, 1)).toBe(true);
     expect(src.canEnter(1, 0)).toBe(false);
     expect(src.isExplored(1, 0)).toBe(false);
@@ -147,7 +148,7 @@ describe('ChapterSource (ENG-001/003)', () => {
 
   it('reports only rooms whose picture changed, and closed rooms after a restart', () => {
     const s0 = initialState(CH001, 0);
-    const src = new ChapterSource(CH001, s0);
+    const src = new ChapterSource(CHAPTER_001, s0);
     expect(src.update({ ...s0, seen: ['b-tube-1'] })).toEqual([]);
     expect(src.update({ ...s0, flags: ['tube-opened'] })).toEqual([{ x: 2, y: 1 }]);
     expect(src.update({ ...s0, areas: [...CH001.startAreas, 'archive'] })).toEqual([{ x: 2, y: 1 }]); // the tube closes again

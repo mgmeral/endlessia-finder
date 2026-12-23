@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { deleteAccount, getMe, type Me } from '../../api';
+import { HAS_API } from '../../core/config';
+import { fill } from '../../i18n';
 import { useChapter } from '../chapter/useChapter';
 import { BottomSheet } from '../components/BottomSheet';
 import { saveSettings, settings, tapHaptic } from '../settings';
@@ -9,6 +11,7 @@ import type { MobileStrings } from '../strings';
 /**
  * Profile (MOB-002.1/.2): who is signed in, the player's settings, and deleting the account inside
  * the app (SEC-006; Apple 5.1.1(v), Google Play). Sign-in itself arrives with AUTH-004/006.
+ * A build without a server has no accounts and no endless world, so it shows neither.
  */
 export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean }) {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
@@ -18,12 +21,12 @@ export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [restart, setRestart] = useState(false);
-  const { reset } = useChapter();
+  const { reset, authority, ct } = useChapter();
   const nav = useNavigate();
 
   // the account may change while the tab is away (a guest session in the dev build), so look again
   useEffect(() => {
-    if (!active) return;
+    if (!active || !HAS_API) return;
     void getMe()
       .then(setMe)
       .catch(() => setMe(null));
@@ -49,16 +52,20 @@ export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean
     <section className="m-screen">
       <h1 className="m-screen-title">{s.tabProfile}</h1>
 
-      <h2 className="m-section">{s.account}</h2>
-      {me === undefined ? (
-        <p className="m-muted">{s.loading}</p>
-      ) : me ? (
-        <div className="m-card">
-          <strong>{me.guest ? s.guestAccount : me.name}</strong>
-          {me.email && <span className="m-muted">{me.email}</span>}
-        </div>
-      ) : (
-        <p className="m-muted">{s.signedOut}</p>
+      {HAS_API && (
+        <>
+          <h2 className="m-section">{s.account}</h2>
+          {me === undefined ? (
+            <p className="m-muted">{s.loading}</p>
+          ) : me ? (
+            <div className="m-card">
+              <strong>{me.guest ? s.guestAccount : me.name}</strong>
+              {me.email && <span className="m-muted">{me.email}</span>}
+            </div>
+          ) : (
+            <p className="m-muted">{s.signedOut}</p>
+          )}
+        </>
       )}
       {note && (
         <p className="m-note" role="status">
@@ -78,13 +85,15 @@ export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean
         <input type="checkbox" role="switch" checked={haptics} onChange={(e) => void toggleHaptics(e.target.checked)} />
       </label>
 
-      <button className="m-btn m-wide m-world-link" onClick={() => nav('/world', { replace: true })}>
-        {s.worldPreview}
-      </button>
+      {HAS_API && (
+        <button className="m-btn m-wide m-world-link" onClick={() => nav('/world', { replace: true })}>
+          {s.worldPreview}
+        </button>
+      )}
 
       {restart && (
         <BottomSheet title={s.restartChapter} closeLabel={s.close} onClose={() => setRestart(false)}>
-          <p>{s.restartWhat}</p>
+          <p>{fill(s.restartWhat, { x: ct(authority.content.title) })}</p>
           <div className="m-row m-sheet-actions">
             <button className="m-btn" onClick={() => setRestart(false)}>
               {s.cancel}

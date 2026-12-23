@@ -693,6 +693,14 @@ body {
   color: var(--m-fg);
   font-size: 12px;
 }
+/* one digit of a number found in the scene (the catalogue card) */
+.m-digit {
+  min-width: 40px;
+  padding: 8px 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
 .m-arrow {
   color: var(--m-muted);
 }

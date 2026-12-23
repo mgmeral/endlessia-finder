@@ -18,6 +18,7 @@ export const CH001: ChapterContent = {
   id: 'chapter-001',
   contentVersion: 1,
   title: 'ch001.title',
+  intro: 'ch001.intro',
   startAreas: ['entrance-hall', 'workshop', 'library', 'observation-room'],
   areas: [
     { id: 'archive', cell: { x: 1, y: 0 }, title: 'ch001.area.archive' },
@@ -29,10 +30,10 @@ export const CH001: ChapterContent = {
   items: [{ id: 'item-brass-lens', title: 'ch001.item.lens.title', text: 'ch001.item.lens.text' }],
   clues: [
     { id: 'clue-archive-needs-code', kind: 'note', text: 'ch001.clue.needs-code' },
-    { id: 'clue-seal', kind: 'symbol', text: 'ch001.clue.seal' },
+    { id: 'clue-seal', kind: 'symbol', text: 'ch001.clue.seal', show: { seal: true } },
     { id: 'clue-symbol-table', kind: 'note', text: 'ch001.clue.symbol-table' },
-    { id: 'clue-symbol-names', kind: 'symbol', text: 'ch001.clue.symbol-names' },
-    { id: 'clue-inscription-order', kind: 'symbol', text: 'ch001.clue.inscription' },
+    { id: 'clue-symbol-names', kind: 'symbol', text: 'ch001.clue.symbol-names', show: { glyphs: ['crescent', 'eye', 'key', 'star'] } },
+    { id: 'clue-inscription-order', kind: 'symbol', text: 'ch001.clue.inscription', show: { reveal: 'rv-inscription' } },
     { id: 'clue-telescope-empty', kind: 'note', text: 'ch001.clue.telescope-empty' },
   ],
   documents: [

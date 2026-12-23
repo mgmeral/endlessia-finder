@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CH001 } from '../../shared/content/chapters/chapter-001/content';
+import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { chapter001Cells } from '../../shared/content/chapters/chapter-001/map';
 import { CH001_SECRETS } from '../../shared/content/chapters/chapter-001/secret';
 import type { ChapterState } from '../../shared/puzzle/model';
@@ -147,7 +148,7 @@ describe('Chapter 1 played through the screen logic', () => {
     await p.restart();
     expect(p.state).toMatchObject({ status: 'completed', completedAt: 1_000 + 17 * 60_000, records: ['record-meridian-001'] });
     // a finished chapter can still be walked through: every door stays open (05 §8)
-    const src = new ChapterSource(CH001, p.state);
+    const src = new ChapterSource(CHAPTER_001, p.state);
     for (const a of CH001.areas) expect(src.canEnter(a.cell.x, a.cell.y)).toBe(true);
   });
 
@@ -168,7 +169,7 @@ describe('Chapter 1 played through the screen logic', () => {
     await p.restart();
     expect(p.state.areas).toEqual(CH001.startAreas);
     expect(p.state.items).toEqual([]);
-    expect(new ChapterSource(CH001, p.state).canEnter(1, 0)).toBe(false);
+    expect(new ChapterSource(CHAPTER_001, p.state).canEnter(1, 0)).toBe(false);
   });
 
   it('hints follow progress and stay readable after a restart', async () => {
@@ -191,7 +192,7 @@ describe('the header names an open room (VS-008)', () => {
   it('keeps the last open room over a closed room or empty space; a picked object names its room until released', async () => {
     const p = new Player();
     await p.restart();
-    const t = new RoomTitle(new ChapterSource(CH001, p.state));
+    const t = new RoomTitle(new ChapterSource(CHAPTER_001, p.state));
     expect(t.area).toBeNull(); // before the camera reports anything: the chapter label
     expect(t.camera(1, 1)).toBe('entrance-hall');
     expect(t.camera(1, 0)).toBe('entrance-hall'); // the locked archive (P-1)
@@ -210,7 +211,7 @@ describe('the header names an open room (VS-008)', () => {
     const p = new Player();
     await p.restart();
     await p.code('2714');
-    const t = new RoomTitle(new ChapterSource(CH001, p.state));
+    const t = new RoomTitle(new ChapterSource(CHAPTER_001, p.state));
     expect(t.camera(1, 0)).toBe('archive');
   });
 });

@@ -1,7 +1,8 @@
 /** VS-002/VS-003: CHAPTER-001 content, map and texts (05 §11 criteria 1 and 2). */
 import { describe, expect, it } from 'vitest';
 import { CH001 } from '../../shared/content/chapters/chapter-001/content';
-import { chapter001Cells, iidOf } from '../../shared/content/chapters/chapter-001/map';
+import { chapter001Cells } from '../../shared/content/chapters/chapter-001/map';
+import { iidOf } from '../../shared/content/chapters/kit';
 import { CH001_SECRETS } from '../../shared/content/chapters/chapter-001/secret';
 import { CH001_TEXT } from '../../shared/content/chapters/chapter-001/text';
 import { apply, initialState, interactionText } from '../../shared/puzzle/engine';

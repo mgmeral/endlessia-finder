@@ -1,5 +1,4 @@
-import { CH001 } from '../../../shared/content/chapters/chapter-001/content';
-import { CH001_SECRETS } from '../../../shared/content/chapters/chapter-001/secret';
+import type { ChapterDef } from '../../../shared/content/chapters';
 import { apply, initialState } from '../../../shared/puzzle/engine';
 import { hintTarget, takeHint } from '../../../shared/puzzle/graph';
 import type { Action, ChapterContent, ChapterSecrets, ChapterState, Id, Result, TextKey } from '../../../shared/puzzle/model';
@@ -35,17 +34,26 @@ export class LocalAuthority implements ChapterAuthority {
   private state!: ChapterState;
   private save: ChapterSave;
 
+  /**
+   * `secrets`: fixed, or the answers of each game's variant; `roll` draws the variant of a new game
+   * (0, the designed game, unless the caller asks for variety).
+   */
   constructor(
     readonly content: ChapterContent,
-    private secrets: ChapterSecrets,
+    private secretsOf: ChapterSecrets | ((variant: number) => ChapterSecrets),
     store?: ProgressStore,
     private now: () => number = Date.now,
+    private roll: () => number = () => 0,
   ) {
     this.save = new ChapterSave(content, store);
   }
 
+  private get secrets() {
+    return typeof this.secretsOf === 'function' ? this.secretsOf(this.state.variant) : this.secretsOf;
+  }
+
   async load() {
-    this.state = await this.save.load(this.now());
+    this.state = await this.save.load(this.now(), this.roll());
     return this.state;
   }
 
@@ -88,11 +96,15 @@ export class LocalAuthority implements ChapterAuthority {
 
   async reset() {
     await this.save.clear();
-    this.state = initialState(this.content, this.now());
+    this.state = initialState(this.content, this.now(), this.roll());
     await this.save.save(this.state);
     return this.state;
   }
 }
 
-/** The one chapter of the prototype. */
-export const chapterOne = (store?: ProgressStore) => new LocalAuthority(CH001, CH001_SECRETS, store);
+/** A variant for a new game: any 31-bit number but 0 (the designed game). */
+export const randomVariant = () => 1 + Math.floor(Math.random() * 0x7ffffffe);
+
+/** A chapter played on the device; every new game is a different variant. */
+export const localAuthority = (chapter: ChapterDef, store?: ProgressStore) =>
+  new LocalAuthority(chapter.content, (v) => chapter.vary(v).secrets, store, Date.now, randomVariant);

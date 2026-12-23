@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { ChapterState } from '../../../shared/puzzle/model';
+import { CHAPTERS, type ChapterDef } from '../../../shared/content/chapters';
+import type { ChapterState, Result } from '../../../shared/puzzle/model';
 import { fill } from '../../i18n';
 import { back } from '../back';
 import { BottomSheet } from '../components/BottomSheet';
 import { outcomeHaptic, tapHaptic } from '../settings';
 import type { MobileStrings } from '../strings';
+import { nextChapter } from './chapters';
 import { Glyph, Seal } from './icons';
 import { useChapter } from './useChapter';
 
@@ -29,7 +31,7 @@ function Overlay({ label, onClose, children, className = '' }: { label: string; 
 
 /** A document page (04 §8): the full text, as found. */
 export function DocumentView({ s, doc, onClose }: { s: MobileStrings; doc: string; onClose: () => void }) {
-  const { authority, ct } = useChapter();
+  const { chapter, authority, ct } = useChapter();
   const d = authority.content.documents.find((x) => x.id === doc);
   if (!d) return null;
   return (
@@ -49,7 +51,7 @@ export function DocumentView({ s, doc, onClose }: { s: MobileStrings; doc: strin
                   <td>
                     <Glyph id={r.symbol} size={30} />
                   </td>
-                  <td>{ct(`ch001.symbol.${r.symbol}`)}</td>
+                  <td>{ct(`${chapter.key}.symbol.${r.symbol}`)}</td>
                   <td className="m-doc-value">{r.value}</td>
                 </tr>
               ))}
@@ -64,10 +66,12 @@ export function DocumentView({ s, doc, onClose }: { s: MobileStrings; doc: strin
   );
 }
 
-/** The archive keypad (05 §5): four boxes, 0–9, delete, confirm. */
-export function Keypad({ s, puzzle, onClose, onOpened }: { s: MobileStrings; puzzle: string; onClose: () => void; onOpened: () => void }) {
+/** A code lock (05 §5): one box per digit, 0–9, delete, confirm. */
+export function Keypad({ s, puzzle, onClose, onOpened }: { s: MobileStrings; puzzle: string; onClose: () => void; onOpened: (r: Result) => void }) {
   const { act, authority, ct, state } = useChapter();
   const digits = authority.content.puzzles.find((p) => p.id === puzzle)?.digits ?? 4;
+  // the object the lock belongs to names it, and says when it is open
+  const lock = authority.content.interactions.find((i) => i.verb === 'keypad' && i.puzzle === puzzle);
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
@@ -86,7 +90,7 @@ export function Keypad({ s, puzzle, onClose, onOpened }: { s: MobileStrings; puz
     setBusy(false);
     if (r.outcome === 'solved' || r.outcome === 'already_solved') {
       outcomeHaptic('medium');
-      onOpened();
+      onOpened(r);
       return;
     }
     outcomeHaptic('light');
@@ -96,9 +100,9 @@ export function Keypad({ s, puzzle, onClose, onOpened }: { s: MobileStrings; puz
   };
 
   return (
-    <Overlay label={ct('ch001.a-keypad.title')} onClose={onClose} className="m-keypad-layer">
+    <Overlay label={ct(lock?.title)} onClose={onClose} className="m-keypad-layer">
       <div className="m-keypad">
-        <h2>{ct('ch001.a-keypad.title')}</h2>
+        <h2>{ct(lock?.title)}</h2>
         <div key={shake} className={shake ? 'm-code m-shake' : 'm-code'} aria-live="polite" aria-label={code.split('').join(' ')}>
           {Array.from({ length: digits }, (_, k) => (
             <span key={k} className="m-code-box">
@@ -107,7 +111,7 @@ export function Keypad({ s, puzzle, onClose, onOpened }: { s: MobileStrings; puz
           ))}
         </div>
         <p className="m-keypad-msg" role="status">
-          {open ? ct('ch001.a-keypad.open') : msg ?? ' '}
+          {open ? ct(lock?.after?.[0]?.text) : msg ?? ' '}
         </p>
         <div className="m-keys">
           {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
@@ -180,8 +184,9 @@ const minutes = (ms: number) => Math.max(1, Math.round(ms / 60000));
 
 /** Chapter end (05 §8): the record card, its words and the statistics. */
 export function ChapterEnd({ s, state, onRecords, onClose }: { s: MobileStrings; state: ChapterState; onRecords: () => void; onClose: () => void }) {
-  const { authority, ct } = useChapter();
+  const { authority, ct, choose } = useChapter();
   const rec = authority.content.records[0];
+  const next = nextChapter(CHAPTERS, authority.content.id);
   return (
     <Overlay label={s.endTitle} onClose={onClose} className="m-end">
       <p className="m-end-kicker">{s.endTitle}</p>
@@ -207,7 +212,12 @@ export function ChapterEnd({ s, state, onRecords, onClose }: { s: MobileStrings;
         </div>
       </dl>
       <div className="m-end-actions">
-        <button className="m-btn m-btn-primary" onClick={onRecords}>
+        {next && (
+          <button className="m-btn m-btn-primary" onClick={() => (onClose(), choose(next.content.id))}>
+            {fill(s.endNext, { x: ct(next.content.title) })}
+          </button>
+        )}
+        <button className={next ? 'm-btn' : 'm-btn m-btn-primary'} onClick={onRecords}>
           {s.endToRecords}
         </button>
         <button className="m-btn" onClick={onClose}>
@@ -220,15 +230,19 @@ export function ChapterEnd({ s, state, onRecords, onClose }: { s: MobileStrings;
 
 /** First start: the chapter's opening lines. */
 export function Intro({ s, onStart }: { s: MobileStrings; onStart: () => void }) {
-  const { ct } = useChapter();
+  const { authority, chapter, ct } = useChapter();
+  const c = authority.content;
   return (
-    <Overlay label={ct('ch001.title')} onClose={onStart} className="m-intro">
-      <p className="m-end-kicker">{s.chapterLabel}</p>
-      <h1>{ct('ch001.title')}</h1>
-      <p>{ct('ch001.intro')}</p>
+    <Overlay label={ct(c.title)} onClose={onStart} className="m-intro">
+      <p className="m-end-kicker">{chapterLabel(s, chapter)}</p>
+      <h1>{ct(c.title)}</h1>
+      <p>{ct(c.intro)}</p>
       <button className="m-btn m-btn-primary" onClick={onStart}>
         {s.start}
       </button>
     </Overlay>
   );
 }
+
+/** "Chapter 2": the chapter's place in the play order. */
+export const chapterLabel = (s: MobileStrings, c: ChapterDef) => fill(s.chapterN, { x: String(CHAPTERS.indexOf(c) + 1) });

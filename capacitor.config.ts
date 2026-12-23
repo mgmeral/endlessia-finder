@@ -10,9 +10,9 @@ const config: CapacitorConfig = {
   webDir: 'dist-mobile',
   backgroundColor: '#0b0d1a',
   plugins: {
-    // The app runs on https://localhost (Android) / capacitor://localhost (iOS) and talks to
-    // https://endlessia.fun. The Worker sends no CORS headers, so on native platforms fetch goes
-    // through Capacitor's native HTTP layer instead of the WebView (built into @capacitor/core).
+    // The app runs on https://localhost (Android) / capacitor://localhost (iOS). If it is built with
+    // a server (VITE_API_BASE), that is another origin, so on native platforms fetch goes through
+    // Capacitor's native HTTP layer instead of the WebView (built into @capacitor/core).
     CapacitorHttp: { enabled: true },
   },
 };

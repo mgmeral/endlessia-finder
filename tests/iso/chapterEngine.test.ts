@@ -9,7 +9,9 @@ import { mount, roomCenter, setReducedMotion, unmountAll, type Mounted } from '.
 import type { Container } from 'pixi.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CH001 } from '../../shared/content/chapters/chapter-001/content';
-import { chapter001Cells, iidOf } from '../../shared/content/chapters/chapter-001/map';
+import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
+import { chapter001Cells } from '../../shared/content/chapters/chapter-001/map';
+import { iidOf } from '../../shared/content/chapters/kit';
 import { CH001_SECRETS } from '../../shared/content/chapters/chapter-001/secret';
 import { initialState } from '../../shared/puzzle/engine';
 import type { Action, ChapterState } from '../../shared/puzzle/model';
@@ -58,7 +60,7 @@ const PATH: Action[] = [
 async function chapterScreen(opts: Partial<IsoOptions> = {}, screen = { width: 900, height: 900 }, store = new MemoryStore(), { focus = false } = {}) {
   const auth = new LocalAuthority(CH001, CH001_SECRETS, store, () => 1000);
   let state = await auth.load();
-  const source = new ChapterSource(CH001, state);
+  const source = new ChapterSource(CHAPTER_001, state);
   const cells: { x: number; y: number }[] = [];
   const named: (string | null)[] = [];
   const picks: { x: number; y: number; ids: string[] }[] = [];

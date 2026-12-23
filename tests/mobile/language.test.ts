@@ -60,7 +60,8 @@ describe('chapter texts', () => {
   it.each(['tr', 'en'] as const)('in %s the symbol names match the chart and the strong lock hint matches the answer', (lang) => {
     for (const [id, name] of Object.entries(NAME[lang])) expect(CH001_TEXT[lang][`ch001.symbol.${id}`]).toBe(name);
     for (const name of Object.values(NAME[lang])) expect(CH001_TEXT[lang]['ch001.c-symbol-chart.text']).toContain(name);
-    expect(CH001_TEXT[lang]['ch001.hint.lock.3']).toContain(CH001_SECRETS.puzzles['pz-archive-lock'].answer);
+    // the code changes from game to game: the text only holds its place (tests/puzzle/variants.test.ts)
+    expect(CH001_TEXT[lang]['ch001.hint.lock.3']).toContain('{code}');
   });
 
   it('weaker hints never give the code away', () => {

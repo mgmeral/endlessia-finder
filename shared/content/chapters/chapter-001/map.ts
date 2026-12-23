@@ -1,5 +1,7 @@
-import type { IsoCell, IsoItem, WallArt, WallSpec } from '../../../world/iso/types';
+import type { IsoCell } from '../../../world/iso/types';
 import type { RoomKind } from '../../../world/types';
+import { WALL, art, door, item, room, type MapView } from '../kit';
+import { layout001 } from './variant';
 
 /**
  * CHAPTER-001 map (05 §2, CH001-001): five hand-made rooms in their own coordinate space. What the
@@ -13,43 +15,7 @@ import type { RoomKind } from '../../../world/types';
  *   (1,2) C library ───────── (2,2) D observation room
  */
 
-export interface MapView {
-  flags: readonly string[];
-  reveals: Readonly<Record<string, unknown>>;
-}
-
-const item = (kind: string, i: number, j: number, a: number, b: number, iid: string | null, p: IsoItem['p'] = {}): IsoItem => ({
-  kind,
-  i,
-  j,
-  a,
-  b,
-  p: iid ? { ...p, iid } : p,
-});
-const art = (wall: 'ne' | 'nw', at: number, z: number, asset: string, iid: string | null, p: WallArt['p'] = {}): WallArt => ({
-  wall,
-  at,
-  z,
-  asset,
-  p: iid ? { ...p, iid } : p,
-});
-const WALL: WallSpec = { kind: 'wall', door: 0 };
-const door = (at: number): WallSpec => ({ kind: 'door', door: at });
-
-function cell(x: number, y: number, room: RoomKind, parts: Pick<IsoCell, 'ne' | 'nw' | 'wall' | 'floor' | 'items' | 'art'>): IsoCell {
-  return {
-    x,
-    y,
-    seed: 0x0b5e + x * 31 + y,
-    conceptId: 0,
-    templateId: `chapter-001:${x},${y}`,
-    room,
-    outdoor: false,
-    people: [],
-    story: { id: 'chapter', a: '' },
-    ...parts,
-  };
-}
+const cell = (x: number, y: number, kind: RoomKind, parts: Pick<IsoCell, 'ne' | 'nw' | 'wall' | 'floor' | 'items' | 'art'>) => room('chapter-001', 0x0b5e, x, y, kind, parts);
 
 const STONE = { base: '#cfc4b0', trim: '#6d5a4b' };
 const NIGHT = { base: '#3d4766', trim: '#c9a25b' };
@@ -58,6 +24,8 @@ export function chapter001Cells(view: MapView): IsoCell[] {
   const has = (f: string) => view.flags.includes(f);
   const archiveOpen = has('archive-open');
   const order = (view.reveals['rv-inscription'] as { symbols?: string[] } | null | undefined)?.symbols;
+  // where the pipes, the roll and the navy tube lie on the bench this game
+  const [p1, roll, tube, p2] = layout001(view.variant ?? 0).bench;
 
   const hall = cell(1, 1, 'gallery', {
     ne: archiveOpen ? door(56) : WALL,
@@ -88,10 +56,10 @@ export function chapter001Cells(view: MapView): IsoCell[] {
     art: [art('ne', 70, 46, 'window', null, { sky: 'night', v: 1 }), art('nw', 76, 48, 'pegboard', 'b-pegboard')],
     items: [
       item('workbench', 14, 4, 26, 12, 'b-workbench', { v: 3 }),
-      item('pipe', 16, 7, 8, 3, 'b-tube-1', { lift: 17 }),
-      item('paperRoll', 24, 11, 8, 3, 'b-roll', { lift: 17 }),
-      item('telescopeTube', 31, 6, 8, 3, 'b-telescope-tube', { lift: 17, open: has('tube-opened') }),
-      item('pipe', 30, 12, 8, 3, 'b-tube-2', { lift: 17 }),
+      item('pipe', p1[0], p1[1], 8, 3, 'b-tube-1', { lift: 17 }),
+      item('paperRoll', roll[0], roll[1], 8, 3, 'b-roll', { lift: 17 }),
+      item('telescopeTube', tube[0], tube[1], 8, 3, 'b-telescope-tube', { lift: 17, open: has('tube-opened') }),
+      item('pipe', p2[0], p2[1], 8, 3, 'b-tube-2', { lift: 17 }),
       item('telescopeBroken', 56, 44, 20, 12, 'b-telescope'),
       item('globe', 72, 22, 8, 8, 'b-globe'),
       item('cabinet', 88, 4, 12, 8, 'b-cabinet', { v: 1 }),
@@ -142,19 +110,13 @@ export function chapter001Cells(view: MapView): IsoCell[] {
       item('cabinet', 10, 4, 12, 8, 'e-shelves', { v: 3 }),
       item('cabinet', 24, 4, 12, 8, 'e-shelves', { v: 3 }),
       item('cabinet', 4, 30, 8, 12, 'e-shelves', { v: 2, axis: 'y' }),
-      item('crate', 84, 16, 8, 8, 'e-boxes', { goods: 0 }),
-      item('crate', 90, 28, 8, 8, 'e-boxes', { goods: 0 }),
+      item('archiveBox', 84, 16, 8, 6, 'e-boxes', { tape: true }),
+      item('archiveBox', 90, 28, 8, 6, 'e-boxes', { tape: true }),
       item('recordCase', 56, 54, 12, 10, 'e-record-case', { empty: has('record-taken') }),
-      item('desk', 20, 80, 24, 12, 'e-desk-note', { c: '#5d4037', monitors: 0, v: 7 }),
+      item('writingDesk', 20, 80, 24, 12, 'e-desk-note', { c: '#5d4037', note: true }),
     ],
   });
 
   return [archive, hall, workshop, library, observation];
 }
 
-/** The interaction id of a picked object (engine pick ids: `i<k>` items, `a<k>` wall art). */
-export function iidOf(c: IsoCell, pickId: string): string | null {
-  const k = Number(pickId.slice(1));
-  const v = pickId[0] === 'i' ? c.items[k]?.p.iid : pickId[0] === 'a' ? c.art[k]?.p.iid : undefined;
-  return typeof v === 'string' ? v : null;
-}

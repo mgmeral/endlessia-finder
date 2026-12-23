@@ -1,159 +1,379 @@
-/** Isometric props of Chapter 1, the Silent Observatory (05 §10). `p.lift` raises a prop onto a table. */
+/**
+ * Isometric props of the chapters, drawn with the scenery kit like the rest of the world.
+ * Chapter 1, the Silent Observatory (05 §10): telescopes, tubes, books, the lectern, the coat rack,
+ * the record case. Chapter 2, the Archive Below: the spiral stair, card catalogues, typewriter,
+ * ledger, archive boxes and deposit boxes. `p.lift` raises a prop onto a table (px).
+ */
 import type { IsoItem } from '../../shared/world/iso/types';
-import { hiCanvas, box, outline, px, shade, type BoxStyle, type C2 } from './raster';
+import { faceLabel } from './furniture-kit';
+import { h2, px, shade } from './raster';
+import { grit, noise, propMaker, wood, type Hit, type Kit, type KitSprite } from './scenery-kit';
 
-interface ChapterSprite {
-  frames: HTMLCanvasElement[];
-  fps: number;
-  gx: number;
-  gy: number;
-}
+const prop = propMaker(96, 12);
 
-const HMAX = 80;
-type Draw = (ctx: C2, gx: number, gy: number, f: number) => void;
-function prop(a: number, b: number, draw: Draw, frames = 1, fps = 1): ChapterSprite {
-  const gx = 2 * b + 12;
-  const gy = HMAX + 6;
-  const list: HTMLCanvasElement[] = [];
-  for (let f = 0; f < frames; f++) list.push(outline(hiCanvas(2 * (a + b) + 24, a + b + HMAX + 12, (ctx) => draw(ctx, gx, gy, f)), 0.45));
-  return { frames: list, fps, gx, gy };
-}
-const P = (gx: number, gy: number, i: number, j: number, z = 0) => ({ x: gx + 2 * (i - j), y: gy + i + j - z });
-const B = (ctx: C2, gx: number, gy: number, i: number, j: number, z: number, a: number, b: number, h: number, st: BoxStyle | string) => {
-  const p = P(gx, gy, i, j, z);
-  box(ctx, p.x, p.y, a, b, h, st);
-};
+const NAVY = '#2e4a7d';
+const BRASS = '#c9a14a';
+const GLASS = '#a8d8ff';
+const HOLE = '#0d0f14';
+const STEEL = '#8b949a';
+const lift = (it: IsoItem) => Number(it.p.lift ?? 0);
+/** A glint in the frames that show it: a small cross of light at a 3D point. */
+const glint = (k: Kit, i: number, j: number, z: number) =>
+  k.after((ctx) => {
+    const q = k.at(i, j, z);
+    px(ctx, q.x - 0.5, q.y - 3, 1, 5, '#fff8d6');
+    px(ctx, q.x - 2.5, q.y - 1, 5, 1, '#fff8d6');
+  });
 
-const NAVY = { top: '#2e4a7d', left: '#1f3358', right: '#27406b' };
-const BRASS = { top: '#e0b354', left: '#a37b2c', right: '#c3963f' };
+// ---------------------------------------------------------------- chapter 1
 
-/** A telescope tube lying along X from i = 0 to `len`, on a mount of height `z`. */
-function tube(ctx: C2, gx: number, gy: number, len: number, z: number, front: boolean) {
-  B(ctx, gx, gy, 0, 1, z, len, 4, 4, NAVY);
-  B(ctx, gx, gy, len - 3, 1, z, 2, 4, 4, BRASS);
-  if (front) B(ctx, gx, gy, len, 1, z, 3, 4, 4, { top: '#3d5d96', left: '#27406b', right: '#a8d8ff' });
-}
-
-function telescopeBroken(): ChapterSprite {
-  return prop(20, 12, (ctx, gx, gy) => {
-    for (const [li, lj] of [[4, 2], [14, 2], [9, 9]]) B(ctx, gx, gy, li, lj, 0, 2, 2, 14, '#5d4037');
-    tube(ctx, gx, gy, 16, 14, false);
-    // the empty lens mount: a dark ring
-    const m = P(gx, gy, 16, 3, 18);
-    px(ctx, m.x - 1, m.y - 2, 3, 3, '#111');
+/** The workshop telescope: tripod, navy tube, and an empty lens mount at the front. */
+function telescopeBroken(): KitSprite {
+  return prop(20, 12, (k) => {
+    for (const [i, j] of [[3, 2], [15, 2], [9, 11]]) k.rod([i, j, 0], [9, 6, 16], 0.45, wood('#5d4037', 'z'));
+    k.box(7.5, 4.5, 15, 3, 3, 3, '#3e2a1f', { soft: 0.3 });
+    k.wheel('i', 9, 6, 21, 2, 16, (h) => (h.f === 0 ? (Math.hypot(h.u, h.v) < 1.3 ? HOLE : BRASS) : h.v > 13.4 && h.v < 15 ? BRASS : NAVY), { gloss: true });
+    // the front part that was taken off lies under it
+    k.wheel('i', 13, 9.5, 0.9, 0.9, 3, (h) => (h.f === 0 ? HOLE : BRASS));
   });
 }
 
-function telescopeLarge(): ChapterSprite {
-  return prop(24, 16, (ctx, gx, gy) => {
-    for (const [li, lj] of [[4, 4], [18, 4], [11, 13]]) B(ctx, gx, gy, li, lj, 0, 2, 2, 22, '#4e342e');
-    B(ctx, gx, gy, 9, 6, 22, 6, 6, 3, '#6d4c41');
-    for (let k = 0; k < 6; k++) B(ctx, gx, gy, 4 + k * 3, 6, 25 + k * 3, 4, 5, 5, k === 5 ? BRASS : NAVY);
-  });
-}
-
-/** The hidden object: a navy tube with a brass ring. Glints every other frame until it is opened. */
-function telescopeTube(it: IsoItem): ChapterSprite {
-  const z = Number(it.p.lift ?? 0);
-  const open = !!it.p.open;
-  return prop(8, 3, (ctx, gx, gy, f) => {
-    B(ctx, gx, gy, 0, 0, z, 7, 3, 3, NAVY);
-    B(ctx, gx, gy, 5, 0, z, 2, 3, 3, BRASS);
-    if (open) {
-      const m = P(gx, gy, 7, 1, z + 2);
-      px(ctx, m.x - 1, m.y - 1, 2, 2, '#111');
-    } else if (f === 1) {
-      const g = P(gx, gy, 6, 1, z + 4);
-      px(ctx, g.x - 1, g.y - 3, 1, 5, '#fff8d6');
-      px(ctx, g.x - 3, g.y - 1, 5, 1, '#fff8d6');
+/** The observation room telescope: turned pier, a long tube raised to the sky, finder and eyepiece. */
+function telescopeLarge(): KitSprite {
+  return prop(24, 16, (k) => {
+    k.box(8, 4, 0, 8, 8, 2, wood('#4e342e'), { soft: 0.3 });
+    k.turn(12, 8, [[2, 1.6], [4, 1.1], [16, 0.9], [18, 1.5], [20, 1.5]], wood('#5d4037', 'z'));
+    k.box(10.5, 6.5, 20, 3, 3, 3, '#3a3f46', { soft: 0.3 });
+    k.rod([3, 8, 19], [21, 8, 46], 2.1, NAVY, 2.5, { gloss: true });
+    for (const t of [0.12, 0.55, 0.97]) {
+      const i = 3 + 18 * t;
+      const z = 19 + 27 * t;
+      k.rod([i - 0.35, 8, z - 0.5], [i + 0.35, 8, z + 0.5], 2.5 + 0.4 * t, BRASS, 2.5 + 0.4 * t, { gloss: true });
     }
+    k.rod([3, 8, 19], [1, 8, 16], 0.7, BRASS);
+    k.rod([6, 5.6, 26], [14, 5.6, 38], 0.6, '#1f3358');
+  });
+}
+
+/** The hidden object: a navy tube with a brass ring, the lens showing at its end until it is taken. */
+function telescopeTube(it: IsoItem): KitSprite {
+  const z = lift(it);
+  const open = !!it.p.open;
+  return prop(8, 3, (k, f) => {
+    k.wheel('i', 4, 1.5, z + 1.5, 1.4, 7, (h) => {
+      if (h.f === 0) return Math.hypot(h.u, h.v) < 0.9 ? (open ? HOLE : GLASS) : BRASS;
+      return h.v > 5 && h.v < 6.2 ? BRASS : NAVY;
+    }, { gloss: true });
+    if (!open && f === 1) glint(k, 7.6, 1.5, z + 3);
   }, open ? 1 : 2, 1);
 }
 
-function pipe(it: IsoItem): ChapterSprite {
-  const z = Number(it.p.lift ?? 0);
-  return prop(8, 3, (ctx, gx, gy) => {
-    B(ctx, gx, gy, 0, 0, z, 8, 2, 2, { top: '#95a5a6', left: '#6c7a7b', right: '#7f8c8d' });
-    B(ctx, gx, gy, 2, 0, z + 2, 1, 2, 1, '#a0522d');
+/** A rusty water pipe with a flange. */
+function pipe(it: IsoItem): KitSprite {
+  const z = lift(it);
+  const rust = grit('#8e9598', 0.1);
+  return prop(8, 3, (k) => {
+    k.wheel('i', 4, 1.5, z + 1.1, 1, 8, (h) => (h.f === 0 ? (Math.hypot(h.u, h.v) < 0.6 ? '#2b2b2b' : '#7d8487') : noise(h.i * 0.9, h.z * 0.6, 3) > 0.6 ? '#8a5a3b' : rust(h)));
+    k.wheel('i', 2.4, 1.5, z + 1.1, 1.25, 0.6, '#7a8285');
   });
 }
 
-function paperRoll(it: IsoItem): ChapterSprite {
-  const z = Number(it.p.lift ?? 0);
-  return prop(8, 3, (ctx, gx, gy) => {
-    B(ctx, gx, gy, 0, 0, z, 8, 3, 3, { top: '#f5ecd7', left: '#d9cfb8', right: '#e8dfc7' });
-    B(ctx, gx, gy, 3, 0, z, 1, 3, 3, '#c0392b');
+/** An empty star chart, rolled up and tied with a red band. */
+function paperRoll(it: IsoItem): KitSprite {
+  const z = lift(it);
+  return prop(8, 3, (k) => {
+    k.wheel('i', 4, 1.5, z + 1.4, 1.3, 8, (h) => (h.f === 0 ? (Math.floor(Math.hypot(h.u, h.v) * 3) % 2 ? '#e8dcc0' : '#d4c7a6') : h.v > 3 && h.v < 4 ? '#b03a2e' : '#f1e6cc'));
   });
 }
 
-function journalBook(it: IsoItem): ChapterSprite {
-  const z = Number(it.p.lift ?? 0);
-  const taken = !!it.p.read;
-  return prop(6, 4, (ctx, gx, gy) => {
-    B(ctx, gx, gy, 0, 0, z, 6, 4, 2, { top: taken ? '#7b4b2a' : '#8e4b23', left: '#5d3317', right: '#6e3d1c' });
-    B(ctx, gx, gy, 1, 1, z + 2, 4, 2, 0, '#c9a25b');
+/** A closed book lying flat: covers, the page block between them, a gold frame on the top cover. */
+function book(k: Kit, z: number, a: number, b: number, cover: string, gold: string, title?: (u: number, v: number) => boolean) {
+  k.box(0, 0, z, a, b, 0.6, cover);
+  k.box(0.2, 0.3, z + 0.6, a - 0.4, b - 0.5, 1.6, (h) => (h.f === 0 ? '#f2ead6' : (h.v * 4) % 1 < 0.5 ? '#e6dcc3' : '#f6efdc'));
+  k.box(0, 0, z + 2.2, a, b, 0.7, (h) => {
+    if (h.f !== 0) return cover;
+    const e = Math.min(h.u, h.v, a - h.u, b - h.v);
+    return (e > 0.45 && e < 0.7) || title?.(h.u, h.v) ? gold : cover;
+  }, { soft: 0.2 });
+  k.box(-0.15, 0, z, 0.5, b, 2.9, shade(cover, 0.85), { soft: 0.25 }); // spine
+}
+
+/** E.V.'s astronomy journal: worn brown leather, a gold frame and the initials. */
+function journalBook(it: IsoItem): KitSprite {
+  return prop(6, 4, (k) => book(k, lift(it), 6, 4, '#7a3f1f', '#d9b04f', (u, v) => v > 1.5 && v < 2.5 && (Math.abs(u - 2.2) < 0.35 || Math.abs(u - 3.8) < 0.35)));
+}
+
+/** The red book of the founders, standing up: gold bands and lettering on its spine. */
+function foundersBook(it: IsoItem): KitSprite {
+  const z = lift(it);
+  const red = '#a8322a';
+  return prop(3, 4, (k) => {
+    k.box(0, 0, z, 3, 4, 7, (h) => {
+      if (h.f === 0) return h.u > 0.3 && h.u < 2.7 && h.v > 0.3 && h.v < 3.7 ? '#efe6cf' : red;
+      if (h.f === 1) {
+        if ((h.v > 0.8 && h.v < 1.3) || (h.v > 5.7 && h.v < 6.2)) return '#e2b84e';
+        if (h.v > 2.6 && h.v < 4.4 && h.u > 1 && h.u < 3 && h2(Math.floor(h.u * 4), Math.floor(h.v * 2)) % 3) return '#e2b84e';
+      }
+      return red;
+    }, { soft: 0.15 });
   });
 }
 
-function lectern(): ChapterSprite {
-  return prop(10, 8, (ctx, gx, gy) => {
-    B(ctx, gx, gy, 3, 2, 0, 4, 4, 18, { top: '#6d4c41', left: '#4e342e', right: '#5d4037' });
-    B(ctx, gx, gy, 0, 0, 18, 10, 8, 2, { top: '#8d6e63', left: '#5d4037', right: '#6d4c41' });
-    // the open visitor book
-    B(ctx, gx, gy, 1, 1, 20, 4, 6, 1, '#f5f0e1');
-    B(ctx, gx, gy, 5, 1, 20, 4, 6, 1, '#ece4cf');
-    const l = P(gx, gy, 2, 3, 21);
-    px(ctx, l.x, l.y, 5, 1, '#8a8073');
+/** The visitor book's lectern: a turned post, a sloping desk and the book lying open on it. */
+function lectern(): KitSprite {
+  return prop(10, 8, (k) => {
+    k.box(2, 1.5, 0, 6, 5, 1.2, wood('#4e342e'), { soft: 0.3 });
+    k.turn(5, 4, [[1.2, 1.3], [2.5, 0.9], [14, 0.8], [16.5, 1.4]], wood('#6d4c41', 'z'));
+    k.box(0.5, 0.5, 16.5, 9, 7, 1.5, wood('#5d4037'));
+    k.quad([0, 0, 22], [10, 0, 22], [10, 8, 18], [0, 8, 18], wood('#7b5a45', 'i'));
+    k.box(0.4, 7.5, 17.6, 9.2, 0.6, 1.4, wood('#5d4037')); // the lip that holds the book
+    const pages = (h: Hit) => ((h.v * 9) % 1 < 0.35 && h.v > 0.1 && h.v < 0.9 && Math.abs(h.u - 0.5) > 0.06 && h.u > 0.08 && h.u < 0.92 ? '#a9a291' : '#fbf6e8');
+    k.skin(12, 6, (u, v) => {
+      const j = 1 + v * 6;
+      const bulge = Math.sin(Math.min(u, 1 - u) * 2 * 1.5) * 0.9;
+      return [1 + u * 8, j, 22.5 - (4 * j) / 8 + bulge];
+    }, pages);
   });
 }
 
-function coatRack(): ChapterSprite {
-  return prop(4, 4, (ctx, gx, gy) => {
-    B(ctx, gx, gy, 0, 0, 0, 4, 4, 1, '#4e342e');
-    B(ctx, gx, gy, 1, 1, 1, 2, 2, 38, '#5d4037');
-    B(ctx, gx, gy, -1, 1, 30, 3, 2, 8, '#6d5a4b');
-    B(ctx, gx, gy, 2, -1, 34, 2, 3, 6, '#3d4a5c');
+/** Coat stand: turned pole on three feet, brass hooks, the one coat left behind and a hat. */
+function coatRack(): KitSprite {
+  return prop(4, 4, (k) => {
+    k.turn(2, 2, [[0, 1.3], [0.8, 1.1], [1.4, 0.45], [38, 0.38], [40, 0.6], [41, 0.2]], wood('#5d4037', 'z'));
+    for (const a of [0.4, 2.5, 4.6]) k.rod([2, 2, 1.4], [2 + Math.cos(a) * 2, 2 + Math.sin(a) * 2, 0.3], 0.3, '#4e342e');
+    for (const a of [0, 1.6, 3.2, 4.8]) k.rod([2, 2, 36], [2 + Math.cos(a) * 1.6, 2 + Math.sin(a) * 1.6, 37.6], 0.18, BRASS);
+    const coat = '#3d4a5c';
+    k.ell(3.1, 2.4, 25, 1.4, 1.7, 10, (h) => (Math.abs(h.j - 2.4) < 0.15 && h.z < 33 ? shade(coat, 0.7) : coat));
+    k.ell(2.9, 2.3, 33.5, 1.2, 1.6, 2.6, coat);
+    k.tube(2, 2, 40.4, 1.7, 0.3, '#2f2a26');
+    k.tube(2, 2, 40.6, 1.1, 1.8, '#2f2a26', { r2: 0.9 });
   });
 }
 
-/** Glass case with the sealed file of Meridian Record 001; empty once taken. */
-function recordCase(it: IsoItem): ChapterSprite {
+/** Glass case on an oak cabinet with the sealed record file; empty once it is taken. */
+function recordCase(it: IsoItem): KitSprite {
   const empty = !!it.p.empty;
-  return prop(12, 10, (ctx, gx, gy, f) => {
-    B(ctx, gx, gy, 0, 0, 0, 12, 10, 14, { top: '#5d4037', left: '#3e2723', right: '#4e342e' });
+  return prop(12, 10, (k, f) => {
+    k.box(0, 0, 0, 12, 10, 12, (h) => {
+      if (h.f === 2 && Math.abs(h.v - 6) < 0.25) return '#2b1d14';
+      if (h.f === 2 && Math.abs(h.v - 9) < 0.5 && Math.abs(h.u - 6) < 0.6) return BRASS;
+      return wood('#5d4037', h.f === 1 ? 'j' : 'i')(h);
+    }, { soft: 0.3 });
     if (!empty) {
-      B(ctx, gx, gy, 3, 3, 14, 6, 4, 1, '#efe3c6');
-      B(ctx, gx, gy, 5, 4, 15, 2, 2, 0, '#a83232');
+      k.box(3, 2.5, 12, 6, 5, 0.8, '#e9dcc0');
+      k.box(5.6, 2.4, 12.8, 0.8, 5.2, 0.35, '#a83232');
+      k.ell(6, 5, 13.4, 1, 1, 0.9, '#9e2a2a', { gloss: true });
     }
-    // glass: only the frame and a highlight, so the file shows through
-    for (const [li, lj] of [[0, 0], [11, 0], [0, 9], [11, 9]]) B(ctx, gx, gy, li, lj, 14, 1, 1, 12, '#b08d57');
-    B(ctx, gx, gy, 0, 0, 26, 12, 10, 1, { top: 'rgba(200,230,255,0.25)', left: 'rgba(200,230,255,0.2)', right: 'rgba(200,230,255,0.2)', edge: false });
-    if (!empty && f === 1) {
-      const g = P(gx, gy, 10, 8, 22);
-      px(ctx, g.x, g.y - 2, 1, 4, '#ffffff');
-    }
+    for (const [i, j] of [[0, 0], [12, 0], [0, 10], [12, 10]]) k.rod([i, j, 12], [i, j, 24], 0.3, BRASS);
+    for (const [p, q] of [[[0, 0], [12, 0]], [[0, 10], [12, 10]], [[0, 0], [0, 10]], [[12, 0], [12, 10]]] as const) k.rod([p[0], p[1], 24], [q[0], q[1], 24], 0.3, BRASS);
+    k.box(0.1, 0.1, 12, 11.8, 9.8, 12, '#d6ecff', { alpha: 0.16 });
+    if (!empty && f === 1) glint(k, 10.5, 8.5, 22);
   }, empty ? 1 : 2, 1);
 }
 
-/** A highlighted book on a shelf: the founders' history (05 §3 C). */
-function foundersBook(): ChapterSprite {
-  return prop(3, 4, (ctx, gx, gy) => {
-    B(ctx, gx, gy, 0, 0, 0, 3, 4, 7, { top: '#c0392b', left: '#922b21', right: shade('#c0392b', 0.9) });
-    B(ctx, gx, gy, 0, 1, 7, 3, 1, 0, '#f1c40f');
+// ---------------------------------------------------------------- chapter 2
+
+/** Iron spiral stair up to the observatory: a steel column, chequer-plate treads and a railing. */
+function spiralStair(): KitSprite {
+  return prop(16, 16, (k) => {
+    const c = 8;
+    const step = 0.62;
+    const tread = (h: Hit) => ((Math.floor(h.u * 6) + Math.floor(h.v * 5)) % 2 ? '#5b6168' : '#666c73');
+    k.tube(c, c, 0, 0.9, 64, '#3a3f45');
+    const rail: [number, number, number][] = [];
+    for (let n = 0; n < 13; n++) {
+      const a0 = n * step - 1.2;
+      const z = 3 + n * 4.4;
+      k.skin(6, 3, (u, v) => {
+        const an = a0 + u * step;
+        const r = 0.8 + v * 6.6;
+        return [c + Math.cos(an) * r, c + Math.sin(an) * r, z];
+      }, tread);
+      k.skin(6, 1, (u, v) => {
+        const an = a0 + u * step;
+        return [c + Math.cos(an) * 7.4, c + Math.sin(an) * 7.4, z - v * 1.1];
+      }, '#4a4f55');
+      const an = a0 + step / 2;
+      const x = c + Math.cos(an) * 7;
+      const y = c + Math.sin(an) * 7;
+      k.rod([x, y, z], [x, y, z + 9], 0.16, '#2e3237');
+      rail.push([x, y, z + 9]);
+    }
+    k.path(rail, 0.3, '#2e3237');
   });
 }
 
-/** Steady motes of dust in the light (05 §2), drawn only when the player has not asked for less motion. */
-function dustMotes(): ChapterSprite {
-  return prop(20, 20, (ctx, gx, gy, f) => {
-    for (let k = 0; k < 10; k++) {
-      const p = P(gx, gy, (k * 7) % 20, (k * 11) % 20, 20 + ((k * 13 + f * 3) % 30));
-      px(ctx, p.x, p.y, 1, 1, 'rgba(255,244,214,0.7)');
+/** Card catalogue: an oak cabinet of small drawers with brass label holders. `locked`: the red 1987 drawer; `open`: pulled out, its card showing. */
+function cardCatalog(it: IsoItem): KitSprite {
+  const a = it.a;
+  const b = it.b;
+  const H = 26;
+  const locked = !!it.p.locked;
+  // the cabinet with the red drawer has fewer, larger drawers, so the red one can be seen on a phone
+  const cols = Math.max(2, Math.round(a / (locked ? 4.7 : 3.4)));
+  const cw = a / cols;
+  const rows = locked ? 4 : 6;
+  const rh = (H - 5) / rows;
+  const red = { col: Math.floor(cols / 2), row: 1 };
+  const open = locked && !!it.p.open;
+  const oak = '#8a5a36';
+  return prop(a, b, (k) => {
+    k.box(0, 0, 0, a, b, 3, wood('#5a3a24'));
+    k.box(0, 0, 3, a, b, H - 3, (h) => {
+      if (h.f !== 2) return wood(oak, h.f === 0 ? 'i' : 'z')(h);
+      const col = Math.floor(h.u / cw);
+      const row = Math.floor((h.v - 1) / rh);
+      const du = h.u - col * cw;
+      const dv = h.v - 1 - row * rh;
+      if (h.v < 1 || row >= rows || du < 0.2 || du > cw - 0.2 || dv < 0.3 || dv > rh - 0.2) return '#3e2a1c';
+      const isRed = locked && col === red.col && rows - 1 - row === red.row;
+      if (isRed && open) return '#1b120c';
+      if (isRed && Math.abs(du - cw / 2) < cw * 0.38 && dv > rh * 0.45 && dv < rh * 0.92) return '#d13a2b';
+      if (Math.abs(du - cw / 2) < cw * 0.28 && dv > rh * 0.55 && dv < rh * 0.85) return Math.abs(du - cw / 2) < cw * 0.22 && dv > rh * 0.6 && dv < rh * 0.8 ? '#efe6cf' : BRASS;
+      if (Math.abs(du - cw / 2) < 0.35 && Math.abs(dv - rh * 0.3) < 0.4) return isRed ? HOLE : '#8a6d2f';
+      return wood(shade(oak, 1.05), 'i')(h);
+    }, { soft: 0.15 });
+    k.box(-0.3, -0.3, H, a + 0.6, b + 0.6, 1, wood('#6d452b'), { soft: 0.3 });
+    if (open) {
+      const i0 = red.col * cw + 0.25;
+      const z0 = 3 + 1 + (rows - 1 - red.row) * rh + 0.3;
+      k.box(i0, b - 1, z0, cw - 0.5, 5, rh - 0.5, (h) => (h.f === 2 && h.v > rh * 0.35 && h.v < rh * 0.85 && Math.abs(h.u - cw / 2 + 0.25) < cw * 0.36 ? '#d13a2b' : wood(oak, 'j')(h)));
+      k.box(i0 + 0.5, b + 1.5, z0 + rh - 0.6, cw - 1.5, 0.3, 3.2, '#f6f0dc');
     }
-  }, 4, 2);
+  });
 }
 
-export function chapterSprite(it: IsoItem): ChapterSprite | null {
+/** A black office typewriter with a half-typed card in the roller. */
+function typewriter(it: IsoItem): KitSprite {
+  const z = lift(it);
+  return prop(7, 5, (k) => {
+    k.box(0.4, 0.8, z, 6.2, 4, 1.6, '#262b29', { soft: 0.4 });
+    k.box(0.8, 0.6, z + 1.6, 5.4, 2.2, 2, '#2f3532', { soft: 0.5, gloss: true });
+    k.quad([0.6, 4.7, z + 1.4], [6.4, 4.7, z + 1.4], [6.4, 2.6, z + 3], [0.6, 2.6, z + 3], (h) =>
+      (Math.floor(h.u * 10) + Math.floor(h.v * 4)) % 2 === 0 && h.u > 0.05 && h.u < 0.95 ? '#e9e4d6' : '#1b1f1d');
+    k.wheel('i', 3.5, 1.2, z + 4.3, 0.8, 7, (h) => (h.f === 0 ? '#c9ced1' : '#161a19'));
+    k.quad([1.5, 1.0, z + 4.8], [5.5, 1.0, z + 4.8], [5.5, 0.4, z + 10.5], [1.5, 0.4, z + 10.5], (h) =>
+      h.v > 0.5 && (h.v * 8) % 1 < 0.3 && h.u > 0.12 && h.u < (h.v > 0.8 ? 0.5 : 0.85) ? '#4a4a4a' : '#f4efe2');
+  });
+}
+
+/** E.V.'s archive ledger: a thick cloth-bound book with a paper label. */
+function ledgerBook(it: IsoItem): KitSprite {
+  return prop(6, 4, (k) => {
+    const cloth = grit('#35523f', 0.07, 3);
+    const z = lift(it);
+    k.box(0, 0, z, 6, 4, 0.7, cloth);
+    k.box(0.2, 0.3, z + 0.7, 5.6, 3.5, 2.6, (h) => (h.f === 0 ? '#f0e8d2' : (h.v * 5) % 1 < 0.5 ? '#e3d9bf' : '#f4ecd8'));
+    k.box(0, 0, z + 3.3, 6, 4, 0.8, (h) => (h.f === 0 && h.u > 1.4 && h.u < 4.6 && h.v > 1.1 && h.v < 2.9 ? (h.v > 1.8 && h.v < 2.2 && h.u > 1.9 && h.u < 4.1 ? '#6b5a48' : '#efe6cf') : cloth(h)), { soft: 0.2 });
+    k.box(-0.15, 0, z, 0.6, 4, 4.1, '#2b4333', { soft: 0.3 });
+  });
+}
+
+/** Cardboard archive box tied with string (`tape`: taped shut instead); its label shows a year or, on E.V.'s own box, the initials. `open`: the lid is off. */
+function archiveBox(it: IsoItem): KitSprite {
+  const label = String(it.p.label ?? it.p.year ?? '');
+  const mine = !!it.p.label;
+  const open = !!it.p.open;
+  const tape = !!it.p.tape;
+  const card = grit(mine ? '#5f6f7d' : '#b58b5a', 0.06);
+  const H = 7;
+  const a = it.a;
+  return prop(a, 6, (k) => {
+    k.box(0, 0, 0, a, 6, H, (h) => (h.f === 0 ? (open ? '#2b2119' : card(h)) : card(h)));
+    if (open) {
+      for (const [p, q] of [[[0, 0], [a, 0]], [[0, 0], [0, 6]], [[a, 0], [a, 6]], [[0, 6], [a, 6]]] as const) k.rod([p[0], p[1], H], [q[0], q[1], H], 0.2, mine ? '#4d5b67' : '#9c754a');
+    } else {
+      k.box(-0.25, -0.25, H - 1.6, a + 0.5, 6.5, 2, grit(mine ? '#526170' : '#a57c4d', 0.06), { soft: 0.2 });
+      if (tape) k.box(a / 2 - 0.8, -0.3, H + 0.4, 1.6, 6.6, 0.15, '#c8a86a');
+      else {
+        k.rod([a / 2, -0.3, H + 0.45], [a / 2, 6.3, H + 0.45], 0.14, '#e8dcc0');
+        k.rod([-0.3, 3, H + 0.45], [a + 0.3, 3, H + 0.45], 0.14, '#e8dcc0');
+      }
+    }
+    if (label) k.after((ctx) => faceLabel(ctx, k.gx, k.gy, 'y', 0.5, 6, H - (open ? 1.5 : 2.2), a - 1, label, '#2b2b2b', '#efe6cf'));
+  });
+}
+
+/** Period writing desk: oak, two drawer pedestals, a green leather blotter, a brass lamp; `note`: a folded sheet on top. Its top is at 14 px. */
+function writingDesk(it: IsoItem): KitSprite {
+  const a = it.a;
+  const oak = String(it.p.c ?? '#6d4c41');
+  return prop(a, 12, (k) => {
+    for (const i0 of [1, a - 7]) {
+      k.box(i0, 1.5, 0, 6, 9.5, 12, (h) => {
+        if (h.f !== 2) return wood(oak, h.f === 1 ? 'j' : 'z')(h);
+        if (Math.abs(h.v % 4 - 0.1) < 0.2) return shade(oak, 0.55);
+        if (Math.abs(h.u - 3) < 0.7 && Math.abs((h.v % 4) - 2.4) < 0.35) return BRASS;
+        return wood(shade(oak, 1.06), 'i')(h);
+      });
+    }
+    k.box(7, 2, 9, a - 14, 0.6, 3, wood(shade(oak, 0.85), 'i'));
+    k.box(0, 0, 12, a, 12, 2, (h) => {
+      if (h.f) return shade(oak, 0.9);
+      const e = Math.min(h.u - 4, h.v - 2.5, a - 4 - h.u, 9.5 - h.v);
+      return e > 0 ? (e < 0.25 ? '#c9a14a' : grit('#2f5d47', 0.05)(h)) : wood(shade(oak, 1.1), 'i')(h);
+    }, { soft: 0.2 });
+    const lamp = a - 3;
+    k.tube(lamp, 2.6, 14, 1, 0.7, BRASS, { r2: 0.7 });
+    k.path([[lamp, 2.6, 14.6], [lamp, 2.4, 19.5]], 0.22, '#d9b04f');
+    k.skin(10, 8, (u, v) => {
+      const an = v * Math.PI;
+      return [lamp - 2.2 + u * 4.4, 3.2 - Math.cos(an) * 1.4, 19 + Math.sin(an) * 2.6];
+    }, (h) => (h.v < 0.08 || h.v > 0.92 ? BRASS : '#1f8a55'), { gloss: true });
+    if (it.p.note) {
+      k.box(a / 2 - 2, 4.5, 14, 4, 3, 0.25, '#f4ecd8');
+      k.quad([a / 2 - 2, 4.5, 14.25], [a / 2 + 2, 4.5, 14.25], [a / 2 + 2, 6, 15.2], [a / 2 - 2, 6, 15.2], '#fbf6e8');
+    }
+  });
+}
+
+/** A plank crate with its lid nailed down and a stencilled mark. */
+function woodCrate(): KitSprite {
+  const pine = '#a8814f';
+  return prop(8, 8, (k) => {
+    k.box(0, 0, 0, 8, 8, 7, (h) => {
+      if (h.f === 0) return wood(pine, 'i', 2)(h);
+      if (h.u < 0.6 || h.u > 7.4) return shade(pine, 0.86);
+      if (h.v % 2.3 < 0.25) return shade(pine, 0.6);
+      if (h.v > 2.6 && h.v < 4.3 && h.u > 1.6 && h.u < 6.4 && Math.floor(h.u * 2) % 3 !== 2) return '#3a2c1f';
+      return wood(pine, 'z')(h);
+    }, { soft: 0.15 });
+  });
+}
+
+/** A wall of small steel deposit boxes, every door standing open and every box empty. `axis: 'y'` runs it along the other wall. */
+function depositWall(it: IsoItem): KitSprite {
+  const alongY = it.p.axis === 'y';
+  const a = it.a;
+  const b = it.b;
+  const len = alongY ? b : a;
+  const depth = alongY ? a : b;
+  const H = 40;
+  const cols = Math.max(2, Math.round(len / 3));
+  const cw = len / cols;
+  const rows = 6;
+  const rh = (H - 4) / rows;
+  return prop(a, b, (k) => {
+    k.box(0, 0, 0, a, b, H, (h) => {
+      if (h.f !== (alongY ? 1 : 2)) return grit(STEEL, 0.05)(h);
+      const du = h.u % cw;
+      const dv = h.v - 2;
+      const r = Math.floor(dv / rh);
+      if (dv < 0 || r >= rows || du < 0.25 || du > cw - 0.25 || dv % rh < 0.3 || dv % rh > rh - 0.3) return '#9ca5ab';
+      return '#22272b';
+    });
+    for (let c = 0; c < cols; c++)
+      for (let r = 0; r < rows; r++) {
+        const u = c * cw + 0.3;
+        const z = 2 + r * rh + 0.3;
+        // each door swung open, standing out from the face
+        if (alongY) k.box(depth, u, z, 2, 0.2, rh - 0.6, '#a9b2b8');
+        else k.box(u, depth, z, 0.2, 2, rh - 0.6, '#a9b2b8');
+      }
+  });
+}
+
+export function chapterSprite(it: IsoItem): KitSprite | null {
   switch (it.kind) {
     case 'telescopeBroken': return telescopeBroken();
     case 'telescopeLarge': return telescopeLarge();
@@ -164,8 +384,15 @@ export function chapterSprite(it: IsoItem): ChapterSprite | null {
     case 'lectern': return lectern();
     case 'coatRack': return coatRack();
     case 'recordCase': return recordCase(it);
-    case 'foundersBook': return foundersBook();
-    case 'dustMotes': return dustMotes();
+    case 'foundersBook': return foundersBook(it);
+    case 'spiralStair': return spiralStair();
+    case 'cardCatalog': return cardCatalog(it);
+    case 'typewriter': return typewriter(it);
+    case 'ledgerBook': return ledgerBook(it);
+    case 'archiveBox': return archiveBox(it);
+    case 'woodCrate': return woodCrate();
+    case 'writingDesk': return writingDesk(it);
+    case 'depositWall': return depositWall(it);
     default: return null;
   }
 }

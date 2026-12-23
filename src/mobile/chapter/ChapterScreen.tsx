@@ -11,25 +11,26 @@ import type { MobileStrings } from '../strings';
 import { ChapterSource } from './ChapterSource';
 import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, RoomTitle, startRoom } from './flow';
 import { Glyph } from './icons';
-import { ChapterEnd, DocumentView, HintSheet, Intro, Keypad } from './panels';
+import { ChapterEnd, chapterLabel, DocumentView, HintSheet, Intro, Keypad } from './panels';
 import { useChapter } from './useChapter';
 
 /** MOB-002.3: a tap this close (CSS px) to a small object still picks it. */
 export const TAP_TOLERANCE = 22;
 /** VS-008: a touch that moves this far (CSS px) is a drag, the engine's own tap limit (IsoEngine: 7). */
 export const TITLE_DRAG = 7;
-const HALL = { x: 1, y: 1 };
 
 /**
- * Explore tab in chapter mode (VS-006): the Silent Observatory in the existing engine. A tap
+ * Explore tab in chapter mode (VS-006): the chapter being played, in the existing engine. A tap
  * examines the object under the finger (the authority decides whether that finds something); the
  * inspect sheet offers the object's one action (read, take, enter code). In "use" mode the tap
  * applies the held item instead. The shell keeps this screen mounted under the other tabs.
  */
 export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; visible: boolean; onRecords: () => void }) {
   const t = useT();
-  const { authority, state, act, using, setUsing, ct, justCompleted, dismissCompleted } = useChapter();
+  const { chapter, variation, authority, state, act, using, setUsing, ct, justCompleted, dismissCompleted } = useChapter();
   const content = authority.content;
+  // this game's first room (a new game may start in any open room)
+  const home = variation?.start ?? chapter.start;
   const [source, setSource] = useState<ChapterSource | null>(null);
   const [engine, setEngine] = useState<IsoEngine | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +60,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   // the source is made once, from the first loaded state; later progress updates it in place
   useEffect(() => {
     if (!state || source) return;
-    setSource(new ChapterSource(content, state));
+    setSource(new ChapterSource(chapter, state));
     if (!state.seen.length && state.status === 'active') setIntro(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, attempt]);
@@ -69,10 +70,10 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   useEffect(() => {
     if (!state || !source) return;
     for (const c of source.update(state)) engine?.invalidate(c.x, c.y);
-    // restarted from Profile: back to the hall, with the opening lines
+    // restarted from Profile: back to the first room, with the opening lines
     if (started.current && !state.seen.length && !state.solved.length) {
       releaseTitle();
-      engine?.goTo(HALL.x, HALL.y);
+      engine?.goTo(home.x, home.y);
       setIntro(true);
     }
     started.current = state.seen.length > 0 || state.solved.length > 0;
@@ -108,7 +109,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const options = useMemo<IsoOptions>(
     () => ({
       interactive: true,
-      start: source ? startRoom(source, authority.lastRoom(), HALL) : HALL,
+      start: source ? startRoom(source, authority.lastRoom(), home) : home,
       visitLayer: false,
       tapToPick: true,
       tapTolerance: TAP_TOLERANCE,
@@ -211,7 +212,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
       <header className="m-top m-chapter-top">
         <div className="m-top-title">
           <strong>{ct(content.title)}</strong>
-          <span className="m-muted">{area ? ct(content.areas.find((a) => a.id === area)?.title) : s.chapterLabel}</span>
+          <span className="m-muted">{area ? ct(content.areas.find((a) => a.id === area)?.title) : chapterLabel(s, chapter)}</span>
         </div>
         <button className={nudge ? 'm-btn m-hint-btn m-pulse' : 'm-btn m-hint-btn'} aria-label={s.hint} onClick={() => (tapHaptic(), setHints(true))}>
           ⓘ <span>{s.hint}</span>
@@ -269,7 +270,8 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
       {inspect && inter && view && (
         <BottomSheet title={ct(view.title)} closeLabel={s.close} onClose={() => setInspect(null)}>
           <p>{ct(view.text)}</p>
-          {view.symbols && <SymbolRow ids={view.symbols} ct={ct} arrows />}
+          {view.symbols && <SymbolRow ids={view.symbols} arrows />}
+          {view.code && <CodeRow code={view.code} />}
           {inspect.result &&
             gained(inspect.result).map((l) => (
               <p key={l} className="m-note">
@@ -292,11 +294,14 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
           s={s}
           puzzle={keypad}
           onClose={() => setKeypad(null)}
-          onOpened={() => {
+          onOpened={(r) => {
             setKeypad(null);
-            setToast(fill(s.areaOpened, { x: ct('ch001.area.archive') }));
+            // the lock opened a room: say so and go there
+            const opened = content.areas.find((a) => r.gained.areas.includes(a.id));
+            if (!opened) return;
+            setToast(fill(s.areaOpened, { x: ct(opened.title) }));
             releaseTitle();
-            engine?.glideTo(1, 0);
+            engine?.glideTo(opened.cell.x, opened.cell.y);
           }}
         />
       )}
@@ -317,16 +322,30 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   );
 }
 
-export function SymbolRow({ ids, ct, arrows = false }: { ids: string[]; ct: (k: string) => string; arrows?: boolean }) {
+export function SymbolRow({ ids, arrows = false }: { ids: string[]; arrows?: boolean }) {
+  const { chapter, ct } = useChapter();
   return (
     <div className="m-symbols">
       {ids.map((id, k) => (
         <span key={id + k} className="m-symbol">
           {arrows && k > 0 && <span className="m-arrow">→</span>}
           <span className="m-symbol-box">
-            <Glyph id={id} label={ct(`ch001.symbol.${id}`)} />
-            <small>{ct(`ch001.symbol.${id}`)}</small>
+            <Glyph id={id} label={ct(`${chapter.key}.symbol.${id}`)} />
+            <small>{ct(`${chapter.key}.symbol.${id}`)}</small>
           </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A number as it is written on something found (e.g. a catalogue card), one box per digit. */
+export function CodeRow({ code }: { code: string }) {
+  return (
+    <div className="m-symbols m-code-row" aria-label={code.split('').join(' ')}>
+      {code.split('').map((d, k) => (
+        <span key={k} className="m-symbol-box m-digit">
+          {d}
         </span>
       ))}
     </div>

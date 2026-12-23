@@ -2,10 +2,11 @@ import type { Action, ChapterContent, ChapterSecrets, ChapterState, Effect, Id, 
 import { effectAppliers, handlers, requirementChecks } from './registry';
 
 /** A fresh chapter: only the start areas are open. */
-export function initialState(content: ChapterContent, now: number): ChapterState {
+export function initialState(content: ChapterContent, now: number, variant = 0): ChapterState {
   return {
     chapter: content.id,
     contentVersion: content.contentVersion,
+    variant,
     status: 'active',
     areas: [...content.startAreas],
     items: [],

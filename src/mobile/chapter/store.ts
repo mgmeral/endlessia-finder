@@ -14,7 +14,7 @@ export interface ProgressStore {
   remove(key: string): Promise<void>;
 }
 
-const preferencesStore: ProgressStore = {
+export const preferencesStore: ProgressStore = {
   get: async (key) => (await Preferences.get({ key })).value,
   set: (key, value) => Preferences.set({ key, value }),
   remove: (key) => Preferences.remove({ key }),
@@ -45,6 +45,9 @@ function checkState(v: unknown, content: ChapterContent): ChapterState | null {
   if (!LISTS.every((k) => strings(s[k]))) return null;
   if (!counts(s.attempts) || !counts(s.hints) || typeof s.hintsUsed !== 'number' || typeof s.startedAt !== 'number') return null;
   if (!s.reveals || typeof s.reveals !== 'object' || Array.isArray(s.reveals)) return null;
+  // saves from before variants are the designed game
+  if (s.variant === undefined) s.variant = 0;
+  if (!Number.isInteger(s.variant)) return null;
   return v as ChapterState;
 }
 
@@ -79,7 +82,8 @@ export class ChapterSave {
 
   constructor(private content: ChapterContent, private store: ProgressStore = preferencesStore) {}
 
-  async load(now: number): Promise<ChapterState> {
+  /** The saved game, or a new one of variant `variant`. */
+  async load(now: number, variant = 0): Promise<ChapterState> {
     let raw: string | null = null;
     try {
       raw = await this.store.get(progressKey(this.content.id));
@@ -88,7 +92,7 @@ export class ChapterSave {
     }
     const f = parseSave(raw, this.content);
     this.room = f?.room;
-    return f?.state ?? initialState(this.content, now);
+    return f?.state ?? initialState(this.content, now, variant);
   }
 
   /** Writes in order; a failed write never breaks the game (the next one tries again). */

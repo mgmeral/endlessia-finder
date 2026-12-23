@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { IsoEngine } from '../../iso/IsoEngine';
-import { API_BASE, apiUrl } from '../../core/config';
+import { API_BASE, apiUrl, HAS_API } from '../../core/config';
 import { platform } from '../lifecycle';
 import { mobileStrings } from '../strings';
 
@@ -28,7 +28,7 @@ function rendererInfo(engine: IsoEngine): { renderer: string; textures: number |
 
 /**
  * MOB-001 diagnostics: frame timing measured on the engine's own ticker, renderer type, texture
- * count and JS heap (where the WebView exposes it), plus a one-tap check of the public API.
+ * count and JS heap (where the WebView exposes it), plus a one-tap check of the public API (if there is one).
  * Also logs a JSON line every 10 s for collection over remote debugging (chrome://inspect, Safari).
  */
 export function PerfOverlay({ engine }: { engine: IsoEngine }) {
@@ -92,10 +92,14 @@ export function PerfOverlay({ engine }: { engine: IsoEngine }) {
           {stats.renderer} · tex {stats.textures ?? '—'} · heap {stats.heapMB ? `${stats.heapMB.toFixed(0)} MB` : '—'} · dpr {devicePixelRatio}
         </div>
       )}
-      <div className="m-perf-api">API {API_BASE || '(same origin)'}</div>
-      <button className="m-btn m-btn-small" onClick={() => void checkApi()}>
-        {s.checkApi}
-      </button>
+      {HAS_API && (
+        <>
+          <div className="m-perf-api">API {API_BASE || '(same origin)'}</div>
+          <button className="m-btn m-btn-small" onClick={() => void checkApi()}>
+            {s.checkApi}
+          </button>
+        </>
+      )}
       {api?.map((l) => (
         <div key={l} className="m-perf-api">
           {l}

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { LANGS, STRINGS, type Lang, type Strings } from './strings';
-import { apiUrl } from '../core/config';
+import { apiUrl, HAS_API } from '../core/config';
 
 const supported = (l: string | null | undefined): l is Lang => !!l && (LANGS as readonly string[]).includes(l);
 
@@ -38,7 +38,7 @@ document.documentElement.lang = lang;
  * country (from the server, which sees it on Cloudflare) decides; English if that does not help.
  */
 export async function initLang() {
-  if (deviceLang()) return;
+  if (deviceLang() || !HAS_API) return;
   const KEY = 'endlessia:country';
   let cc: string | null = null;
   try {
