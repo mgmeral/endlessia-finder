@@ -17,9 +17,9 @@ export function actionForPick(cell: IsoCell | undefined, ids: string[], held: Id
   return { iid, action: held ? { type: 'use', item: held, iid } : { type: 'examine', iid } };
 }
 
-/** A tap on a thing to read opens its page at once, without the inspect sheet in between. */
-export const opensPage = (inter: Interaction | undefined, action: Action, outcome: Result['outcome']) =>
-  action.type === 'examine' && inter?.verb === 'read' && !!inter.doc && outcome !== 'locked' && outcome !== 'invalid';
+/** A tap on a thing to read opens its page at once, without the inspect sheet in between; not while the page is still shut away. */
+export const opensPage = (content: ChapterContent, action: Action, { state, outcome }: Pick<Result, 'state' | 'outcome'>) =>
+  action.type === 'examine' && outcome !== 'locked' && outcome !== 'invalid' && inspectView(content, state, action.iid)?.verb === 'read';
 
 type GainedLine =
   | { kind: 'item' | 'collectible' | 'area'; title: TextKey }
@@ -65,6 +65,8 @@ export function inspectView(content: ChapterContent, state: ChapterState, iid: I
   // nothing left to do: the record is taken, the lock is open
   if (verb === 'take' && content.puzzles.some((p) => p.target === iid && state.solved.includes(p.id))) verb = null;
   const lock = inter.puzzle && content.puzzles.find((p) => p.id === inter.puzzle);
+  // or its page is still shut away (in a press, under a lid)
+  if (verb === 'read' && content.puzzles.some((p) => p.type === 'document' && p.target === iid && !meets(state, p.requires))) verb = null;
   // or the lock cannot be worked yet (its spring is slack, a piece is missing): the text says so
   if (lock && (state.solved.includes(lock.id) || !meets(state, lock.requires))) verb = null;
   // what a reveal gave (symbols, a number, colours) keeps showing every time the object is looked at

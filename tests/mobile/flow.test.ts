@@ -9,6 +9,8 @@ import { CH001 } from '../../shared/content/chapters/chapter-001/content';
 import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { chapter001Cells } from '../../shared/content/chapters/chapter-001/map';
 import { CH001_SECRETS } from '../../shared/content/chapters/chapter-001/secret';
+import { initialState } from '../../shared/puzzle/engine';
+import { solve } from '../../shared/puzzle/graph';
 import type { ChapterState } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
 import { LocalAuthority } from '../../src/mobile/chapter/authority';
@@ -162,13 +164,19 @@ describe('Chapter 1 played through the screen logic', () => {
   });
 
   it('a tap on a thing to read opens its page; the held item, a closed room and other things do not', () => {
-    for (const { content } of CHAPTERS)
+    for (const { content, secrets } of CHAPTERS) {
+      const open = solve(content, secrets, 1).state;
+      const fresh = { ...initialState(content, 0), areas: open.areas };
       for (const i of content.interactions) {
         const look = { type: 'examine' as const, iid: i.iid };
-        expect(opensPage(i, look, 'ok'), i.iid).toBe(i.verb === 'read');
-        expect(opensPage(i, look, 'locked'), i.iid).toBe(false);
-        expect(opensPage(i, { type: 'use', item: 'item-any', iid: i.iid }, 'invalid'), i.iid).toBe(false);
+        // a page shut away behind a puzzle of its own can only be read once that is done
+        const shut = content.puzzles.some((p) => p.type === 'document' && p.target === i.iid && p.requires.some((r) => r.type !== 'area'));
+        expect(opensPage(content, look, { state: open, outcome: 'ok' }), i.iid).toBe(i.verb === 'read');
+        expect(opensPage(content, look, { state: fresh, outcome: 'ok' }), i.iid).toBe(i.verb === 'read' && !shut);
+        expect(opensPage(content, look, { state: open, outcome: 'locked' }), i.iid).toBe(false);
+        expect(opensPage(content, { type: 'use', item: 'item-any', iid: i.iid }, { state: open, outcome: 'invalid' }), i.iid).toBe(false);
       }
+    }
   });
 
   it('restarting the chapter from Profile empties everything and closes the archive again', async () => {

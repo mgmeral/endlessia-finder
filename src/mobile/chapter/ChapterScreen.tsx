@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { interactionText } from '../../../shared/puzzle/engine';
 import type { Interaction, Result } from '../../../shared/puzzle/model';
 import { PAINTS } from '../../assets/procedural/paints';
 import { fill, useT } from '../../i18n';
@@ -113,7 +114,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const read = async (it: Interaction) => {
     const r = await actRef.current({ type: 'activate', iid: it.iid });
     setInspect(null);
-    setDoc({ id: it.doc!, lead: it.text });
+    setDoc({ id: it.doc!, lead: interactionText(content, r.state, it.iid)?.text ?? it.text });
     if (r.gained.clues.length) setToast(gained(r).join(' '));
   };
 
@@ -151,7 +152,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
           // the item did its job, or is no longer usable: leave use mode
           if (held && leavesUseMode(r.outcome)) setUsing(null);
           const it = content.interactions.find((i) => i.iid === iid);
-          if (it && opensPage(it, action, r.outcome)) void read(it);
+          if (it && opensPage(content, action, r)) void read(it);
           else setInspect({ iid, result: r });
         });
       },
