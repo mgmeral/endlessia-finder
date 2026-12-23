@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../shared/content/chapters';
 import { initialState } from '../../shared/puzzle/engine';
 import { solve, topoOrder, validateChapter } from '../../shared/puzzle/graph';
+import { FLAT_KINDS } from '../../shared/world/iso/flat';
 import { inspectView } from '../../src/mobile/chapter/flow';
 import { LANGS, locksOf, onMap, textKeys } from '../helpers/chapterTools';
 
@@ -80,12 +81,12 @@ describe.each(CHAPTERS.map((c) => [c.content.id, c] as const))('%s', (_id, c) =>
         for (const iid of onMap([cell])) if (iid) expect(content.interactions.find((i) => i.iid === iid)?.area, iid).toBe(area.get(`${cell.x},${cell.y}`));
   });
 
-  it('keeps every object inside its room, out of the front strip', () => {
+  it('keeps every object inside its room, and all but the painted floors out of the front strip', () => {
     for (const view of views)
       for (const cell of c.cells(view))
         for (const it of cell.items) {
           expect(Math.min(it.i, it.j), `${cell.x},${cell.y} ${it.kind}`).toBeGreaterThanOrEqual(0);
-          expect(Math.max(it.i + it.a, it.j + it.b), `${cell.x},${cell.y} ${it.kind}`).toBeLessThanOrEqual(106);
+          expect(Math.max(it.i + it.a, it.j + it.b), `${cell.x},${cell.y} ${it.kind}`).toBeLessThanOrEqual(FLAT_KINDS.has(it.kind) ? 128 : 106);
         }
   });
 
