@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { LockVerb } from '../../../../shared/puzzle/model';
 import type { MobileStrings } from '../../strings';
 import { Keypad } from '../panels';
+import { BellPanel } from './BellPanel';
 import { ClockPanel } from './ClockPanel';
 import { CordPanel } from './CordPanel';
 import { LampPanel } from './LampPanel';
@@ -21,4 +22,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   weights: { label: 'hangWeights', Panel: WeightPanel },
   map: { label: 'pinMap', Panel: MapPanel },
   cords: { label: 'plugCords', Panel: CordPanel },
+  bells: { label: 'ringBells', Panel: BellPanel },
 };

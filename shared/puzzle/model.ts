@@ -8,9 +8,9 @@ export type Id = string;
 /** A text key, e.g. `ch001.a.door`. */
 export type TextKey = string;
 
-export type PuzzleType = 'hidden-object' | 'document' | 'environmental-reveal' | 'symbol-cipher' | 'numeric-lock' | 'sequence' | 'mechanical' | 'signal' | 'balance';
+export type PuzzleType = 'hidden-object' | 'document' | 'environmental-reveal' | 'symbol-cipher' | 'numeric-lock' | 'sequence' | 'mechanical' | 'signal' | 'balance' | 'row';
 /** The kinds of lock a player can work, each with its own panel (src/mobile/chapter/locks). */
-export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map' | 'cords';
+export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map' | 'cords' | 'bells';
 
 /** What must be true before a puzzle can be solved. */
 export type Requirement =
@@ -44,7 +44,7 @@ export interface PuzzleNode {
   target?: Id;
   /** `numeric-lock`: number of digits. */
   digits?: number;
-  /** `sequence`: the things to work in the right order, as they stand in the picture; the answer is their ids joined with commas. */
+  /** `sequence`: the things to work in the right order, as they stand in the picture; the answer is their ids joined with commas. `row`: the things at hand, each worked as often as it takes. */
   steps?: Id[];
   /** `mechanical`: the parts that are set, each to one of its options; the answer is one option per part, joined with commas. */
   controls?: { id: Id; options: Id[] }[];

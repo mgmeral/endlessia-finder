@@ -90,7 +90,7 @@ describe('registries (PUZ-003)', () => {
   });
 
   it('has a handler for every puzzle type, and the engine has no switch per type', async () => {
-    expect(Object.keys(handlers).sort()).toEqual(['balance', 'document', 'environmental-reveal', 'hidden-object', 'mechanical', 'numeric-lock', 'sequence', 'signal', 'symbol-cipher']);
+    expect(Object.keys(handlers).sort()).toEqual(['balance', 'document', 'environmental-reveal', 'hidden-object', 'mechanical', 'numeric-lock', 'row', 'sequence', 'signal', 'symbol-cipher']);
     const { readFileSync } = await import('node:fs');
     const src = readFileSync('shared/puzzle/engine.ts', 'utf8');
     expect(src).not.toMatch(/switch\s*\(/);

@@ -115,6 +115,17 @@ export const handlers: Record<PuzzleType, PuzzleHandler> = {
       return out;
     },
   },
+  row: {
+    ...lock,
+    validate: (n, sec) => {
+      const out: string[] = [];
+      const steps = n.steps ?? [];
+      const row = sec?.answer?.split(',') ?? [];
+      if (steps.length < 3 || new Set(steps).size !== steps.length) out.push('row needs at least three different steps');
+      if (row.length < 3 || row.some((x) => !steps.includes(x))) out.push('row answer must be at least three of its steps, repeats allowed');
+      return out;
+    },
+  },
   mechanical: {
     ...lock,
     validate: (n, sec) => {

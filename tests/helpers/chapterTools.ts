@@ -27,6 +27,11 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return [answer.replace(',', '')];
     case 'cords':
       return answer.split(',').map((jack, k) => `${name('line', lock.controls![k].id)} ${jack}`);
+    case 'bells':
+      return answer
+        .split(',')
+        .reduce<[string, number][]>((runs, id) => (runs.at(-1)?.[0] === id ? [...runs.slice(0, -1), [id, runs.at(-1)![1] + 1]] : [...runs, [id, 1]]), [])
+        .map(([id, n]) => `${name('bell', id)} ${n}`);
     default:
       return [answer];
   }
@@ -64,6 +69,7 @@ export function textKeys(c: ChapterDef): Set<string> {
       for (const o of p.controls![0].options) add(`${key}.piece.${o}`);
     }
     if (verb === 'cords') for (const x of p.controls!) add(`${key}.line.${x.id}`);
+    if (verb === 'bells') for (const x of p.steps!) add(`${key}.bell.${x}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

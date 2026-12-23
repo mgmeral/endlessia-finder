@@ -131,6 +131,19 @@ const ITEMS: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  // the clapper of a bell: a ring, an iron rod and a heavy knob
+  'item-clapper': (
+    <g transform="rotate(32 32 32)">
+      <circle cx="32" cy="9" r="6.5" fill="none" stroke={INK} strokeWidth="7" />
+      <circle cx="32" cy="9" r="6.5" fill="none" stroke="#aeb6bc" strokeWidth="4" />
+      <path d="M29 15h6l2 30H27z" fill="#8b949a" stroke={INK} strokeWidth="1.5" />
+      <path d="M30.5 16h1.6l.6 28h-2.8z" fill="#c9d0d5" />
+      <ellipse cx="32" cy="48" rx="10.5" ry="11" fill="#6b757d" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="28.5" cy="44" rx="3.5" ry="4" fill="#aeb6bc" />
+      <path d="M38 9l12 4-2 9-12-4z" fill="#efe6cc" stroke={INK} strokeWidth="1.2" />
+      <path d="M40 13.5l7 2.3" stroke="#7a2430" strokeWidth="1.6" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

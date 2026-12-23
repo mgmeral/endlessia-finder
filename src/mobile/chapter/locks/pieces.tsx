@@ -220,6 +220,38 @@ const LINES: Record<string, ReactNode> = {
 
 export const LineIcon = ({ id }: { id: string }) => <>{LINES[id]}</>;
 
+/** Chapter 12: what each bell is rung for (BellPanel). */
+const BELLS: Record<string, ReactNode> = {
+  storm: (
+    <>
+      <path d="M18 38a13 13 0 0 1-1-26 17 17 0 0 1 32 2 12 12 0 0 1-1 24z" fill="#a9c0d8" stroke={INK} strokeWidth="2.5" />
+      <path d="M34 30L22 46h9l-5 16 17-21h-9l6-11z" fill="#ffe08a" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+    </>
+  ),
+  wedding: (
+    <>
+      <circle cx="24" cy="26" r="16" fill="none" stroke={INK} strokeWidth="9" />
+      <circle cx="40" cy="40" r="16" fill="none" stroke={INK} strokeWidth="9" />
+      <circle cx="24" cy="26" r="16" fill="none" stroke="#f0d58c" strokeWidth="5" />
+      <circle cx="40" cy="40" r="16" fill="none" stroke="#fff2c4" strokeWidth="5" />
+    </>
+  ),
+  fire: (
+    <>
+      <path d="M33 3c3 12 20 19 20 37 0 13-9 21-21 21S11 53 11 40c0-9 5-14 8-21 3 3 4 6 5 9 7-6 10-14 9-25z" fill="#ff8a4a" stroke={INK} strokeWidth="2.5" />
+      <path d="M33 31c2 7 9 11 9 19a10 10 0 0 1-20 0c0-6 7-9 11-19z" fill="#ffe08a" />
+    </>
+  ),
+  bread: (
+    <>
+      <path d="M6 40c0-15 12-24 26-24s26 9 26 24c0 7-4 11-10 11H16C10 51 6 47 6 40z" fill="#dba66a" stroke={INK} strokeWidth="2.5" />
+      <path d="M20 21l7 13M32 18l7 13M44 21l6 11" stroke="#8a5a2e" strokeWidth="4.5" strokeLinecap="round" />
+    </>
+  ),
+};
+
+export const BellIcon = ({ id }: { id: string }) => <>{BELLS[id]}</>;
+
 export function LandmarkIcon({ id }: { id: string }) {
   return (
     <g fill="none" stroke="#3b2a18" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
