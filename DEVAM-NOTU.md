@@ -1,6 +1,6 @@
 # Endlessia Mobil — Devam Notu
 
-> Yazıldığı tarih: 2026-11-24 · Güncelleme: 2026-12-23
+> Yazıldığı tarih: 2026-11-24 · Güncelleme: 2026-12-24
 > Depo: `github.com/mgmeral/endlessia-finder`. **coolmet'in deposuna ve servislerine hiçbir şey gönderilmez.** `wrangler.toml` hâlâ coolmet'in hesabını gösteriyor: `wrangler deploy` çalıştırma.
 > Bu not, kaldığımız yerden devam etmek için tek giriş noktası. Ayrıntılar `docs/mobile/` altında.
 
@@ -31,14 +31,14 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 | **SEC-007** gece temizliği | ✅ 2026-12-05, yerel; yayına alınmadı | `docs/mobile/SEC-007-IMPLEMENTATION-REPORT.md` |
 | **NATIVE-VAL-001 / Android (MuMu emülatörü)** | ◐ APK derlendi ve kuruldu; A1–A13, A15, A17 geçti; A14 kısmi; A16 kaldı (bilinen T-1). Ara öneri: Go (emülatör, koşullu). Gerçek cihaz testi **değil**. | MOB-001 raporu, "NATIVE-VAL-001" bölümü |
 
-## 2.0 Kaldığımız yer (2026-12-23): ON BÖLÜM
+## 2.0 Kaldığımız yer (2026-12-24): ON BEŞ BÖLÜM
 
-- **Bölüm 1–10 bitti;** ilk hikâye tamam. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler ve Bölüm 11'e açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
-- **Dallar:** Bölüm 1–2 `main`'de, Bölüm 3 `bolum-3`'te, Bölüm 4–10 `bolum-4-10`'da (`bolum-3`'ün devamı).
+- **Bölüm 1–15 bitti.** İlk hikâye (1–10) tamam; ikinci hikâye "Meridian'ı kim kurdu?" Bölüm 11'de başladı. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve Bölüm 16'ya açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
+- **Dallar:** Bölüm 1–10 `main`'de ve GitHub'da. Bölüm 11–15 `bolum-11-15` dalında, **yalnızca bu bilgisayarda**.
 - **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
 - **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
-- **Yedi kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita.
-- Bölüm 4–10 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
+- **On iki kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar.
+- Bölüm 4–15 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
 - Aşağıdaki bölümler (§2.1 ve sonrası) o günkü durumu anlatır.
 
 ## 2.1 Önceki durum (2026-12-05, akşam): DİKEY DİLİM
@@ -154,6 +154,8 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 
 ## 4. Kararlar
 
+**2026-12-23, ikinci hikâye:** Ana soru "Meridian'ı kim kurdu?". Kurucu tek bir mimardır; adı en sonda çıkar. Bölüm 11–15'in mekânları: telefon santrali, çan kulesi, fotoğraf stüdyosu, eski matbaa, hayalet metro durağı.
+
 **2026-12-23:** Oyun 50 bölüm olacak. Bölüm 4–10'un mekânları: tren garı, kukla tiyatrosu, deniz feneri, sera, teleferik istasyonu, harita evi, Meridian'ın merkezi. E.V. devredilen bir unvandır. Belgeler dokununca doğrudan açılır.
 
 **2026-11-29:** Tam liste ve bağımlılıklar: `docs/mobile/DECISION-CLOSURE-2026-11-29.md`.
@@ -173,11 +175,11 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 
 ## 6. Sıradaki adımlar
 
-**Şimdi (2026-12-23):**
-1. Bölüm 4–10'u PO oynar; takıldığı yerler düzeltilir.
-2. `bolum-3` ve `bolum-4-10` dallarını göndermek ve `main`'e almak (PO onayı gerekir).
-3. On bölümü telefonda denemek: dokunma, yazı boyu, hız.
-4. Bölüm 11 ve sonrası: ikinci hikâyenin çerçevesi, sonra bölümler tek tek.
+**Şimdi (2026-12-24):**
+1. Bölüm 4–15'i PO oynar; takıldığı yerler düzeltilir.
+2. `bolum-11-15` dalını göndermek ve `main`'e almak (PO onayı gerekir).
+3. On beş bölümü telefonda denemek: dokunma, yazı boyu, hız.
+4. Bölüm 16 ve sonrası: mekânlar ve kilitler için karar, sonra bölümler tek tek.
 5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
 
 **Eski liste (2026-12-05):**
