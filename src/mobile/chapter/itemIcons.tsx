@@ -144,6 +144,18 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M40 13.5l7 2.3" stroke="#7a2430" strokeWidth="1.6" />
     </g>
   ),
+  // a black cloth, folded, with the two rings it hangs by
+  'item-cloth': (
+    <>
+      <path d="M8 18c10-5 38-5 48 0l-2 32c-6 5-11 1-15 5-5 4-10-2-15 1-6 3-12 1-15-4z" fill="#23252e" stroke={INK} strokeWidth="1.5" />
+      <path d="M8 18c10-5 38-5 48 0-8 6-40 6-48 0z" fill="#3b3f4c" stroke={INK} strokeWidth="1.5" />
+      <path d="M17 26c-1 9 1 18-1 26M28 27c2 10-1 18 1 27M40 27c-2 9 2 18 0 26M50 25c0 8-2 15-1 22" fill="none" stroke="#4d5262" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="13" cy="14" r="4.5" fill="none" stroke={INK} strokeWidth="5" />
+      <circle cx="51" cy="14" r="4.5" fill="none" stroke={INK} strokeWidth="5" />
+      <circle cx="13" cy="14" r="4.5" fill="none" stroke="#e0b354" strokeWidth="2.6" />
+      <circle cx="51" cy="14" r="4.5" fill="none" stroke="#e0b354" strokeWidth="2.6" />
+    </>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

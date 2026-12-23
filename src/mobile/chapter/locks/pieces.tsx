@@ -252,6 +252,28 @@ const BELLS: Record<string, ReactNode> = {
 
 export const BellIcon = ({ id }: { id: string }) => <>{BELLS[id]}</>;
 
+/** Chapter 13: what is on each glass. `frame`, `leaf` and `light` lie on top of each other as a door that stands ajar. */
+const PLATE_LINES: Record<string, ReactNode> = {
+  frame: <path d="M26 78V12H74V78M32 78V18H68V78" />,
+  leaf: (
+    <>
+      <path d="M32 18L54 28V88L32 78" />
+      <circle cx="48" cy="57" r="2.2" />
+    </>
+  ),
+  light: <path d="M59 34V72M63.5 28V74M58 80L54 96M63 80L66 96M68 80L79 94" />,
+  mast: <path d="M50 14V86M50 20L78 62H50M50 34L26 66" />,
+  sail: (
+    <>
+      <path d="M22 30L70 20L80 66L34 78z" />
+      <circle cx="52" cy="48" r="11" />
+    </>
+  ),
+  palm: <path d="M44 88C46 66 50 52 54 38M54 38L30 28M54 38L38 16M54 38L64 14M54 38L82 26M54 38L78 50" />,
+};
+
+export const PlateLines = ({ id }: { id: string }) => <>{PLATE_LINES[id]}</>;
+
 export function LandmarkIcon({ id }: { id: string }) {
   return (
     <g fill="none" stroke="#3b2a18" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">

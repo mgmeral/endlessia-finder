@@ -974,6 +974,70 @@ body {
   font-weight: 700;
 }
 
+/* the lantern: glass plates on top of each other, a button to turn each, the rack below */
+.m-plates {
+  display: block;
+  width: min(100%, 250px, 36vh);
+  margin: 0 auto 8px;
+  border-radius: 10px;
+}
+.m-plate-lines {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.m-plate-turns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.m-plate-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 2px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.m-plate-turn b {
+  font-size: 16px;
+}
+.m-plate-empty {
+  min-height: 52px;
+  border: 1px dashed rgba(207, 230, 226, 0.35);
+  border-radius: 10px;
+}
+.m-plate-rack {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+.m-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-height: 60px;
+  padding: 3px;
+  border-width: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.m-plate svg {
+  width: 100%;
+}
+.m-plate .m-plate-lines {
+  stroke-width: 6;
+}
+.m-plate[aria-pressed='true'] {
+  border-color: #ffe08a;
+  background: rgba(255, 224, 138, 0.16);
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
