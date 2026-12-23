@@ -1,5 +1,5 @@
 import type { ChapterDef } from '../../../shared/content/chapters';
-import { apply, initialState } from '../../../shared/puzzle/engine';
+import { apply, initialState, meets } from '../../../shared/puzzle/engine';
 import { hintTarget, takeHint } from '../../../shared/puzzle/graph';
 import type { Action, ChapterContent, ChapterSecrets, ChapterState, Id, Result, TextKey } from '../../../shared/puzzle/model';
 import { ChapterSave, type ProgressStore } from './store';
@@ -23,6 +23,8 @@ export interface ChapterAuthority {
   hintStatus(state: ChapterState): { target: Id; seen: number } | null;
   /** Texts of the levels already shown for the current target (they stay readable). */
   shownHints(state: ChapterState): TextKey[];
+  /** The held item this object is waiting for, once it can be used there; null when there is none. */
+  usableOn(state: ChapterState, iid: Id): Id | null;
   /** UI position to come back to (not progress). */
   rememberRoom(room: { x: number; y: number }): void;
   lastRoom(): { x: number; y: number } | undefined;
@@ -82,6 +84,14 @@ export class LocalAuthority implements ChapterAuthority {
   shownHints(state: ChapterState) {
     const t = this.hintStatus(state);
     return t ? (this.secrets.hints[t.target] ?? []).slice(0, t.seen) : [];
+  }
+
+  usableOn(state: ChapterState, iid: Id) {
+    for (const p of this.content.puzzles) {
+      const sec = this.secrets.puzzles[p.id];
+      if (sec?.item && sec.target === iid && !state.solved.includes(p.id) && meets(state, [{ type: 'item', id: sec.item }, ...p.requires])) return sec.item;
+    }
+    return null;
   }
 
   rememberRoom(room: { x: number; y: number }) {

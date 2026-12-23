@@ -127,6 +127,7 @@ Kilidin paneli `verb` ile seçilir (`shared/puzzle/model.ts`), paneller `src/mob
 - Bölüm kapsamlıdır; bölüm bitince eşyalar "Koleksiyon"a geçer.
 - Bir eşyanın adı, kısa açıklaması, büyük bir görseli ve "Kullan" eylemi vardır.
 - **Kullanma modu:** Envanterde "Kullan" seçilince sahneye dönülür, imleç eşya ikonuna dönüşür, dokunulan hedefe uygulanır. İptal düğmesi her zaman görünür.
+- **Doğrudan kullanma:** Oyuncu eşyayı bekleyen nesneye eşya envanterdeyken dokunursa, inceleme panelinde "Kullan: Pirinç Anahtar" gibi bir düğme çıkar. Doğru nesneyi bulan oyuncu envantere gitmek zorunda kalmaz.
 - Önemli eşyalarda ince bir altın çerçeve olur. Kullanılmış ya da işi bitmiş eşya grileşir.
 
 ## 8. Günlük (merkezi mekanik)

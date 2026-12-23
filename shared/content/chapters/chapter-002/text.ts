@@ -27,7 +27,7 @@ const tr = {
 
   // B — catalogue room
   'ch002.b-catalogue.title': 'Kartoteks',
-  'ch002.b-catalogue.text': 'Yüzlerce küçük çekmece, her biri yıl ve konuyla etiketli. Kartlar sıkı sıkıya dizilmiş.',
+  'ch002.b-catalogue.text': 'Yüzlerce küçük çekmece, her biri yıl ve konuyla etiketli. Yalnızca ortadaki koyu dolapta kırmızı etiketli bir çekmece var.',
   'ch002.b-red-drawer.title': 'Kırmızı etiketli çekmece',
   'ch002.b-red-drawer.text': 'Etiketinde "1987" yazıyor. Kartoteksin tek kilitli çekmecesi.',
   'ch002.b-card.title': 'Katalog kartı',
@@ -137,7 +137,7 @@ const en: typeof tr = {
   'ch002.a-crates.text': 'Crates brought down from above, stencilled "OBSERVATORY".',
 
   'ch002.b-catalogue.title': 'Card catalogue',
-  'ch002.b-catalogue.text': 'Hundreds of small drawers, each labelled with a year and a subject. The cards are packed tight.',
+  'ch002.b-catalogue.text': 'Hundreds of small drawers, each labelled with a year and a subject. Only the dark cabinet in the middle has a drawer with a red label.',
   'ch002.b-red-drawer.title': 'Red-labelled drawer',
   'ch002.b-red-drawer.text': 'Its label says "1987". The only locked drawer in the catalogue.',
   'ch002.b-card.title': 'Catalogue card',

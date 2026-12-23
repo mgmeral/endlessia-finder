@@ -25,9 +25,9 @@ export const TITLE_DRAG = 7;
 /**
  * Explore tab in chapter mode (VS-006): the chapter being played, in the existing engine. A tap
  * examines the object under the finger (the authority decides whether that finds something); the
- * inspect sheet offers the object's one action (take, open its lock), and a thing to read opens its
- * page at once. In "use" mode the tap applies the held item instead. The shell keeps this screen
- * mounted under the other tabs.
+ * inspect sheet offers the object's one action (take, open its lock, use the item it waits for), and
+ * a thing to read opens its page at once. In "use" mode the tap applies the held item instead. The
+ * shell keeps this screen mounted under the other tabs.
  */
 export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; visible: boolean; onRecords: () => void }) {
   const t = useT();
@@ -165,6 +165,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const inter: Interaction | undefined = inspect ? content.interactions.find((i) => i.iid === inspect.iid) : undefined;
   const view = inspect && state ? inspectView(content, state, inspect.iid) : null;
   const nudge = !!state && lockNudge(content, state);
+  const fits = inspect && state ? authority.usableOn(state, inspect.iid) : null;
   const heldItem = using ? content.items.find((i) => i.id === using) : undefined;
 
   const primary = async () => {
@@ -179,6 +180,14 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
     const r = await act({ type: 'activate', iid: inter.iid });
     if (r.outcome === 'solved') outcomeHaptic('medium');
     setInspect({ iid: inter.iid, result: r });
+  };
+
+  /** Uses the item the object waits for, straight from its sheet (the way through the inventory stays). */
+  const useHere = async (item: string, iid: string) => {
+    tapHaptic();
+    const r = await act({ type: 'use', item, iid });
+    if (r.outcome === 'solved') outcomeHaptic('medium');
+    setInspect({ iid, result: r });
   };
 
   const verbLabel = !view?.verb ? null : view.verb === 'read' || view.verb === 'take' ? s[view.verb] : (s[LOCKS[view.verb].label] as string);
@@ -290,11 +299,18 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
                 {l}
               </p>
             ))}
-          {verbLabel && (
+          {(fits || verbLabel) && (
             <div className="m-row m-sheet-actions">
-              <button className="m-btn m-btn-primary" onClick={() => void primary()}>
-                {verbLabel}
-              </button>
+              {fits && (
+                <button className="m-btn m-btn-primary" onClick={() => void useHere(fits, inter.iid)}>
+                  {fill(s.useItem, { x: ct(content.items.find((i) => i.id === fits)?.title) })}
+                </button>
+              )}
+              {verbLabel && (
+                <button className="m-btn m-btn-primary" onClick={() => void primary()}>
+                  {verbLabel}
+                </button>
+              )}
             </div>
           )}
         </BottomSheet>

@@ -191,6 +191,30 @@ describe('Chapter 1 played through the screen logic', () => {
     expect(new ChapterSource(CHAPTER_001, p.state).canEnter(1, 0)).toBe(false);
   });
 
+  it('every chapter: an object offers the item it waits for once it can be used, and nothing else does', async () => {
+    for (const c of CHAPTERS) {
+      const secrets = c.vary(7).secrets;
+      const auth = new LocalAuthority(c.content, secrets, new MemoryStore(), () => 1);
+      let state = await auth.load();
+      const offers = () => c.content.interactions.flatMap((i) => auth.usableOn(state, i.iid) ?? []);
+      let used = 0;
+      for (const action of solve(c.content, secrets, 1).actions) {
+        if (action.type === 'use') {
+          used++;
+          expect(auth.usableOn(state, action.iid), c.content.id).toBe(action.item);
+          expect(offers(), c.content.id).toContain(action.item);
+        }
+        // never an item the player does not hold, and each on one object only
+        for (const item of offers()) expect(state.items.includes(item) && !state.used.includes(item)).toBe(true);
+        expect(new Set(offers()).size).toBe(offers().length);
+        state = (await auth.act(action)).state;
+        if (action.type === 'use') expect(auth.usableOn(state, action.iid), c.content.id).toBeNull();
+      }
+      expect(used, c.content.id).toBeGreaterThan(0);
+      expect(offers()).toEqual([]);
+    }
+  });
+
   it('hints follow progress and stay readable after a restart', async () => {
     const p = new Player();
     await p.restart();

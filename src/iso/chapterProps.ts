@@ -205,14 +205,14 @@ function cardCatalog(it: IsoItem): KitSprite {
   const b = it.b;
   const H = 26;
   const locked = !!it.p.locked;
-  // the cabinet with the red drawer has fewer, larger drawers, so the red one can be seen on a phone
-  const cols = Math.max(2, Math.round(a / (locked ? 4.7 : 3.4)));
+  // the cabinet with the red drawer is darker, with six large drawers, so the red one can be seen on a phone
+  const cols = Math.max(2, Math.round(a / (locked ? 7 : 3.4)));
   const cw = a / cols;
-  const rows = locked ? 4 : 6;
+  const rows = locked ? 3 : 6;
   const rh = (H - 5) / rows;
-  const red = { col: Math.floor(cols / 2), row: 1 };
+  const red = { col: Math.floor(cols / 2), row: 0 };
   const open = locked && !!it.p.open;
-  const oak = '#8a5a36';
+  const oak = locked ? '#5f3b26' : '#8a5a36';
   return prop(a, b, (k) => {
     k.box(0, 0, 0, a, b, 3, wood('#5a3a24'));
     k.box(0, 0, 3, a, b, H - 3, (h) => {
@@ -224,7 +224,8 @@ function cardCatalog(it: IsoItem): KitSprite {
       if (h.v < 1 || row >= rows || du < 0.2 || du > cw - 0.2 || dv < 0.3 || dv > rh - 0.2) return '#3e2a1c';
       const isRed = locked && col === red.col && rows - 1 - row === red.row;
       if (isRed && open) return '#1b120c';
-      if (isRed && Math.abs(du - cw / 2) < cw * 0.38 && dv > rh * 0.45 && dv < rh * 0.92) return '#d13a2b';
+      const tag = Math.abs(du - cw / 2) < cw * 0.24 && dv > rh * 0.5 && dv < rh * 0.8;
+      if (isRed && !tag && Math.abs(du - cw / 2) < cw * 0.44 && dv > rh * 0.36 && dv < rh * 0.94) return '#e0402f';
       if (Math.abs(du - cw / 2) < cw * 0.28 && dv > rh * 0.55 && dv < rh * 0.85) return Math.abs(du - cw / 2) < cw * 0.22 && dv > rh * 0.6 && dv < rh * 0.8 ? '#efe6cf' : BRASS;
       if (Math.abs(du - cw / 2) < 0.35 && Math.abs(dv - rh * 0.3) < 0.4) return isRed ? HOLE : '#8a6d2f';
       return wood(shade(oak, 1.05), 'i')(h);
@@ -233,7 +234,7 @@ function cardCatalog(it: IsoItem): KitSprite {
     if (open) {
       const i0 = red.col * cw + 0.25;
       const z0 = 3 + 1 + (rows - 1 - red.row) * rh + 0.3;
-      k.box(i0, b - 1, z0, cw - 0.5, 5, rh - 0.5, (h) => (h.f === 2 && h.v > rh * 0.35 && h.v < rh * 0.85 && Math.abs(h.u - cw / 2 + 0.25) < cw * 0.36 ? '#d13a2b' : wood(oak, 'j')(h)));
+      k.box(i0, b - 1, z0, cw - 0.5, 5, rh - 0.5, (h) => (h.f === 2 && h.v > rh * 0.35 && h.v < rh * 0.85 && Math.abs(h.u - cw / 2 + 0.25) < cw * 0.36 ? '#e0402f' : wood(oak, 'j')(h)));
       k.box(i0 + 0.5, b + 1.5, z0 + rh - 0.6, cw - 1.5, 0.3, 3.2, '#f6f0dc');
     }
   });
