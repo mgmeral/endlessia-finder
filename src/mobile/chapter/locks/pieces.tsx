@@ -178,6 +178,48 @@ const LANDMARKS: Record<string, ReactNode> = {
   cableway: <path d="M4 5l30 6M19 8v6M11 14h16v11H11zM15 17h3v4h-3zM21 17h3v4h-3z" />,
 };
 
+/** Chapter 11: whose line it is, for the switchboard (CordPanel). */
+const LINES: Record<string, ReactNode> = {
+  observatory: (
+    <>
+      <path d="M10 60V36a22 22 0 0 1 44 0v24z" fill="#8fa0b8" stroke={INK} strokeWidth="2.5" />
+      <path d="M28 34L46 6l9 6-17 27z" fill="#c9a14a" stroke={INK} strokeWidth="2.5" />
+    </>
+  ),
+  station: (
+    <>
+      <rect x="10" y="8" width="44" height="42" rx="8" fill="#a83232" stroke={INK} strokeWidth="2.5" />
+      <path d="M17 16h12v14H17zM35 16h12v14H35z" fill="#d8ecf4" stroke={INK} strokeWidth="2" />
+      <circle cx="20" cy="41" r="4" fill="#ffe08a" />
+      <circle cx="44" cy="41" r="4" fill="#ffe08a" />
+      <path d="M16 50l-6 11M48 50l6 11M12 56h40" stroke="#d8d2c0" strokeWidth="3.5" />
+    </>
+  ),
+  theatre: (
+    <>
+      <path d="M8 10c14 6 34 6 48 0 2 26-6 46-24 50C14 56 6 36 8 10z" fill="#f4eeda" stroke={INK} strokeWidth="2.5" />
+      <path d="M17 26c4-4 9-4 12 0M35 26c3-4 8-4 12 0" fill="none" stroke={INK} strokeWidth="3.5" />
+      <path d="M18 38c8 5 20 5 28 0-3 11-25 11-28 0z" fill="#a83232" stroke={INK} strokeWidth="2" />
+    </>
+  ),
+  lighthouse: (
+    <>
+      <path d="M24 60l4-38h8l4 38z" fill="#f4eeda" stroke={INK} strokeWidth="2.5" />
+      <path d="M26 44l1-10h10l1 10z" fill="#a83232" />
+      <path d="M25 10h14v12H25zM23 10l9-7 9 7z" fill="#ffe08a" stroke={INK} strokeWidth="2.5" />
+      <path d="M22 14L4 8M22 19L4 24M42 14l18-6M42 19l18 5" stroke="#ffe08a" strokeWidth="3" />
+    </>
+  ),
+  greenhouse: (
+    <>
+      <path d="M32 60V26" stroke="#8fce7a" strokeWidth="5" />
+      <path d="M31 36C12 36 7 22 7 12c16 0 24 8 24 24zM33 28C34 12 44 5 57 5c0 15-8 23-24 23z" fill="#4f9a4a" stroke={INK} strokeWidth="2.5" />
+    </>
+  ),
+};
+
+export const LineIcon = ({ id }: { id: string }) => <>{LINES[id]}</>;
+
 export function LandmarkIcon({ id }: { id: string }) {
   return (
     <g fill="none" stroke="#3b2a18" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">

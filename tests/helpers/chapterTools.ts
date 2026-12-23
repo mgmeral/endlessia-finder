@@ -25,6 +25,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return [flashes(answer)];
     case 'map':
       return [answer.replace(',', '')];
+    case 'cords':
+      return answer.split(',').map((jack, k) => `${name('line', lock.controls![k].id)} ${jack}`);
     default:
       return [answer];
   }
@@ -61,6 +63,7 @@ export function textKeys(c: ChapterDef): Set<string> {
       for (const x of p.controls!) add(`${key}.place.${x.id}`);
       for (const o of p.controls![0].options) add(`${key}.piece.${o}`);
     }
+    if (verb === 'cords') for (const x of p.controls!) add(`${key}.line.${x.id}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

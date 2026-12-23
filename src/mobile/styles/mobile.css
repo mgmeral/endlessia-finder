@@ -897,6 +897,21 @@ body {
   stroke-width: 3;
 }
 
+/* the switchboard: lines below, jacks above */
+.m-cords {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+.m-cord-part {
+  cursor: pointer;
+}
+.m-cord-part:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: -2px;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;

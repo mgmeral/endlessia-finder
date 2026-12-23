@@ -115,6 +115,22 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M32 31L32 10M32 31l14-16M32 31l21-3M32 31l19 12M32 31l7 21M32 31l-7 21M32 31L13 43M32 31l-21-3M32 31L18 15" stroke="#7fa9ba" strokeWidth="1.2" />
     </>
   ),
+  // a cloth-covered cord, wound up, with a brass plug
+  'item-cord': (
+    <>
+      <ellipse cx="27" cy="38" rx="21" ry="19" fill="none" stroke={INK} strokeWidth="9" />
+      <ellipse cx="27" cy="38" rx="21" ry="19" fill="none" stroke="#d8c7a0" strokeWidth="6" />
+      <ellipse cx="29" cy="40" rx="12" ry="10" fill="none" stroke={INK} strokeWidth="9" />
+      <ellipse cx="29" cy="40" rx="12" ry="10" fill="none" stroke="#c9b588" strokeWidth="6" />
+      <path d="M46 30c4-4 2-10-2-12" fill="none" stroke={INK} strokeWidth="9" />
+      <path d="M46 30c4-4 2-10-2-12" fill="none" stroke="#d8c7a0" strokeWidth="6" />
+      <g transform="rotate(38 44 16)">
+        <rect x="38.5" y="6" width="11" height="15" rx="3" fill="#4a3a2c" stroke={INK} strokeWidth="1.5" />
+        <rect x="41" y="-8" width="6" height="14" rx="3" fill="#f0cf6e" stroke={INK} strokeWidth="1.5" />
+        <path d="M41 0h6" stroke="#7a5a20" strokeWidth="1.6" />
+      </g>
+    </>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

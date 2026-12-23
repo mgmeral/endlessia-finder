@@ -3,6 +3,7 @@ import type { LockVerb } from '../../../../shared/puzzle/model';
 import type { MobileStrings } from '../../strings';
 import { Keypad } from '../panels';
 import { ClockPanel } from './ClockPanel';
+import { CordPanel } from './CordPanel';
 import { LampPanel } from './LampPanel';
 import { MapPanel } from './MapPanel';
 import { PlacePanel } from './PlacePanel';
@@ -19,4 +20,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   lamp: { label: 'workLamp', Panel: LampPanel },
   weights: { label: 'hangWeights', Panel: WeightPanel },
   map: { label: 'pinMap', Panel: MapPanel },
+  cords: { label: 'plugCords', Panel: CordPanel },
 };

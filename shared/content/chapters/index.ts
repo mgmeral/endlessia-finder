@@ -10,6 +10,7 @@ import { CHAPTER_007 } from './chapter-007';
 import { CHAPTER_008 } from './chapter-008';
 import { CHAPTER_009 } from './chapter-009';
 import { CHAPTER_010 } from './chapter-010';
+import { CHAPTER_011 } from './chapter-011';
 import type { MapView } from './kit';
 
 /** Turkish and English texts of a chapter (U-6). */
@@ -39,6 +40,6 @@ export interface Variation {
 }
 
 /** The chapters in play order. */
-export const CHAPTERS: readonly ChapterDef[] = [CHAPTER_001, CHAPTER_002, CHAPTER_003, CHAPTER_004, CHAPTER_005, CHAPTER_006, CHAPTER_007, CHAPTER_008, CHAPTER_009, CHAPTER_010];
+export const CHAPTERS: readonly ChapterDef[] = [CHAPTER_001, CHAPTER_002, CHAPTER_003, CHAPTER_004, CHAPTER_005, CHAPTER_006, CHAPTER_007, CHAPTER_008, CHAPTER_009, CHAPTER_010, CHAPTER_011];
 
 export const chapterById = (id: Id) => CHAPTERS.find((c) => c.content.id === id);
