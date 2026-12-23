@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fill } from '../../i18n';
 import type { ClueShow } from '../../../shared/puzzle/model';
 import type { MobileStrings } from '../strings';
 import { tapHaptic } from '../settings';
-import { CodeRow, SymbolRow } from '../chapter/ChapterScreen';
-import { ItemIcon, Seal } from '../chapter/icons';
+import { visibleRows, type ChapterRow } from '../chapter/chapters';
+import { CodeRow, ColourStack, SymbolRow } from '../chapter/ChapterScreen';
+import { Seal } from '../chapter/icons';
+import { ItemIcon } from '../chapter/itemIcons';
 import { chapterLabel, DocumentView } from '../chapter/panels';
 import { useChapter } from '../chapter/useChapter';
-import { ColourStack } from '../chapter/valves';
 
 /** Inventory, Journal and Records (04 §7–9, VS-006), filled from the chapter's progress. */
 
@@ -178,55 +179,72 @@ function ClueFigure({ show, reveals }: { show: ClueShow; reveals: Record<string,
 }
 
 /** Meridian records of every chapter, and the chapter list (04 §9): an open chapter is played from here. */
+/** A long list kept short: what is behind it, and how much, on one line that opens. */
+const Fold = ({ label, n, children }: { label: string; n: number; children: ReactNode }) =>
+  n > 0 && (
+    <details className="m-fold">
+      <summary>
+        {label} ({n})
+      </summary>
+      {children}
+    </details>
+  );
+
+/** The records found, the newest on top, and the chapters: what can be played now and what comes next; the finished ones fold away. */
 export function RecordsScreen({ s }: { s: MobileStrings }) {
   const { chapter, chapters, choose, ct } = useChapter();
   const nav = useNavigate();
-  const recs = chapters.flatMap((r) => r.def.content.records.filter((x) => r.records.includes(x.id)));
   const badge = { completed: s.chapterDone, active: s.chapterActive, new: s.chapterNew, locked: s.chapterLocked };
+  const [last, ...older] = chapters
+    .flatMap((r) => r.def.content.records.filter((x) => r.records.includes(x.id)))
+    .reverse()
+    .map((r) => (
+      <div key={r.id} className="m-record-card">
+        <Seal size={40} />
+        <h2>{ct(r.title)}</h2>
+        <blockquote>{ct(r.quote)}</blockquote>
+      </div>
+    ));
+  const row = (r: ChapterRow) => {
+    const playing = r.def === chapter;
+    const before = r.def.after ? chapters.find((c) => c.def.content.id === r.def.after) : undefined;
+    return (
+      <li key={r.def.content.id} className={r.status === 'locked' ? 'm-card m-chapter-row m-muted' : 'm-card m-chapter-row'}>
+        <div className="m-chapter-name">
+          <strong>
+            {chapterLabel(s, r.def)} · {ct(r.def.content.title)}
+          </strong>
+          {r.status === 'locked' && before && <small>{fill(s.chapterLockedWhy, { x: ct(before.def.content.title) })}</small>}
+          {playing && <small>{s.chapterPlaying}</small>}
+          <span className={r.status === 'completed' ? 'm-badge m-badge-done' : 'm-badge'}>{badge[r.status]}</span>
+        </div>
+        {!playing && r.status !== 'locked' && (
+          <button
+            className="m-btn"
+            onClick={() => {
+              tapHaptic();
+              choose(r.def.content.id);
+              nav('/explore', { replace: true });
+            }}
+          >
+            {s.chapterPlay}
+          </button>
+        )}
+      </li>
+    );
+  };
+  const { now, done } = visibleRows(chapters, chapter);
   return (
     <Screen title={s.tabRecords}>
-      {recs.length ? (
-        recs.map((r) => (
-          <div key={r.id} className="m-record-card">
-            <Seal size={40} />
-            <h2>{ct(r.title)}</h2>
-            <blockquote>{ct(r.quote)}</blockquote>
-          </div>
-        ))
-      ) : (
-        <p className="m-empty">{s.recordsEmpty}</p>
-      )}
+      {last ?? <p className="m-empty">{s.recordsEmpty}</p>}
+      <Fold label={s.olderRecords} n={older.length}>
+        {older}
+      </Fold>
       <h2 className="m-section">{s.chaptersTitle}</h2>
-      <ul className="m-list">
-        {chapters.map((r) => {
-          const playing = r.def === chapter;
-          const before = r.def.after ? chapters.find((c) => c.def.content.id === r.def.after) : undefined;
-          return (
-            <li key={r.def.content.id} className={r.status === 'locked' ? 'm-card m-chapter-row m-muted' : 'm-card m-chapter-row'}>
-              <div className="m-chapter-name">
-                <strong>
-                  {chapterLabel(s, r.def)} · {ct(r.def.content.title)}
-                </strong>
-                {r.status === 'locked' && before && <small>{fill(s.chapterLockedWhy, { x: ct(before.def.content.title) })}</small>}
-                {playing && <small>{s.chapterPlaying}</small>}
-                <span className={r.status === 'completed' ? 'm-badge m-badge-done' : 'm-badge'}>{badge[r.status]}</span>
-              </div>
-              {!playing && r.status !== 'locked' && (
-                <button
-                  className="m-btn"
-                  onClick={() => {
-                    tapHaptic();
-                    choose(r.def.content.id);
-                    nav('/explore', { replace: true });
-                  }}
-                >
-                  {s.chapterPlay}
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <ul className="m-list">{now.map(row)}</ul>
+      <Fold label={s.doneChapters} n={done.length}>
+        <ul className="m-list">{done.map(row)}</ul>
+      </Fold>
     </Screen>
   );
 }

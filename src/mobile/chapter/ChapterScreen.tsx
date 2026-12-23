@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Interaction, Result } from '../../../shared/puzzle/model';
+import { PAINTS } from '../../assets/procedural/paints';
 import { fill, useT } from '../../i18n';
 import type { IsoEngine, IsoOptions } from '../../iso/IsoEngine';
 import { WorldCanvas } from '../../pages/WorldCanvas';
@@ -11,8 +12,8 @@ import type { MobileStrings } from '../strings';
 import { ChapterSource } from './ChapterSource';
 import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, opensPage, RoomTitle, startRoom } from './flow';
 import { Glyph } from './icons';
-import { ChapterEnd, chapterLabel, DocumentView, HintSheet, Intro, Keypad } from './panels';
-import { ColourStack, ValvePanel } from './valves';
+import { LOCKS } from './locks';
+import { ChapterEnd, chapterLabel, DocumentView, HintSheet, Intro } from './panels';
 import { useChapter } from './useChapter';
 
 /** MOB-002.3: a tap this close (CSS px) to a small object still picks it. */
@@ -168,7 +169,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const primary = async () => {
     if (!inter) return;
     tapHaptic();
-    if ((inter.verb === 'keypad' || inter.verb === 'valves') && inter.puzzle) {
+    if (inter.puzzle) {
       setInspect(null);
       setLock(inter.puzzle);
       return;
@@ -179,8 +180,9 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
     setInspect({ iid: inter.iid, result: r });
   };
 
-  const verbLabel = view?.verb ? { read: s.read, take: s.take, keypad: s.enterCode, valves: s.turnValves }[view.verb] : null;
-  const LockPanel = content.puzzles.find((p) => p.id === lock)?.type === 'sequence' ? ValvePanel : Keypad;
+  const verbLabel = !view?.verb ? null : view.verb === 'read' || view.verb === 'take' ? s[view.verb] : (s[LOCKS[view.verb].label] as string);
+  const lockVerb = lock && content.interactions.find((i) => i.puzzle === lock)?.verb;
+  const LockPanel = lockVerb && lockVerb !== 'read' && lockVerb !== 'take' ? LOCKS[lockVerb].Panel : null;
 
   return (
     <main
@@ -298,7 +300,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
       )}
 
       {doc && <DocumentView s={s} doc={doc.id} lead={ct(doc.lead)} onClose={() => setDoc(null)} />}
-      {lock && (
+      {lock && LockPanel && (
         <LockPanel
           s={s}
           puzzle={lock}
@@ -345,6 +347,21 @@ export function SymbolRow({ ids, arrows = false }: { ids: string[]; arrows?: boo
         </span>
       ))}
     </div>
+  );
+}
+
+/** Painted marks as found, from the top down; each with its name, so no one has to tell the colours apart. */
+export function ColourStack({ ids }: { ids: string[] }) {
+  const { chapter, ct } = useChapter();
+  return (
+    <ol className="m-colours">
+      {ids.map((id) => (
+        <li key={id}>
+          <span className="m-colour-bar" style={{ background: PAINTS[id] }} />
+          {ct(`${chapter.key}.colour.${id}`)}
+        </li>
+      ))}
+    </ol>
   );
 }
 

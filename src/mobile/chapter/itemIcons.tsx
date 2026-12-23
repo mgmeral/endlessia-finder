@@ -1,0 +1,115 @@
+import type { ReactNode } from 'react';
+
+const INK = '#05060c';
+
+/** Inventory pictures (64x64 in 04 §7, drawn in SVG), one per chapter item. */
+const ITEMS: Record<string, ReactNode> = {
+  'item-brass-lens': (
+    <>
+      <circle cx="32" cy="32" r="24" fill="#c9963f" />
+      <circle cx="32" cy="32" r="19" fill="#e0b354" />
+      <circle cx="32" cy="32" r="15" fill="#a8d8ff" />
+      <path d="M24 26a10 10 0 0 1 8-6" stroke="#ffffff" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <path d="M28 38h8M30 34h4" stroke="#6e8fb0" strokeWidth="1.5" />
+    </>
+  ),
+  // the small brass key with the red thread on its ring
+  'item-drawer-key': (
+    <>
+      <circle cx="20" cy="32" r="11" fill="none" stroke="#c9963f" strokeWidth="6" />
+      <circle cx="20" cy="32" r="11" fill="none" stroke="#e0b354" strokeWidth="2.5" />
+      <rect x="30" y="29" width="26" height="6" rx="2" fill="#c9963f" />
+      <rect x="30" y="29" width="26" height="2.5" rx="1" fill="#e0b354" />
+      <path d="M44 35v7h4v-7M51 35v5h4v-5" fill="#c9963f" />
+      <path d="M11 24c-4-4-6-9-3-13" stroke="#c0392b" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+    </>
+  ),
+  // a wooden handle with a block of steel bristles
+  'item-wire-brush': (
+    <g transform="rotate(-28 32 32)">
+      <rect x="4" y="24" width="56" height="10" rx="5" fill="#8a5a32" />
+      <rect x="4" y="24" width="56" height="4" rx="2" fill="#b07a48" />
+      <circle cx="10" cy="29" r="2" fill="#4a2f1a" />
+      <path d="M28 34v13M32 34v14M36 34v13M40 34v14M44 34v13M48 34v14M52 34v13M56 34v12" stroke="#c4ccd2" strokeWidth="2.4" />
+      <path d="M30 34v11M34 34v12M38 34v11M42 34v12M46 34v11M50 34v12M54 34v11" stroke="#7f8a92" strokeWidth="1.6" />
+    </g>
+  ),
+  // the butterfly handle and square socket of a clock key
+  'item-winding-key': (
+    <>
+      <path d="M32 26C24 8 6 10 7 22s17 14 25 6zM32 26C40 8 58 10 57 22s-17 14-25 6z" fill="#c9963f" stroke={INK} strokeWidth="1.5" />
+      <circle cx="17" cy="21" r="4.5" fill="#171a2e" />
+      <circle cx="47" cy="21" r="4.5" fill="#171a2e" />
+      <rect x="27" y="24" width="10" height="34" rx="2" fill="#e0b354" stroke={INK} strokeWidth="1.5" />
+      <rect x="29.5" y="50" width="5" height="8" fill="#171a2e" />
+      <path d="M30 28v18" stroke="#f6dc9a" strokeWidth="2" />
+    </>
+  ),
+  // a puppet folded over its crossed sticks
+  'item-lost-puppet': (
+    <>
+      <path d="M14 8h36M32 2v14" stroke="#8a5a32" strokeWidth="5" strokeLinecap="round" />
+      <path d="M17 9l7 22M47 9l-7 22M32 14v9" stroke="#8b949c" strokeWidth="1.3" />
+      <circle cx="32" cy="29" r="8.5" fill="#f0c8a0" stroke={INK} strokeWidth="1.5" />
+      <path d="M29 28v2M35 28v2" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M24 38h16l6 20H18z" fill="#7a4a8c" stroke={INK} strokeWidth="1.5" />
+      <path d="M24 40L15 50M40 40l9 10" stroke="#7a4a8c" strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  // a large clear bulb with a coiled wire
+  'item-lamp-bulb': (
+    <>
+      <path d="M32 4c13 0 20 9 20 19 0 9-8 13-9 21H21c-1-8-9-12-9-21C12 13 19 4 32 4z" fill="#dff1f4" fillOpacity="0.85" stroke={INK} strokeWidth="1.5" />
+      <path d="M26 44V27l3-4 3 5 3-5 3 4v17" fill="none" stroke="#c9963f" strokeWidth="2" />
+      <path d="M20 17c2-5 5-7 9-8" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <rect x="22" y="44" width="20" height="13" rx="2" fill="#c9963f" stroke={INK} strokeWidth="1.5" />
+      <path d="M22 48h20M22 52h20" stroke="#7a5a20" strokeWidth="1.6" />
+      <rect x="28" y="57" width="8" height="4" fill="#56616b" />
+    </>
+  ),
+  // the iron T-handle of a screw press
+  'item-press-handle': (
+    <>
+      <rect x="6" y="12" width="52" height="9" rx="4.5" fill="#56616b" stroke={INK} strokeWidth="1.5" />
+      <circle cx="9" cy="16.5" r="6.5" fill="#8a5a32" stroke={INK} strokeWidth="1.5" />
+      <circle cx="55" cy="16.5" r="6.5" fill="#8a5a32" stroke={INK} strokeWidth="1.5" />
+      <rect x="26" y="8" width="12" height="17" rx="2" fill="#7f8a92" stroke={INK} strokeWidth="1.5" />
+      <rect x="28" y="25" width="8" height="33" fill="#7f8a92" stroke={INK} strokeWidth="1.5" />
+      <path d="M28 33l8 4M28 39l8 4M28 45l8 4M28 51l8 4" stroke={INK} strokeWidth="1.5" />
+    </>
+  ),
+  // a flat steel blade in a wooden grip
+  'item-ice-scraper': (
+    <g transform="rotate(38 32 32)">
+      <rect x="27" y="30" width="10" height="32" rx="5" fill="#a83232" stroke={INK} strokeWidth="1.5" />
+      <path d="M16 4h32v14l-10 13H26L16 18z" fill="#c4ccd2" stroke={INK} strokeWidth="1.5" />
+      <path d="M16 4h32v4H16z" fill="#f2f7f9" />
+    </g>
+  ),
+  // a cast iron weight with a slot for the rope
+  'item-iron-disc': (
+    <>
+      <ellipse cx="32" cy="37" rx="27" ry="19" fill="#3a4249" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="32" cy="31" rx="27" ry="19" fill="#6a757e" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="32" cy="31" rx="20" ry="13.5" fill="none" stroke="#8b949c" strokeWidth="2" />
+      <path d="M29 31V49.5h6V31z" fill="#171a2e" />
+      <ellipse cx="32" cy="30" rx="6" ry="4.5" fill="#171a2e" />
+    </>
+  ),
+  // the draughtsman's knife: a thin blade in a knurled brass holder
+  'item-map-knife': (
+    <g transform="rotate(42 32 32)">
+      <path d="M29 22l3-20 4 20z" fill="#dfe6ea" stroke={INK} strokeWidth="1.3" />
+      <rect x="27" y="21" width="10" height="41" rx="4" fill="#c9963f" stroke={INK} strokeWidth="1.5" />
+      <path d="M27 28h10M27 32h10M27 36h10M27 40h10" stroke="#7a5a20" strokeWidth="1.6" />
+    </g>
+  ),
+};
+
+export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+      {ITEMS[id]}
+    </svg>
+  );
+}

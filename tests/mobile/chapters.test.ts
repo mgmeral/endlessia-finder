@@ -1,18 +1,20 @@
 /** The chapter list: what is open, which chapter is played, and the variant of each new game. */
 import { describe, expect, it } from 'vitest';
-import { CHAPTERS } from '../../shared/content/chapters';
+import { CHAPTERS, type ChapterDef } from '../../shared/content/chapters';
 import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { CHAPTER_002 } from '../../shared/content/chapters/chapter-002';
-import { CHAPTER_003 } from '../../shared/content/chapters/chapter-003';
 import { initialState } from '../../shared/puzzle/engine';
 import { solve } from '../../shared/puzzle/graph';
 import { LocalAuthority } from '../../src/mobile/chapter/authority';
-import { chooseChapter, fillVars, nextChapter, overview } from '../../src/mobile/chapter/chapters';
+import { chooseChapter, fillVars, nextChapter, overview, visibleRows } from '../../src/mobile/chapter/chapters';
 import { parseSave, progressKey, SAVE_VERSION, type ProgressStore } from '../../src/mobile/chapter/store';
 
 const fresh = (c = CHAPTER_001) => initialState(c.content, 0);
 const done = (c = CHAPTER_001) => solve(c.content, c.secrets, 0).state;
-const rows = (...states: ReturnType<typeof fresh>[]) => overview(CHAPTERS, new Map(states.map((s) => [s.chapter, s])));
+/** The first three stand for a list of any length. */
+const LIST = CHAPTERS.slice(0, 3);
+const THIRD = LIST[2];
+const rows = (...states: ReturnType<typeof fresh>[]) => overview(LIST, new Map(states.map((s) => [s.chapter, s])));
 
 describe('chapter list', () => {
   it('opens each chapter only when the one before it is completed', () => {
@@ -28,15 +30,26 @@ describe('chapter list', () => {
     expect(chooseChapter(rows(fresh()), 'chapter-002')).toBe(CHAPTER_001); // still locked
     expect(chooseChapter(rows(done()), null)).toBe(CHAPTER_002);
     expect(chooseChapter(rows(done()), 'chapter-001')).toBe(CHAPTER_001);
-    expect(chooseChapter(rows(done(), done(CHAPTER_002)), null)).toBe(CHAPTER_003);
-    expect(chooseChapter(rows(done(), done(CHAPTER_002), done(CHAPTER_003)), null)).toBe(CHAPTER_003); // all finished: the last one
+    expect(chooseChapter(rows(done(), done(CHAPTER_002)), null)).toBe(THIRD);
+    expect(chooseChapter(rows(done(), done(CHAPTER_002), done(THIRD)), null)).toBe(THIRD); // all finished: the last one
     expect(nextChapter(CHAPTERS, 'chapter-001')).toBe(CHAPTER_002);
-    expect(nextChapter(CHAPTERS, 'chapter-002')).toBe(CHAPTER_003);
-    expect(nextChapter(CHAPTERS, 'chapter-003')).toBeUndefined();
+    expect(nextChapter(CHAPTERS, 'chapter-002')).toBe(THIRD);
+    expect(nextChapter(CHAPTERS, CHAPTERS.at(-1)!.content.id)).toBeUndefined();
+  });
+
+  it('stays short however many chapters there are: the open ones, the next locked one, the finished ones apart', () => {
+    const fifty = Array.from({ length: 50 }, (_, k): ChapterDef => ({ ...CHAPTER_001, content: { ...CHAPTER_001.content, id: `c${k}` }, after: k ? `c${k - 1}` : undefined }));
+    const states = new Map(fifty.slice(0, 20).map((c) => [c.content.id, { ...done(), chapter: c.content.id }]));
+    const ids = (list: { def: ChapterDef }[]) => list.map((r) => r.def.content.id);
+    const { now, done: finished } = visibleRows(overview(fifty, states), fifty[3]);
+    expect(ids(now)).toEqual(['c3', 'c20', 'c21']); // the one being played, the new one, the next locked one
+    expect(finished).toHaveLength(19);
   });
 
   it('fills known values into a text and leaves the rest alone', () => {
     expect(fillVars('{code}, again {code}; {other}', { code: '1836' })).toBe('1836, again 1836; {other}');
+    // a value that is itself a text comes out in the language of the texts
+    expect(fillVars('{who} / {x}', { who: '@p.fox', x: '@p.none' }, { 'p.fox': 'Tilki' })).toBe('Tilki / @p.none');
   });
 });
 

@@ -705,6 +705,198 @@ body {
   border-radius: 8px;
 }
 
+/* the other locks (src/mobile/chapter/locks): what is worked on, then the controls */
+.m-lock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.m-lock i {
+  display: inline-block;
+  vertical-align: middle;
+}
+.m-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.m-clock {
+  width: min(100%, 236px, 34vh);
+  margin: 0 auto;
+}
+.m-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.m-stepper .m-btn {
+  width: 84px;
+  height: 52px;
+}
+.m-stepper span {
+  display: flex;
+  flex-direction: column;
+}
+.m-stepper small {
+  color: var(--m-muted);
+  font-size: 13px;
+}
+.m-stepper strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.m-places {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.m-place,
+.m-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--m-fg);
+  font: inherit;
+}
+.m-place small,
+.m-piece small {
+  font-size: 12px;
+  line-height: 1.25;
+}
+.m-place-box {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 2px dashed var(--m-line);
+  border-radius: 10px;
+}
+.m-place[aria-pressed='true'] .m-place-box {
+  border: 2px solid var(--m-gold);
+  background: rgba(224, 179, 84, 0.1);
+}
+.m-places-open .m-place-box {
+  border: 2px solid var(--m-accent);
+}
+.m-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.m-piece {
+  width: calc((100% - 16px) / 3);
+  min-height: 84px;
+  padding: 8px 4px;
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+}
+.m-piece svg {
+  width: 48px;
+}
+.m-piece[aria-pressed='true'] {
+  opacity: 0.45;
+}
+.m-place:focus-visible,
+.m-piece:focus-visible {
+  outline: 2px solid var(--m-accent);
+  border-radius: 10px;
+}
+.m-lamp-beam {
+  fill: #ffe9a0;
+  opacity: 0;
+}
+.m-lamp-core {
+  fill: #5a5340;
+}
+.m-lamp-lit .m-lamp-beam {
+  opacity: 0.55;
+}
+.m-lamp-lit .m-lamp-core {
+  fill: #fff6cf;
+}
+.m-signal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(243, 234, 214, 0.1);
+}
+.m-dot,
+.m-dash {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--m-gold);
+}
+.m-dash {
+  width: 28px;
+}
+.m-flash {
+  min-height: 58px;
+  font-size: 16px;
+}
+.m-hoist {
+  width: min(100%, 260px);
+  margin: 0 auto;
+}
+.m-hoist-cabin,
+.m-hoist-stack {
+  transition: transform 700ms ease-in-out;
+}
+.m-hoist-up .m-hoist-cabin {
+  transform: translateY(-38px);
+}
+.m-hoist-up .m-hoist-stack {
+  transform: translateY(10px);
+}
+.m-total {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.m-discs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.m-disc {
+  min-height: 56px;
+  padding: 0;
+  border-width: 2px;
+  border-radius: 28px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.m-disc[aria-pressed='true'] {
+  background: rgba(94, 230, 200, 0.14);
+}
+.m-map {
+  width: 100%;
+}
+.m-map-cell {
+  fill: transparent;
+  stroke: rgba(91, 69, 38, 0.35);
+  stroke-width: 1;
+  cursor: pointer;
+}
+.m-map-cell:focus-visible {
+  outline: none;
+  stroke: #a83232;
+  stroke-width: 3;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
@@ -880,6 +1072,24 @@ body {
   color: var(--m-accent);
 }
 
+.m-fold {
+  margin: 4px 0 16px;
+}
+.m-fold summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--m-muted);
+  cursor: pointer;
+}
+.m-fold summary::before {
+  content: '▸';
+  width: 1.2em;
+}
+.m-fold[open] summary::before {
+  content: '▾';
+}
+
 /* records and the chapter end (05 §8) */
 .m-record-card {
   display: flex;
@@ -981,7 +1191,9 @@ body {
     animation: none;
   }
   .m-tank-water,
-  .m-wheel svg {
+  .m-wheel svg,
+  .m-hoist-cabin,
+  .m-hoist-stack {
     transition: none;
   }
 }

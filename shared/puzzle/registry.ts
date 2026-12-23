@@ -66,6 +66,16 @@ export function sameAnswer(a: string, b: string) {
   return diff === 0;
 }
 
+/** What every lock does with a typed-in answer; `judge` is the plain comparison. */
+const lock: Pick<PuzzleHandler, 'on' | 'judge' | 'solution'> = {
+  on: ['submit'],
+  judge: (n, sec, a) => {
+    if (a.type !== 'submit' || a.puzzle !== n.id) return 'skip';
+    return sec?.answer !== undefined && sameAnswer(a.answer, sec.answer) ? 'solve' : 'wrong';
+  },
+  solution: (n, sec) => (sec?.answer ? { type: 'submit', puzzle: n.id, answer: sec.answer } : null),
+};
+
 export const handlers: Record<PuzzleType, PuzzleHandler> = {
   'hidden-object': {
     on: ['examine'],
@@ -87,26 +97,16 @@ export const handlers: Record<PuzzleType, PuzzleHandler> = {
     solution: (_n, sec) => (sec?.target && sec.item ? { type: 'use', item: sec.item, iid: sec.target } : null),
   },
   'numeric-lock': {
-    on: ['submit'],
-    judge: (n, sec, a) => {
-      if (a.type !== 'submit' || a.puzzle !== n.id) return 'skip';
-      const ok = new RegExp(`^\\d{${n.digits ?? 4}}$`).test(a.answer);
-      return ok && sec?.answer !== undefined && sameAnswer(a.answer, sec.answer) ? 'solve' : 'wrong';
-    },
+    ...lock,
     validate: (n, sec) => {
       const out: string[] = [];
       if (!n.digits || n.digits < 1) out.push('numeric-lock needs digits');
       if (!sec?.answer || !/^\d+$/.test(sec.answer) || sec.answer.length !== n.digits) out.push('numeric-lock answer must have `digits` digits');
       return out;
     },
-    solution: (n, sec) => (sec?.answer ? { type: 'submit', puzzle: n.id, answer: sec.answer } : null),
   },
   sequence: {
-    on: ['submit'],
-    judge: (n, sec, a) => {
-      if (a.type !== 'submit' || a.puzzle !== n.id) return 'skip';
-      return sec?.answer !== undefined && sameAnswer(a.answer, sec.answer) ? 'solve' : 'wrong';
-    },
+    ...lock,
     validate: (n, sec) => {
       const out: string[] = [];
       const steps = n.steps ?? [];
@@ -114,7 +114,29 @@ export const handlers: Record<PuzzleType, PuzzleHandler> = {
       if (sec?.answer?.split(',').sort().join() !== [...steps].sort().join()) out.push('sequence answer must use every step once');
       return out;
     },
-    solution: (n, sec) => (sec?.answer ? { type: 'submit', puzzle: n.id, answer: sec.answer } : null),
+  },
+  mechanical: {
+    ...lock,
+    validate: (n, sec) => {
+      const out: string[] = [];
+      const controls = n.controls ?? [];
+      const set = sec?.answer?.split(',') ?? [];
+      if (controls.length < 2 || controls.some((c) => c.options.length < 2)) out.push('mechanical needs at least two controls with two options each');
+      if (set.length !== controls.length || controls.some((c, k) => !c.options.includes(set[k]))) out.push('mechanical answer must give every control one of its options');
+      if (n.distinct && new Set(set).size !== set.length) out.push('mechanical answer uses an option twice');
+      return out;
+    },
+  },
+  signal: {
+    ...lock,
+    validate: (_n, sec) => (sec?.answer && /^[.-]{3,16}$/.test(sec.answer) ? [] : ['signal answer must be 3 to 16 short (.) and long (-) flashes']),
+  },
+  balance: {
+    ...lock,
+    validate: (n, sec) => {
+      const sums = (n.weights ?? []).reduce((all, w) => [...all, ...all.map((x) => x + w)], [0]);
+      return sums.includes(Number(sec?.answer)) && Number(sec?.answer) > 0 ? [] : ['balance answer must be the weight of some of its weights'];
+    },
   },
   'symbol-cipher': {
     // Chapter 1 uses it as a deduction node only: it is done when its lock opens (04 §5)

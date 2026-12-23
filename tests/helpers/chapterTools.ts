@@ -1,0 +1,72 @@
+/** What the tests of all chapters share: the text keys a chapter uses, its locks, and an answer as a player reads it. */
+import type { ChapterDef } from '../../shared/content/chapters';
+import { iidOf } from '../../shared/content/chapters/kit';
+import type { LockVerb, PuzzleNode } from '../../shared/puzzle/model';
+import type { IsoCell } from '../../shared/world/iso/types';
+
+export const LANGS = ['tr', 'en'] as const;
+export const verbOf = (c: ChapterDef, puzzle: string) => c.content.interactions.find((i) => i.puzzle === puzzle)?.verb as LockVerb | undefined;
+export const locksOf = (c: ChapterDef) => c.content.puzzles.filter((p) => verbOf(c, p.id));
+
+/** Short and long flashes as the texts write them. */
+export const flashes = (call: string) => [...call].map((x) => (x === '.' ? '•' : '—')).join(' ');
+
+/** The answer of a lock in the words of the texts: pieces that must all stand in the strongest hint, in this order. */
+export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: (typeof LANGS)[number]): string[] {
+  const name = (kind: string, id: string) => c.text[lang][`${c.key}.${kind}.${id}`];
+  switch (verbOf(c, lock.id)) {
+    case 'valves':
+      return [answer.split(',').map((id) => name('colour', id)).join(', ')];
+    case 'clock':
+      return [answer.replace(',', lang === 'tr' ? '.' : ':')];
+    case 'places':
+      return answer.split(',').map((id) => name('piece', id));
+    case 'lamp':
+      return [flashes(answer)];
+    case 'map':
+      return [answer.replace(',', '')];
+    default:
+      return [answer];
+  }
+}
+
+/** Every text key the content, the hints and the lock panels ask for; the values `@key` of the variants come on top. */
+export function textKeys(c: ChapterDef): Set<string> {
+  const keys = new Set<string>();
+  const add = (k: string | undefined) => k && keys.add(k);
+  const { content, secrets, key } = c;
+  add(content.title);
+  add(content.intro);
+  for (const a of content.areas) add(a.title);
+  for (const x of content.items) (add(x.title), add(x.text));
+  for (const x of content.clues) add(x.text);
+  for (const x of content.documents) {
+    add(x.title);
+    add(x.body);
+    for (const r of x.table ?? []) add(`${key}.symbol.${r.symbol}`);
+  }
+  for (const x of content.records) (add(x.title), add(x.quote));
+  for (const x of content.collectibles) add(x.title);
+  for (const i of content.interactions) {
+    add(i.title);
+    add(i.text);
+    for (const a of i.after ?? []) (add(a.text), add(a.title));
+    for (const t of Object.values(i.useText ?? {})) add(t);
+  }
+  for (const h of Object.values(secrets.hints)) h.forEach(add);
+  for (const p of locksOf(c)) {
+    const verb = verbOf(c, p.id);
+    if (verb === 'valves') for (const s of p.steps ?? []) add(`${key}.colour.${s}`);
+    if (verb === 'places') {
+      for (const x of p.controls!) add(`${key}.place.${x.id}`);
+      for (const o of p.controls![0].options) add(`${key}.piece.${o}`);
+    }
+    if (verb === 'map') {
+      for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
+    }
+  }
+  return keys;
+}
+
+/** The interaction ids of everything drawn in these rooms. */
+export const onMap = (cells: IsoCell[]) => new Set(cells.flatMap((r) => [...r.items.map((_, k) => iidOf(r, `i${k}`)), ...r.art.map((_, k) => iidOf(r, `a${k}`))]));

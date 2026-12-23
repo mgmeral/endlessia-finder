@@ -1,0 +1,22 @@
+import type { ComponentType } from 'react';
+import type { LockVerb } from '../../../../shared/puzzle/model';
+import type { MobileStrings } from '../../strings';
+import { Keypad } from '../panels';
+import { ClockPanel } from './ClockPanel';
+import { LampPanel } from './LampPanel';
+import { MapPanel } from './MapPanel';
+import { PlacePanel } from './PlacePanel';
+import type { LockProps } from './useLock';
+import { ValvePanel } from './ValvePanel';
+import { WeightPanel } from './WeightPanel';
+
+/** Every kind of lock: the words on its button in the inspect sheet and the panel it opens. A new lock is one new entry here. */
+export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: ComponentType<LockProps> }> = {
+  keypad: { label: 'enterCode', Panel: Keypad },
+  valves: { label: 'turnValves', Panel: ValvePanel },
+  clock: { label: 'setClock', Panel: ClockPanel },
+  places: { label: 'setPlaces', Panel: PlacePanel },
+  lamp: { label: 'workLamp', Panel: LampPanel },
+  weights: { label: 'hangWeights', Panel: WeightPanel },
+  map: { label: 'pinMap', Panel: MapPanel },
+};

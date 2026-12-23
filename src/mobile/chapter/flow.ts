@@ -1,5 +1,5 @@
 import { iidOf } from '../../../shared/content/chapters/kit';
-import { interactionText } from '../../../shared/puzzle/engine';
+import { interactionText, meets } from '../../../shared/puzzle/engine';
 import type { Action, ChapterContent, ChapterState, Id, Interaction, Result, TextKey } from '../../../shared/puzzle/model';
 import type { IsoCell } from '../../../shared/world/iso/types';
 import type { ChapterSource } from './ChapterSource';
@@ -64,7 +64,9 @@ export function inspectView(content: ChapterContent, state: ChapterState, iid: I
   let verb = inter.verb ?? null;
   // nothing left to do: the record is taken, the lock is open
   if (verb === 'take' && content.puzzles.some((p) => p.target === iid && state.solved.includes(p.id))) verb = null;
-  if ((verb === 'keypad' || verb === 'valves') && inter.puzzle && state.solved.includes(inter.puzzle)) verb = null;
+  const lock = inter.puzzle && content.puzzles.find((p) => p.id === inter.puzzle);
+  // or the lock cannot be worked yet (its spring is slack, a piece is missing): the text says so
+  if (lock && (state.solved.includes(lock.id) || !meets(state, lock.requires))) verb = null;
   // what a reveal gave (symbols, a number, colours) keeps showing every time the object is looked at
   const reveal = content.puzzles.find((p) => p.onSolve.some((e) => e.type === 'reveal') && p.onSolve.some((e) => e.type === 'setFlag' && inter.after?.some((a) => a.flag === e.id)));
   const rv = reveal?.onSolve.find((e) => e.type === 'reveal');
@@ -74,10 +76,10 @@ export function inspectView(content: ChapterContent, state: ChapterState, iid: I
   return { title: text.title, text: text.text, verb, symbols: ids(payload?.symbols), code, colours: ids(payload?.colours) };
 }
 
-/** 05 §5: after three wrong codes (or orders) the hint button is highlighted, until the lock opens. */
+/** 05 §5: after three wrong answers to a lock the hint button is highlighted, until it opens. */
 const LOCK_NUDGE_AFTER = 3;
 export function lockNudge(content: ChapterContent, state: ChapterState) {
-  return content.puzzles.some((p) => (p.type === 'numeric-lock' || p.type === 'sequence') && !state.solved.includes(p.id) && (state.attempts[p.id] ?? 0) >= LOCK_NUDGE_AFTER);
+  return content.interactions.some((i) => i.puzzle && !state.solved.includes(i.puzzle) && (state.attempts[i.puzzle] ?? 0) >= LOCK_NUDGE_AFTER);
 }
 
 /** After a tap in "use" mode: the item did its job (solved) or can no longer be used (invalid), so use mode ends. */

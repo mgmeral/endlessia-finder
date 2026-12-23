@@ -90,11 +90,11 @@ describe('registries (PUZ-003)', () => {
   });
 
   it('has a handler for every puzzle type, and the engine has no switch per type', async () => {
-    expect(Object.keys(handlers).sort()).toEqual(['document', 'environmental-reveal', 'hidden-object', 'numeric-lock', 'sequence', 'symbol-cipher']);
+    expect(Object.keys(handlers).sort()).toEqual(['balance', 'document', 'environmental-reveal', 'hidden-object', 'mechanical', 'numeric-lock', 'sequence', 'signal', 'symbol-cipher']);
     const { readFileSync } = await import('node:fs');
     const src = readFileSync('shared/puzzle/engine.ts', 'utf8');
     expect(src).not.toMatch(/switch\s*\(/);
-    expect(src).not.toMatch(/'hidden-object'|'numeric-lock'|'environmental-reveal'|'sequence'/);
+    expect(src).not.toMatch(/'hidden-object'|'numeric-lock'|'environmental-reveal'|'sequence'|'mechanical'|'signal'|'balance'/);
   });
 
   it('sequence: every step once, and only the right order opens it', () => {
@@ -108,6 +108,37 @@ describe('registries (PUZ-003)', () => {
     expect(validate(node, { answer: 'c,a,a' })).toEqual(['sequence answer must use every step once']);
     expect(validate({ ...node, steps: ['a', 'a', 'b'] }, { answer: 'a,a,b' })).toEqual(['sequence needs at least three different steps']);
     expect(solution(node, { answer: 'c,a,b' })).toEqual({ type: 'submit', puzzle: 'pz-valves', answer: 'c,a,b' });
+  });
+
+  it('mechanical: every control on its own option, together', () => {
+    const controls = [{ id: 'left', options: ['fox', 'bird'] }, { id: 'right', options: ['fox', 'bird'] }];
+    const node = { id: 'pz-stage', type: 'mechanical' as const, controls, distinct: true, requires: [], onSolve: [] };
+    const { judge, validate } = handlers.mechanical;
+    const set = (answer: string) => judge(node, { answer: 'bird,fox' }, { type: 'submit', puzzle: 'pz-stage', answer });
+    expect([set('bird,fox'), set('fox,bird'), set('bird')]).toEqual(['solve', 'wrong', 'wrong']);
+    expect(validate(node, { answer: 'bird,fox' })).toEqual([]);
+    expect(validate(node, { answer: 'fox,fox' })).toEqual(['mechanical answer uses an option twice']);
+    expect(validate({ ...node, distinct: false }, { answer: 'fox,fox' })).toEqual([]);
+    expect(validate(node, { answer: 'bird,king' })).toEqual(['mechanical answer must give every control one of its options']);
+    expect(validate({ ...node, controls: controls.slice(1) }, { answer: 'fox' })).toEqual(['mechanical needs at least two controls with two options each']);
+  });
+
+  it('signal: the same short and long flashes', () => {
+    const node = { id: 'pz-lamp', type: 'signal' as const, requires: [], onSolve: [] };
+    const { judge, validate } = handlers.signal;
+    const send = (answer: string) => judge(node, { answer: '.-.' }, { type: 'submit', puzzle: 'pz-lamp', answer });
+    expect([send('.-.'), send('.-'), send('-.-')]).toEqual(['solve', 'wrong', 'wrong']);
+    expect(validate(node, { answer: '.-.' })).toEqual([]);
+    for (const answer of ['.-', '.-x', '.'.repeat(17)]) expect(validate(node, { answer }), answer).toHaveLength(1);
+  });
+
+  it('balance: the answer is a weight the discs can make', () => {
+    const node = { id: 'pz-hoist', type: 'balance' as const, weights: [10, 20, 40], requires: [], onSolve: [] };
+    const { judge, validate } = handlers.balance;
+    expect(judge(node, { answer: '50' }, { type: 'submit', puzzle: 'pz-hoist', answer: '50' })).toBe('solve');
+    expect(judge(node, { answer: '50' }, { type: 'submit', puzzle: 'pz-hoist', answer: '60' })).toBe('wrong');
+    expect(validate(node, { answer: '50' })).toEqual([]);
+    for (const answer of ['0', '55', '80', 'x']) expect(validate(node, { answer }), answer).toHaveLength(1);
   });
 
   it('compares answers in full', () => {

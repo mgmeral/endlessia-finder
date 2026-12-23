@@ -109,7 +109,7 @@ export function validateChapter(content: ChapterContent, secrets: ChapterSecrets
     if (!it.title || !it.text) errors.push(`interaction ${it.iid}: missing text`);
     checkEffects(`interaction ${it.iid}`, it.onExamine ?? []);
     for (const e of it.onExamine ?? []) if (e.type === 'completeChapter' || e.type === 'unlockArea') errors.push(`interaction ${it.iid}: ${e.type} only through a puzzle`);
-    if ((it.verb === 'keypad' || it.verb === 'valves') && !(it.puzzle && has.puzzle.has(it.puzzle))) errors.push(`interaction ${it.iid}: ${it.verb} needs a puzzle`);
+    if (it.verb && it.verb !== 'read' && it.verb !== 'take' && !(it.puzzle && has.puzzle.has(it.puzzle))) errors.push(`interaction ${it.iid}: ${it.verb} needs a puzzle`);
     if (it.verb === 'read' && !(it.doc && has.document.has(it.doc))) errors.push(`interaction ${it.iid}: read needs a document`);
     for (const item of Object.keys(it.useText ?? {})) if (!has.item.has(item)) errors.push(`interaction ${it.iid}: useText for unknown item ${item}`);
   }

@@ -1,18 +1,10 @@
-import type { AssetDef, Params } from '../types';
+import type { AssetDef } from '../types';
+import { disc, glyph, wall } from './chapters/kit';
 import { PAINTS } from './paints';
-import { h2, pen } from './pixel';
-import { eachDot, SYMBOL_IDS, type SymbolId } from './symbols';
+import { h2 } from './pixel';
+import { SYMBOL_IDS, type SymbolId } from './symbols';
 
-/** Wall art of the chapters (Chapter 1, the Silent Observatory, 05 §10; Chapter 2, the Archive Below; Chapter 3, the Drowned Cistern). Same flat-asset contract as decor.ts. */
-
-type Pen = ReturnType<typeof pen>;
-type DrawFn = (S: Pen, p: Params, f: number) => void;
-
-function wall(id: string, w: number, h: number, draw: DrawFn): AssetDef {
-  return { id, origin: 'top', size: () => ({ w, h, padL: 0 }), frames: () => 1, draw: (ctx, p, f, ax, ay) => draw(pen(ctx, ax, ay), p, f) };
-}
-
-const glyph = (S: Pen, id: SymbolId, x: number, y: number, c: string) => eachDot(id, (dx, dy) => S(x + dx, y + dy, 1, 1, c));
+/** Wall art of the chapters (Chapter 1, the Silent Observatory, 05 §10; Chapter 2, the Archive Below; Chapter 3, the Drowned Cistern; each chapter from 4 on has its own file). Same flat-asset contract as decor.ts. */
 
 /** Iron-clad archive door, closed (once open the wall gets a real doorway instead). */
 const archiveDoor = wall('archiveDoor', 32, 40, (S) => {
@@ -90,14 +82,6 @@ const inscription = wall('inscription', 34, 14, (S, p) => {
 });
 
 // ---------------------------------------------------------------- chapter 2
-
-/** Pixels of a disc of radius r round (cx, cy). */
-const disc = (S: Pen, cx: number, cy: number, r: number, c: string) => {
-  for (let y = -r; y <= r; y++) {
-    const w = Math.floor(Math.sqrt(r * r - y * y));
-    S(cx - w, cy + y, 2 * w + 1, 1, c);
-  }
-};
 
 /** Round steel vault door in a square frame: bolts round the rim, a three-spoke wheel in the middle. */
 const vaultDoor = wall('vaultDoor', 32, 40, (S) => {

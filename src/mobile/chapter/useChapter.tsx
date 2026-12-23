@@ -44,7 +44,8 @@ const TEXT = {
 /** Chapter texts: Turkish or English, never a raw key on screen for a known key; `{name}` takes this game's value. */
 function chapterText(key: string | undefined, vars: Record<string, string> = {}) {
   if (!key) return '';
-  return fillVars((lang === 'tr' ? TEXT.tr : TEXT.en)[key] ?? TEXT.en[key] ?? key, vars);
+  const texts = lang === 'tr' ? TEXT.tr : TEXT.en;
+  return fillVars(texts[key] ?? TEXT.en[key] ?? key, vars, texts);
 }
 
 async function loadAll(store: ProgressStore, now: number) {

@@ -7,25 +7,12 @@
  */
 import type { IsoItem } from '../../shared/world/iso/types';
 import { PAINTS } from '../assets/procedural/paints';
+import { BRASS, HOLE, NAVY, STEEL, glint, lift, prop, type PropSet } from './chapters/kit';
 import { faceLabel } from './furniture-kit';
 import { h2, px, shade } from './raster';
-import { ZS, grit, noise, propMaker, wood, type Hit, type Kit, type KitSprite } from './scenery-kit';
+import { ZS, grit, noise, wood, type Hit, type Kit, type KitSprite } from './scenery-kit';
 
-const prop = propMaker(96, 12);
-
-const NAVY = '#2e4a7d';
-const BRASS = '#c9a14a';
 const GLASS = '#a8d8ff';
-const HOLE = '#0d0f14';
-const STEEL = '#8b949a';
-const lift = (it: IsoItem) => Number(it.p.lift ?? 0);
-/** A glint in the frames that show it: a small cross of light at a 3D point. */
-const glint = (k: Kit, i: number, j: number, z: number) =>
-  k.after((ctx) => {
-    const q = k.at(i, j, z);
-    px(ctx, q.x - 0.5, q.y - 3, 1, 5, '#fff8d6');
-    px(ctx, q.x - 2.5, q.y - 1, 5, 1, '#fff8d6');
-  });
 
 // ---------------------------------------------------------------- chapter 1
 
@@ -594,38 +581,12 @@ function stormLantern(it: IsoItem): KitSprite {
   }, 2, 3);
 }
 
-export function chapterSprite(it: IsoItem): KitSprite | null {
-  switch (it.kind) {
-    case 'telescopeBroken': return telescopeBroken();
-    case 'telescopeLarge': return telescopeLarge();
-    case 'telescopeTube': return telescopeTube(it);
-    case 'pipe': return pipe(it);
-    case 'paperRoll': return paperRoll(it);
-    case 'journalBook': return journalBook(it);
-    case 'lectern': return lectern();
-    case 'coatRack': return coatRack();
-    case 'recordCase': return recordCase(it);
-    case 'foundersBook': return foundersBook(it);
-    case 'spiralStair': return spiralStair();
-    case 'cardCatalog': return cardCatalog(it);
-    case 'typewriter': return typewriter(it);
-    case 'ledgerBook': return ledgerBook(it);
-    case 'archiveBox': return archiveBox(it);
-    case 'woodCrate': return woodCrate();
-    case 'writingDesk': return writingDesk(it);
-    case 'depositWall': return depositWall(it);
-    case 'valveManifold': return valveManifold(it);
-    case 'pumpSet': return pumpSet();
-    case 'sumpPit': return sumpPit(it);
-    case 'boilerTank': return boilerTank();
-    case 'boilerPipe': return boilerPipe(it);
-    case 'coalHeap': return coalHeap(it);
-    case 'ashBucket': return ashBucket(it);
-    case 'stoneColumn': return stoneColumn(it);
-    case 'noteBottle': return noteBottle(it);
-    case 'campBed': return campBed(it);
-    case 'dutyLog': return dutyLog(it);
-    case 'stormLantern': return stormLantern(it);
-    default: return null;
-  }
-}
+/** Every chapter prop by kind; the chapters from 4 on bring their own file. */
+const PROPS: PropSet = {
+  telescopeBroken, telescopeLarge, telescopeTube, pipe, paperRoll, journalBook, lectern, coatRack, recordCase,
+  foundersBook, spiralStair, cardCatalog, typewriter, ledgerBook, archiveBox, woodCrate, writingDesk,
+  depositWall, valveManifold, pumpSet, sumpPit, boilerTank, boilerPipe, coalHeap, ashBucket, stoneColumn,
+  noteBottle, campBed, dutyLog, stormLantern,
+};
+
+export const chapterSprite = (it: IsoItem): KitSprite | null => PROPS[it.kind]?.(it) ?? null;

@@ -32,8 +32,22 @@ export function chooseChapter(rows: readonly ChapterRow[], saved: Id | null): Ch
   return (open.find((r) => r.def.content.id === saved) ?? open.find((r) => r.status !== 'completed') ?? open[open.length - 1] ?? rows[0]).def;
 }
 
+/** The list on the Records tab, however many chapters there are: the open ones and the next locked one, and the finished ones apart. */
+export function visibleRows(rows: readonly ChapterRow[], playing: ChapterDef) {
+  const next = rows.find((r) => r.status === 'locked');
+  const done = rows.filter((r) => r.status === 'completed' && r.def !== playing);
+  return { now: rows.filter((r) => !done.includes(r) && (r.status !== 'locked' || r === next)), done };
+}
+
 /** The chapter that opens when `id` is completed, if any. */
 export const nextChapter = (chapters: readonly ChapterDef[], id: Id) => chapters.find((c) => c.after === id);
 
-/** Puts this game's values into a chapter text: `{code}` becomes the code; an unknown name stays as it is. */
-export const fillVars = (text: string, vars: Record<string, string>) => text.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
+/**
+ * Puts this game's values into a chapter text: `{code}` becomes the code; an unknown name stays as it is.
+ * A value `@key` is itself a text (a plant, a direction), so it comes out in the player's language.
+ */
+export const fillVars = (text: string, vars: Record<string, string>, texts: Record<string, string> = {}) =>
+  text.replace(/\{(\w+)\}/g, (m, k: string) => {
+    const v = vars[k] ?? m;
+    return v.startsWith('@') ? (texts[v.slice(1)] ?? v) : v;
+  });

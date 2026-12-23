@@ -72,7 +72,7 @@ export function Keypad({ s, puzzle, onClose, onOpened }: { s: MobileStrings; puz
   const { act, authority, ct, state } = useChapter();
   const digits = authority.content.puzzles.find((p) => p.id === puzzle)?.digits ?? 4;
   // the object the lock belongs to names it, and says when it is open
-  const lock = authority.content.interactions.find((i) => i.verb === 'keypad' && i.puzzle === puzzle);
+  const lock = authority.content.interactions.find((i) => i.puzzle === puzzle);
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
   const [shake, setShake] = useState(0);

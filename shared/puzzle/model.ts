@@ -8,7 +8,9 @@ export type Id = string;
 /** A text key, e.g. `ch001.a.door`. */
 export type TextKey = string;
 
-export type PuzzleType = 'hidden-object' | 'document' | 'environmental-reveal' | 'symbol-cipher' | 'numeric-lock' | 'sequence';
+export type PuzzleType = 'hidden-object' | 'document' | 'environmental-reveal' | 'symbol-cipher' | 'numeric-lock' | 'sequence' | 'mechanical' | 'signal' | 'balance';
+/** The kinds of lock a player can work, each with its own panel (src/mobile/chapter/locks). */
+export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map';
 
 /** What must be true before a puzzle can be solved. */
 export type Requirement =
@@ -44,6 +46,12 @@ export interface PuzzleNode {
   digits?: number;
   /** `sequence`: the things to work in the right order, as they stand in the picture; the answer is their ids joined with commas. */
   steps?: Id[];
+  /** `mechanical`: the parts that are set, each to one of its options; the answer is one option per part, joined with commas. */
+  controls?: { id: Id; options: Id[] }[];
+  /** `mechanical`: no option may be used twice (things that are set out on places). */
+  distinct?: boolean;
+  /** `balance`: the weights at hand; the answer is what the chosen ones must weigh together. */
+  weights?: number[];
   /** `symbol-cipher` as a pure deduction node: done when this other puzzle is solved. */
   completesWith?: Id;
 }
@@ -58,9 +66,9 @@ export interface Interaction {
   after?: { flag: Id; text: TextKey; title?: TextKey }[];
   /** Effects of simply looking at it (notes, symbols, harmless documents). Never secret. */
   onExamine?: Effect[];
-  /** The primary button of the inspect sheet. `keypad`/`valves` open the lock's panel; `read`/`take` send `activate`. */
-  verb?: 'read' | 'take' | 'keypad' | 'valves';
-  /** `keypad`, `valves`: which lock it opens. */
+  /** The primary button of the inspect sheet. A lock's verb opens its panel; `read`/`take` send `activate`. */
+  verb?: 'read' | 'take' | LockVerb;
+  /** A lock: the puzzle its panel answers. The button shows once the puzzle's `requires` are met. */
   puzzle?: Id;
   /** `read`: the document opened by the button. */
   doc?: Id;
