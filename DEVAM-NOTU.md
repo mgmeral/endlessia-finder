@@ -34,7 +34,7 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 ## 2.0 Kaldığımız yer (2026-12-24): ON BEŞ BÖLÜM
 
 - **Bölüm 1–15 bitti.** İlk hikâye (1–10) tamam; ikinci hikâye "Meridian'ı kim kurdu?" Bölüm 11'de başladı. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve Bölüm 16'ya açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
-- **Dallar:** Bölüm 1–10 `main`'de ve GitHub'da. Bölüm 11–15 `bolum-11-15` dalında, **yalnızca bu bilgisayarda**.
+- **Dallar:** Bölüm 1–15 `main`'de ve GitHub'da. Bölüm 16–20 `bolum-16-20` dalında yapılır.
 - **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
 - **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
 - **On iki kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar.
@@ -154,6 +154,18 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 
 ## 4. Kararlar
 
+**2026-12-24, Bölüm 16–20:**
+
+| Bölüm | Mekân | Kilit |
+|---|---|---|
+| 16 | Cam atölyesi (tünelin ucundaki ışık: hiç sönmeyen fırın) | Kırık bir vitrayın parçalarını yerine oturtmak |
+| 17 | Su değirmeni | Dişli çarkları doğru millere takıp taşı doğru yöne döndürmek |
+| 18 | Oyuncakçı dükkânı | Kurmalı oyuncağa adımlarını öğretip onu kapıya yürütmek |
+| 19 | Pul ve posta müzesi | Damgalara bakıp mektubun gezdiği şehirleri sıraya koymak |
+| 20 | Mimarın evi | Elli odanın maketinde odaları döndürüp kapıları bağlamak; 11–19'dan izler |
+
+Mimarın yüzü Bölüm 20'de, adı Bölüm 50'de ortaya çıkar.
+
 **2026-12-23, ikinci hikâye:** Ana soru "Meridian'ı kim kurdu?". Kurucu tek bir mimardır; adı en sonda çıkar. Bölüm 11–15'in mekânları: telefon santrali, çan kulesi, fotoğraf stüdyosu, eski matbaa, hayalet metro durağı.
 
 **2026-12-23:** Oyun 50 bölüm olacak. Bölüm 4–10'un mekânları: tren garı, kukla tiyatrosu, deniz feneri, sera, teleferik istasyonu, harita evi, Meridian'ın merkezi. E.V. devredilen bir unvandır. Belgeler dokununca doğrudan açılır.
@@ -177,10 +189,9 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 
 **Şimdi (2026-12-24):**
 1. Bölüm 4–15'i PO oynar; takıldığı yerler düzeltilir.
-2. `bolum-11-15` dalını göndermek ve `main`'e almak (PO onayı gerekir).
-3. On beş bölümü telefonda denemek: dokunma, yazı boyu, hız.
-4. Bölüm 16 ve sonrası: mekânlar ve kilitler için karar, sonra bölümler tek tek.
-5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
+2. On beş bölümü telefonda denemek: dokunma, yazı boyu, hız.
+3. Bölüm 16–20, sırayla (`bolum-16-20`).
+4. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
 
 **Eski liste (2026-12-05):**
 
