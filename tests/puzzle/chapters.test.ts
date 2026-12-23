@@ -94,7 +94,7 @@ describe.each(CHAPTERS.map((c) => [c.content.id, c] as const))('%s', (_id, c) =>
     const s0 = initialState(content, 0);
     for (const p of locksOf(c)) {
       const at = content.interactions.find((i) => i.puzzle === p.id)!;
-      expect(inspectView(content, s0, at.iid)?.verb, p.id).toBe(p.requires.some((r) => r.type !== 'area') ? null : at.verb);
+      expect(inspectView(content, s0, at.iid)?.verb, p.id).toBe(p.requires.some((r) => r.type !== 'area' || !content.startAreas.includes(r.id)) ? null : at.verb);
       expect(inspectView(content, solved.state, at.iid)?.verb, p.id).toBeNull();
     }
   });

@@ -1249,13 +1249,13 @@ export class IsoEngine {
         }
         hits.push({ z: base + pk.sprite.zIndex, v, id });
       }
-      // pictures and writing on the walls sit behind everything else in their room
+      // pictures and writing on the walls sit behind everything else in their room; the later ones are drawn over the earlier
       const lx = wx - v.container.x;
       const ly = wy - v.container.y;
-      for (const a of v.arts) {
+      for (const [k, a] of v.arts.entries()) {
         const cu = a.wall === 'ne' ? lx - 2 * a.at : -2 * a.at - 1 - lx;
         const vv = ly - (a.at - a.z) - cu / 2;
-        if (cu >= 0 && cu < a.w && vv >= 0 && vv < a.h) hits.push({ z: base - 1e9, v, id: a.id });
+        if (cu >= 0 && cu < a.w && vv >= 0 && vv < a.h) hits.push({ z: base - 1e9 + k, v, id: a.id });
       }
     }
     hits.sort((a, b) => b.z - a.z);

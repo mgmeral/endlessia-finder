@@ -106,6 +106,15 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M27 28h10M27 32h10M27 36h10M27 40h10" stroke="#7a5a20" strokeWidth="1.6" />
     </g>
   ),
+  // a small mirror cut with nine sides, light in every facet
+  'item-nine-mirror': (
+    <>
+      <path d="M32 5l17 6 9 16-3 18-14 12H23L9 45 6 27l9-16z" fill="#c9963f" stroke={INK} strokeWidth="1.5" />
+      <path d="M32 10l14 5 7 13-2 15-12 9H25l-12-9-2-15 7-13z" fill="#bfe0ea" stroke={INK} strokeWidth="1.2" />
+      <path d="M32 31L32 10l14 5zM32 31l21-3-2 15zM32 31l7 21H25zM32 31L13 43l-2-15z" fill="#eef8fb" />
+      <path d="M32 31L32 10M32 31l14-16M32 31l21-3M32 31l19 12M32 31l7 21M32 31l-7 21M32 31L13 43M32 31l-21-3M32 31L18 15" stroke="#7fa9ba" strokeWidth="1.2" />
+    </>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

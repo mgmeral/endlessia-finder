@@ -127,7 +127,10 @@ const PIECES: Record<string, ReactNode> = {
   puppeteer: portrait(
     '#7a2f3a',
     <>
-      <path d="M21 24c1-12 21-12 22 0l-4-4H25z" fill="#2b2620" />
+      {/* no one ever saw this face */}
+      <path d="M12 10h40v28l-5-3-5 3-5-3-5 3-5-3-5 3-5-3-5 3z" fill="#872c39" />
+      <path d="M17 10v25M27 10v25M37 10v25M47 10v25" stroke="#5c202b" strokeWidth="2.4" />
+      <path d="M12 38l5-3 5 3 5-3 5 3 5-3 5 3 5-3 5 3" fill="none" stroke="#c9a14a" strokeWidth="1.6" />
       <path d="M38 44h12M44 40v8" stroke="#b07a48" strokeWidth="3" />
       <path d="M39 45v8M49 45v8" stroke="#c4ccd2" strokeWidth="1" />
       <circle cx="39" cy="54" r="2" fill="#e0813a" />

@@ -354,8 +354,8 @@ export function bakeRoom(room: IsoRoom): HTMLCanvasElement {
           }
         continue;
       }
-      // a landmark brings its own ground: a contact shadow would only draw a square ring around it
-      if (it.p.arch) continue;
+      // a landmark brings its own ground, a mosaic lies in the floor: a contact shadow would only draw a square ring around it
+      if (it.p.arch || it.p.flush) continue;
       for (let i = 0; i < it.a + 3; i++)
         for (let j = 0; j < it.b + 2; j++) {
           const I = it.i + i;
