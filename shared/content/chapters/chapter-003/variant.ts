@@ -1,5 +1,5 @@
 import type { Variation } from '../index';
-import { shuffled, variantRng } from '../kit';
+import { shuffled, startRoom, variantRng } from '../kit';
 import { CH003, VALVES } from './content';
 import { CH003_SECRETS } from './secret';
 import { CH003_TEXT } from './text';
@@ -18,8 +18,7 @@ const DESIGNED = { start: { x: 1, y: 1 }, marks: CH003_SECRETS.reveals['rv-marks
 export function layout003(variant: number) {
   if (!variant) return DESIGNED;
   const rnd = variantRng(variant);
-  const rooms = CH003.areas.filter((a) => CH003.startAreas.includes(a.id));
-  const start = rooms[Math.floor(rnd() * rooms.length)].cell;
+  const start = startRoom(CH003, rnd);
   const marks = shuffled(VALVES, rnd);
   // never the top line: that one goes last anyway, and the log's exception would not matter
   const boiler = marks[1 + Math.floor(rnd() * (marks.length - 1))];

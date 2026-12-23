@@ -1,5 +1,5 @@
 import type { Variation } from '../index';
-import { shuffled, variantRng } from '../kit';
+import { shuffled, startRoom, variantRng } from '../kit';
 import { CH001 } from './content';
 import { CH001_SECRETS } from './secret';
 
@@ -17,8 +17,7 @@ const DESIGNED = { start: { x: 1, y: 1 }, order: ['crescent', 'eye', 'key', 'sta
 export function layout001(variant: number) {
   if (!variant) return DESIGNED;
   const rnd = variantRng(variant);
-  const rooms = CH001.areas.filter((a) => CH001.startAreas.includes(a.id));
-  const start = rooms[Math.floor(rnd() * rooms.length)].cell;
+  const start = startRoom(CH001, rnd);
   return { start, order: shuffled(DESIGNED.order, rnd), bench: shuffled(BENCH, rnd) };
 }
 

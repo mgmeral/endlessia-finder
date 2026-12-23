@@ -1,4 +1,5 @@
-import type { ChapterContent, Effect, Interaction } from '../../../puzzle/model';
+import type { ChapterContent, Effect } from '../../../puzzle/model';
+import { writer } from '../write';
 
 /**
  * CHAPTER-002 — The Archive Below. Under the observatory E.V. kept the second record in an archive
@@ -10,14 +11,8 @@ import type { ChapterContent, Effect, Interaction } from '../../../puzzle/model'
  * folder's card; the archivist's ledger (reading room) says how to read it; the code opens the vault.
  */
 
+const { look } = writer('ch002');
 const clue = (id: string): Effect => ({ type: 'grantClue', id });
-const look = (iid: string, area: string, extra: Partial<Interaction> = {}): Interaction => ({
-  iid,
-  area,
-  title: `ch002.${iid}.title`,
-  text: `ch002.${iid}.text`,
-  ...extra,
-});
 
 export const CH002: ChapterContent = {
   id: 'chapter-002',

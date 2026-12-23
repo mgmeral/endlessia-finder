@@ -1,5 +1,5 @@
 import type { Variation } from '../index';
-import { shuffled, variantRng } from '../kit';
+import { shuffled, startRoom, variantRng } from '../kit';
 import { CH002 } from './content';
 import { CH002_SECRETS } from './secret';
 
@@ -17,8 +17,7 @@ const DESIGNED = { start: { x: 1, y: 1 }, card: '6381', boxes: BOXES, mine: 2 };
 export function layout002(variant: number) {
   if (!variant) return DESIGNED;
   const rnd = variantRng(variant);
-  const rooms = CH002.areas.filter((a) => CH002.startAreas.includes(a.id));
-  const start = rooms[Math.floor(rnd() * rooms.length)].cell;
+  const start = startRoom(CH002, rnd);
   // a number that reads differently backwards, so the rule of the ledger always matters
   let card = '';
   do card = Array.from({ length: 4 }, () => String(Math.floor(rnd() * 10))).join('');

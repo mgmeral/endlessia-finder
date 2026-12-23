@@ -1,3 +1,4 @@
+import type { ChapterContent } from '../../puzzle/model';
 import type { IsoCell, IsoItem, WallArt, WallSpec } from '../../world/iso/types';
 import type { RoomKind } from '../../world/types';
 
@@ -76,3 +77,9 @@ export function shuffled<T>(list: readonly T[], rnd: () => number): T[] {
   }
   return out;
 }
+
+/** One of the list, drawn from `rnd`. */
+export const oneOf = <T>(list: readonly T[], rnd: () => number): T => list[Math.floor(rnd() * list.length)];
+
+/** The room a game starts in: any of the chapter's open ones. */
+export const startRoom = (c: ChapterContent, rnd: () => number) => oneOf(c.areas.filter((a) => c.startAreas.includes(a.id)), rnd).cell;

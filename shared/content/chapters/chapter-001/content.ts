@@ -1,18 +1,13 @@
-import type { ChapterContent, Effect, Interaction } from '../../../puzzle/model';
+import type { ChapterContent, Effect } from '../../../puzzle/model';
+import { writer } from '../write';
 
 /**
  * CHAPTER-001 — The Silent Observatory (05). Public content: everything here may be shown to the
  * player. The answers live in `secret.ts`.
  */
 
+const { look } = writer('ch001');
 const clue = (id: string): Effect => ({ type: 'grantClue', id });
-const look = (iid: string, area: string, extra: Partial<Interaction> = {}): Interaction => ({
-  iid,
-  area,
-  title: `ch001.${iid}.title`,
-  text: `ch001.${iid}.text`,
-  ...extra,
-});
 
 export const CH001: ChapterContent = {
   id: 'chapter-001',

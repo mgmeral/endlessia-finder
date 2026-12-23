@@ -7,6 +7,7 @@
  */
 import type { IsoItem } from '../../shared/world/iso/types';
 import { PAINTS } from '../assets/procedural/paints';
+import { CHAPTER_004_PROPS } from './chapters/chapter004';
 import { BRASS, HOLE, NAVY, STEEL, glint, lift, prop, type PropSet } from './chapters/kit';
 import { faceLabel } from './furniture-kit';
 import { h2, px, shade } from './raster';
@@ -587,6 +588,7 @@ const PROPS: PropSet = {
   foundersBook, spiralStair, cardCatalog, typewriter, ledgerBook, archiveBox, woodCrate, writingDesk,
   depositWall, valveManifold, pumpSet, sumpPit, boilerTank, boilerPipe, coalHeap, ashBucket, stoneColumn,
   noteBottle, campBed, dutyLog, stormLantern,
+  ...CHAPTER_004_PROPS,
 };
 
 export const chapterSprite = (it: IsoItem): KitSprite | null => PROPS[it.kind]?.(it) ?? null;

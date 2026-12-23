@@ -1,4 +1,5 @@
-import type { ChapterContent, Effect, Interaction } from '../../../puzzle/model';
+import type { ChapterContent, Effect } from '../../../puzzle/model';
+import { writer } from '../write';
 
 /**
  * CHAPTER-003 — The Drowned Cistern. Below the archive's vault lies the cistern that fed the
@@ -11,14 +12,8 @@ import type { ChapterContent, Effect, Interaction } from '../../../puzzle/model'
  * the boiler's pipe is the exception that goes last; the valves (valve room) drain the cistern.
  */
 
+const { look } = writer('ch003');
 const clue = (id: string): Effect => ({ type: 'grantClue', id });
-const look = (iid: string, area: string, extra: Partial<Interaction> = {}): Interaction => ({
-  iid,
-  area,
-  title: `ch003.${iid}.title`,
-  text: `ch003.${iid}.text`,
-  ...extra,
-});
 
 /** The valves as they stand in the row, left to right. */
 export const VALVES = ['red', 'blue', 'green', 'yellow', 'white'];
