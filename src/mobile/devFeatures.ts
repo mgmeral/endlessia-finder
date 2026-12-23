@@ -10,3 +10,10 @@
  */
 export const GUEST_EXPLORATION: boolean =
   import.meta.env.MODE !== 'production' && import.meta.env.VITE_ENDLESSIA_MOBILE_GUEST === 'true';
+
+/**
+ * `mobile.html?chapter=10`: start in Chapter 10 with every chapter up to it open, for trying a
+ * chapter out. No save is changed by it: without the address part the game goes on where it was.
+ * 0 when not asked for, and always in a production build.
+ */
+export const JUMP_TO_CHAPTER: number = import.meta.env.MODE !== 'production' ? Number(new URLSearchParams(location.search).get('chapter')) || 0 : 0;

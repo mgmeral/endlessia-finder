@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { CHAPTERS, type ChapterDef, type Variation } from '../../../shared/content/chapters';
 import type { Action, ChapterState, Id, Result } from '../../../shared/puzzle/model';
 import { lang } from '../../i18n';
+import { JUMP_TO_CHAPTER } from '../devFeatures';
 import { localAuthority, resetGame, type ChapterAuthority } from './authority';
 import { CHOICE_KEY, chooseChapter, fillVars, overview, type ChapterRow } from './chapters';
 import { ChapterSave, preferencesStore, type ProgressStore } from './store';
@@ -66,7 +67,7 @@ export function ChapterProvider({ children, store = preferencesStore }: { childr
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
   const refresh = useCallback(async () => {
-    const r = overview(CHAPTERS, await loadAll(store, Date.now()));
+    const r = overview(CHAPTERS, await loadAll(store, Date.now()), JUMP_TO_CHAPTER);
     setRows(r);
     return r;
   }, [store]);
@@ -81,7 +82,7 @@ export function ChapterProvider({ children, store = preferencesStore }: { childr
       } catch {
         /* storage unavailable */
       }
-      setChapter(chooseChapter(r, saved));
+      setChapter(CHAPTERS[JUMP_TO_CHAPTER - 1] ?? chooseChapter(r, saved));
     })();
   }, [refresh, store]);
 

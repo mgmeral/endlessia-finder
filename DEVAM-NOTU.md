@@ -200,6 +200,7 @@ npm run test:coverage      # coverage (coverage/ klasörü)
 npm run build:mobile       # dist-mobile (üretim, sunucusuz: hiçbir yere istek atmaz)
 npm run cap:sync           # build:mobile + Android/iOS'a kopyala
 npm run dev:mobile         # http://localhost:5174/mobile.html (yerel Express gerekir: npm run dev:server)
+                           # .../mobile.html?chapter=10 doğrudan Bölüm 10'u açar (yalnızca geliştirmede; kayıtlar değişmez)
 ```
 
 Android (araçlar kurulduktan sonra):

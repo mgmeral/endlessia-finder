@@ -26,6 +26,12 @@ describe('chapter list', () => {
     expect(after[0].records).toEqual(['record-meridian-001']);
   });
 
+  it('a jump in development opens the chapters up to that one and changes nothing else', () => {
+    const states = new Map([done(), fresh(CHAPTER_002)].map((s) => [s.chapter, s]));
+    expect(overview(LIST, states, 3).map((r) => r.status)).toEqual(['completed', 'new', 'new']);
+    expect(overview(LIST, states, 2)).toEqual(overview(LIST, states));
+  });
+
   it('plays the saved choice if it is open, else the first unfinished chapter', () => {
     expect(chooseChapter(rows(fresh()), 'chapter-002')).toBe(CHAPTER_001); // still locked
     expect(chooseChapter(rows(done()), null)).toBe(CHAPTER_002);

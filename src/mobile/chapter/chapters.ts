@@ -17,10 +17,11 @@ export interface ChapterRow {
 /** Where the chosen chapter is kept (UI only, not progress). */
 export const CHOICE_KEY = 'endlessia.chapter';
 
-export function overview(chapters: readonly ChapterDef[], states: ReadonlyMap<Id, ChapterState>): ChapterRow[] {
-  return chapters.map((def) => {
+/** Every chapter with its status; the first `openTo` are open whatever the progress (development only). */
+export function overview(chapters: readonly ChapterDef[], states: ReadonlyMap<Id, ChapterState>, openTo = 0): ChapterRow[] {
+  return chapters.map((def, k) => {
     const s = states.get(def.content.id);
-    const locked = !!def.after && states.get(def.after)?.status !== 'completed';
+    const locked = k >= openTo && !!def.after && states.get(def.after)?.status !== 'completed';
     const status: ChapterStatus = locked ? 'locked' : s?.status === 'completed' ? 'completed' : s && (s.seen.length || s.solved.length) ? 'active' : 'new';
     return { def, status, records: s?.records ?? [] };
   });
