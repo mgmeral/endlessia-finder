@@ -1080,8 +1080,10 @@ export class IsoEngine {
     this.world.position.set(Math.round(W / 2 - this.cam.x * z), Math.round(H / 2 - this.cam.y * z));
     this.fogBg.width = W;
     this.fogBg.height = H;
-    this.fogBg.tileScale.set(Math.max(2, z * 2));
-    this.fogBg.tilePosition.set(this.world.position.x * 0.5 - t * 4, this.world.position.y * 0.5);
+    const fogScale = Math.max(2, z * 2);
+    this.fogBg.tileScale.set(fogScale);
+    // the drift wraps at one tile: the shader's floats are too coarse for seconds since 1970 (they drew stripes)
+    this.fogBg.tilePosition.set(this.world.position.x * 0.5 - ((t * 4) % (64 * fogScale)), this.world.position.y * 0.5);
 
     // rooms intersecting the screen
     const left = this.cam.x - W / 2 / z;
