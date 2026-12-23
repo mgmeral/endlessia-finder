@@ -1,0 +1,334 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Interaction, Result } from '../../../shared/puzzle/model';
+import { fill, useT } from '../../i18n';
+import type { IsoEngine, IsoOptions } from '../../iso/IsoEngine';
+import { WorldCanvas } from '../../pages/WorldCanvas';
+import { BottomSheet } from '../components/BottomSheet';
+import { PerfOverlay } from '../components/PerfOverlay';
+import { onAppActive } from '../lifecycle';
+import { outcomeHaptic, tapHaptic } from '../settings';
+import type { MobileStrings } from '../strings';
+import { ChapterSource } from './ChapterSource';
+import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, RoomTitle, startRoom } from './flow';
+import { Glyph } from './icons';
+import { ChapterEnd, DocumentView, HintSheet, Intro, Keypad } from './panels';
+import { useChapter } from './useChapter';
+
+/** MOB-002.3: a tap this close (CSS px) to a small object still picks it. */
+export const TAP_TOLERANCE = 22;
+/** VS-008: a touch that moves this far (CSS px) is a drag, the engine's own tap limit (IsoEngine: 7). */
+export const TITLE_DRAG = 7;
+const HALL = { x: 1, y: 1 };
+
+/**
+ * Explore tab in chapter mode (VS-006): the Silent Observatory in the existing engine. A tap
+ * examines the object under the finger (the authority decides whether that finds something); the
+ * inspect sheet offers the object's one action (read, take, enter code). In "use" mode the tap
+ * applies the held item instead. The shell keeps this screen mounted under the other tabs.
+ */
+export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; visible: boolean; onRecords: () => void }) {
+  const t = useT();
+  const { authority, state, act, using, setUsing, ct, justCompleted, dismissCompleted } = useChapter();
+  const content = authority.content;
+  const [source, setSource] = useState<ChapterSource | null>(null);
+  const [engine, setEngine] = useState<IsoEngine | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [area, setArea] = useState<string | null>(null);
+  const [inspect, setInspect] = useState<{ iid: string; result?: Result } | null>(null);
+  const [doc, setDoc] = useState<string | null>(null);
+  const [keypad, setKeypad] = useState<string | null>(null);
+  const [hints, setHints] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [intro, setIntro] = useState(false);
+  const [diag, setDiag] = useState(false);
+  const appActive = useRef(document.visibilityState === 'visible');
+  const shown = useRef(visible);
+  shown.current = visible;
+  const engineRef = useRef<IsoEngine | null>(null);
+  engineRef.current = engine;
+  const actRef = useRef(act);
+  actRef.current = act;
+  const usingRef = useRef(using);
+  usingRef.current = using;
+  // VS-008: the header's area, and the touch on the scene in progress (did it pick something?)
+  const title = useMemo(() => (source ? new RoomTitle(source) : null), [source]);
+  const gesture = useRef<{ x: number; y: number; picked: boolean; moved: boolean } | null>(null);
+  const releaseTitle = () => title && setArea(title.release());
+
+  // the source is made once, from the first loaded state; later progress updates it in place
+  useEffect(() => {
+    if (!state || source) return;
+    setSource(new ChapterSource(content, state));
+    if (!state.seen.length && state.status === 'active') setIntro(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, attempt]);
+
+  // progress → picture: rebuild the rooms that changed, let the fog lift from newly opened ones
+  const started = useRef(false);
+  useEffect(() => {
+    if (!state || !source) return;
+    for (const c of source.update(state)) engine?.invalidate(c.x, c.y);
+    // restarted from Profile: back to the hall, with the opening lines
+    if (started.current && !state.seen.length && !state.solved.length) {
+      releaseTitle();
+      engine?.goTo(HALL.x, HALL.y);
+      setIntro(true);
+    }
+    started.current = state.seen.length > 0 || state.solved.length > 0;
+  }, [state, source, engine]);
+
+  useEffect(
+    () =>
+      onAppActive((a) => {
+        appActive.current = a;
+        engine?.setPaused(!(a && shown.current));
+      }),
+    [engine],
+  );
+  useEffect(() => {
+    engine?.setPaused(!(visible && appActive.current));
+    if (!visible) setInspect(null);
+  }, [engine, visible]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 2200);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  /** One line about what an action brought, for the toast and the sheet. */
+  const gained = (r: Result) =>
+    gainedLines(content, r).map((l) =>
+      'title' in l
+        ? fill(l.kind === 'item' ? s.gainedItem : l.kind === 'collectible' ? s.gainedCollectible : s.areaOpened, { x: ct(l.title) })
+        : l.kind === 'symbol' ? s.gainedSymbol : l.kind === 'doc' ? s.gainedDoc : s.gainedNote,
+    );
+
+  const options = useMemo<IsoOptions>(
+    () => ({
+      interactive: true,
+      start: source ? startRoom(source, authority.lastRoom(), HALL) : HALL,
+      visitLayer: false,
+      tapToPick: true,
+      tapTolerance: TAP_TOLERANCE,
+      onCell: ({ x, y }) => {
+        if (title) setArea(title.camera(x, y));
+        // only an open room is saved (D-5)
+        if (source && openAreaAt(source, x, y)) authority.rememberRoom({ x, y });
+      },
+      onPick: ({ x, y, ids, sx, sy }) => {
+        tapHaptic();
+        const held = usingRef.current;
+        const pick = actionForPick(source?.get(x, y), ids, held);
+        if (!pick) {
+          setToast(s.nothingHere);
+          return;
+        }
+        const { iid, action } = pick;
+        // the header names the object's room, even if the glide to it ends over a neighbour (P-2)
+        if (gesture.current) gesture.current.picked = true;
+        if (title) setArea(title.picked(x, y));
+        engineRef.current?.focus(sx, sy);
+        void actRef.current(action).then((r) => {
+          if (held && r.outcome === 'no_effect') {
+            setToast(r.text ? ct(r.text) : s.useNoEffect);
+            return;
+          }
+          if (r.outcome === 'solved' || r.gained.clues.length || r.gained.collectibles.length) outcomeHaptic(r.outcome === 'solved' ? 'medium' : 'light');
+          // the item did its job, or is no longer usable: leave use mode
+          if (held && leavesUseMode(r.outcome)) setUsing(null);
+          setInspect({ iid, result: r });
+        });
+      },
+    }),
+    // the callbacks read the latest state through refs; the engine is built once per source
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [source],
+  );
+
+  const inter: Interaction | undefined = inspect ? content.interactions.find((i) => i.iid === inspect.iid) : undefined;
+  const view = inspect && state ? inspectView(content, state, inspect.iid) : null;
+  const nudge = !!state && lockNudge(content, state);
+  const heldItem = using ? content.items.find((i) => i.id === using) : undefined;
+
+  const primary = async () => {
+    if (!inter) return;
+    tapHaptic();
+    if (inter.verb === 'keypad' && inter.puzzle) {
+      setInspect(null);
+      setKeypad(inter.puzzle);
+      return;
+    }
+    const r = await act({ type: 'activate', iid: inter.iid });
+    if (inter.verb === 'read' && inter.doc) {
+      setInspect(null);
+      setDoc(inter.doc);
+      if (r.gained.clues.length) setToast(gained(r).join(' '));
+      return;
+    }
+    if (r.outcome === 'solved') outcomeHaptic('medium');
+    setInspect({ iid: inter.iid, result: r });
+  };
+
+  const verbLabel = view?.verb === 'read' ? s.read : view?.verb === 'take' ? s.take : view?.verb === 'keypad' ? s.enterCode : null;
+
+  return (
+    <main
+      className={visible ? 'm-explore' : 'm-explore m-away'}
+      aria-hidden={!visible}
+      // touches on the scene (not on the panels above it): a drag, or a tap that picks nothing, hands
+      // the header back to the camera. The engine's own listeners on the canvas run first, so a
+      // picking tap has already called onPick when its pointerup arrives here.
+      onPointerDown={(e) => {
+        gesture.current = e.target instanceof HTMLCanvasElement && e.isPrimary ? { x: e.clientX, y: e.clientY, picked: false, moved: false } : null;
+      }}
+      onPointerMove={(e) => {
+        const g = gesture.current;
+        if (!g || g.moved || Math.hypot(e.clientX - g.x, e.clientY - g.y) < TITLE_DRAG) return;
+        g.moved = true;
+        releaseTitle();
+      }}
+      onPointerUp={() => {
+        if (gesture.current && !gesture.current.picked && !gesture.current.moved) releaseTitle();
+        gesture.current = null;
+      }}
+    >
+      {source && (
+        <WorldCanvas
+          key={attempt}
+          source={source}
+          options={options}
+          className="m-canvas"
+          onReady={(e) => {
+            e.setPaused(!(appActive.current && shown.current));
+            setEngine(e);
+          }}
+          onError={(e) => setError(`${s.errorEngine}: ${(e as Error)?.message ?? e}`)}
+        />
+      )}
+
+      <header className="m-top m-chapter-top">
+        <div className="m-top-title">
+          <strong>{ct(content.title)}</strong>
+          <span className="m-muted">{area ? ct(content.areas.find((a) => a.id === area)?.title) : s.chapterLabel}</span>
+        </div>
+        <button className={nudge ? 'm-btn m-hint-btn m-pulse' : 'm-btn m-hint-btn'} aria-label={s.hint} onClick={() => (tapHaptic(), setHints(true))}>
+          ⓘ <span>{s.hint}</span>
+        </button>
+      </header>
+
+      {(!state || !engine) && !error && <div className="m-center m-muted">{s.loading}</div>}
+      {error && (
+        <div className="m-center m-error" role="alert">
+          <p>{error}</p>
+          <button
+            className="m-btn"
+            onClick={() => {
+              setError(null);
+              setEngine(null);
+              setAttempt((n) => n + 1);
+            }}
+          >
+            {s.retry}
+          </button>
+        </div>
+      )}
+
+      {diag && engine && <PerfOverlay engine={engine} />}
+
+      <div className="m-tools">
+        {heldItem && (
+          <div className="m-using" role="status">
+            <span>{fill(s.useMode, { x: ct(heldItem.title) })}</span>
+            <button className="m-btn" onClick={() => setUsing(null)}>
+              {s.cancel}
+            </button>
+          </div>
+        )}
+        {nudge && !heldItem && <p className="m-nudge">{s.hintNudge}</p>}
+        <div className="m-row">
+          <button className="m-btn m-icon" aria-label={t.zoomOut} disabled={!engine} onClick={() => engine?.stepZoom(-1)}>
+            −
+          </button>
+          <button className="m-btn m-icon" aria-label={t.zoomIn} disabled={!engine} onClick={() => engine?.stepZoom(1)}>
+            +
+          </button>
+          <button className="m-btn" aria-pressed={diag} onClick={() => setDiag((d) => !d)}>
+            {s.diagnostics}
+          </button>
+        </div>
+      </div>
+
+      {toast && (
+        <p className="m-toast" role="status">
+          {toast}
+        </p>
+      )}
+
+      {inspect && inter && view && (
+        <BottomSheet title={ct(view.title)} closeLabel={s.close} onClose={() => setInspect(null)}>
+          <p>{ct(view.text)}</p>
+          {view.symbols && <SymbolRow ids={view.symbols} ct={ct} arrows />}
+          {inspect.result &&
+            gained(inspect.result).map((l) => (
+              <p key={l} className="m-note">
+                {l}
+              </p>
+            ))}
+          {verbLabel && (
+            <div className="m-row m-sheet-actions">
+              <button className="m-btn m-btn-primary" onClick={() => void primary()}>
+                {verbLabel}
+              </button>
+            </div>
+          )}
+        </BottomSheet>
+      )}
+
+      {doc && <DocumentView s={s} doc={doc} onClose={() => setDoc(null)} />}
+      {keypad && (
+        <Keypad
+          s={s}
+          puzzle={keypad}
+          onClose={() => setKeypad(null)}
+          onOpened={() => {
+            setKeypad(null);
+            setToast(fill(s.areaOpened, { x: ct('ch001.area.archive') }));
+            releaseTitle();
+            engine?.glideTo(1, 0);
+          }}
+        />
+      )}
+      {hints && <HintSheet s={s} onClose={() => setHints(false)} />}
+      {intro && <Intro s={s} onStart={() => setIntro(false)} />}
+      {justCompleted && state && (
+        <ChapterEnd
+          s={s}
+          state={state}
+          onClose={dismissCompleted}
+          onRecords={() => {
+            dismissCompleted();
+            onRecords();
+          }}
+        />
+      )}
+    </main>
+  );
+}
+
+export function SymbolRow({ ids, ct, arrows = false }: { ids: string[]; ct: (k: string) => string; arrows?: boolean }) {
+  return (
+    <div className="m-symbols">
+      {ids.map((id, k) => (
+        <span key={id + k} className="m-symbol">
+          {arrows && k > 0 && <span className="m-arrow">→</span>}
+          <span className="m-symbol-box">
+            <Glyph id={id} label={ct(`ch001.symbol.${id}`)} />
+            <small>{ct(`ch001.symbol.${id}`)}</small>
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}

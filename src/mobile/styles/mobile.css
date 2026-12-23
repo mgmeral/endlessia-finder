@@ -1,0 +1,877 @@
+/* Endlessia mobile shell (MOB-001). Portrait first; the world fills the whole screen and the bars
+   float above it inside the safe areas. System fonts only: nothing is fetched from a CDN. */
+
+:root {
+  --m-bg: #0b0d1a;
+  --m-fg: #e8eaf6;
+  --m-muted: #9aa0c3;
+  --m-accent: #5ee6c8;
+  --m-panel: rgba(11, 13, 26, 0.78);
+  --m-line: rgba(154, 160, 195, 0.28);
+  --m-error: #ff8a80;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--m-bg);
+  color: var(--m-fg);
+  overflow: hidden;
+  overscroll-behavior: none; /* no pull-to-refresh / rubber banding */
+}
+
+body {
+  font: 15px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none; /* no long-press callout over the world */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m-app {
+  position: fixed;
+  inset: 0;
+}
+
+/* the engine's host: every gesture on it belongs to the game (pan, pinch), never to the page */
+.m-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.m-canvas canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.m-top,
+.m-tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  background: var(--m-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  /* buttons stay tappable, taps between them do not reach the canvas */
+  touch-action: manipulation; /* no double-tap zoom */
+}
+.m-top {
+  top: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 16px) 8px calc(env(safe-area-inset-left) + 16px);
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-row,
+.m-seg {
+  display: flex;
+  gap: 8px;
+}
+.m-seg .m-btn {
+  flex: 1;
+}
+.m-row .m-btn:last-child {
+  margin-left: auto;
+}
+
+.m-btn {
+  min-height: 44px; /* touch target */
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--m-fg);
+  font: inherit;
+  touch-action: manipulation;
+}
+.m-btn[aria-selected='true'],
+.m-btn[aria-pressed='true'] {
+  border-color: var(--m-accent);
+  color: var(--m-accent);
+}
+.m-btn:disabled {
+  opacity: 0.4;
+}
+.m-icon {
+  font-size: 22px;
+  padding: 0;
+}
+.m-btn-small {
+  min-height: 36px;
+  margin-top: 6px;
+}
+
+.m-muted {
+  color: var(--m-muted);
+}
+
+.m-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+  text-align: center;
+  pointer-events: none;
+}
+.m-center .m-btn {
+  pointer-events: auto;
+}
+.m-error {
+  color: var(--m-error);
+  background: rgba(11, 13, 26, 0.6);
+}
+
+.m-perf {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + 8px);
+  right: calc(env(safe-area-inset-right) + 8px);
+  top: calc(env(safe-area-inset-top) + 52px);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--m-panel);
+  font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.m-perf-api {
+  color: var(--m-muted);
+}
+
+/* ------------------------------------------------------------ MOB-002.1 shell */
+
+.m-app {
+  --m-tabbar: calc(60px + env(safe-area-inset-bottom));
+}
+
+/* Explore stays mounted under the other tabs; hidden by visibility so the engine keeps its size */
+.m-explore {
+  position: absolute;
+  inset: 0;
+}
+.m-away {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* zoom and debug controls float over the scene, just above the tab bar */
+.m-tools {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + 12px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  bottom: calc(var(--m-tabbar) + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.m-tools .m-btn {
+  pointer-events: auto;
+  background: var(--m-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.m-tabs {
+  bottom: 0;
+  z-index: 20;
+  gap: 0;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-top: 1px solid var(--m-line);
+}
+.m-tab {
+  flex: 1;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--m-muted);
+  font-size: 11px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.m-tab.active {
+  color: var(--m-accent);
+}
+.m-tab:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: -4px;
+}
+
+/* the other tabs: a plain scrolling page over the (paused, hidden) world */
+.m-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 20px) calc(var(--m-tabbar) + 24px) calc(env(safe-area-inset-left) + 20px);
+  background: var(--m-bg);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.m-screen-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+.m-section {
+  margin: 24px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+.m-empty {
+  margin: 32px 8px;
+  text-align: center;
+  color: var(--m-muted);
+  line-height: 1.5;
+}
+.m-journal-tabs .m-btn {
+  padding: 0 6px;
+  font-size: 13px;
+}
+.m-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.m-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--m-accent);
+  background: rgba(94, 230, 200, 0.08);
+}
+
+/* settings switch: the whole row is the touch target */
+.m-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+}
+.m-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--m-line);
+  position: relative;
+  transition: background 150ms;
+}
+.m-switch input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--m-fg);
+  transition: transform 150ms;
+}
+.m-switch input:checked {
+  background: var(--m-accent);
+}
+.m-switch input:checked::after {
+  transform: translateX(20px);
+  background: var(--m-bg);
+}
+.m-switch input:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
+}
+
+.m-danger-link {
+  margin-top: 32px;
+  width: 100%;
+  color: var(--m-error);
+  border-color: rgba(255, 138, 128, 0.4);
+}
+.m-btn-danger {
+  background: #d63031;
+  border-color: #d63031;
+  color: #fff;
+}
+.m-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+.m-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #d63031;
+}
+
+/* ------------------------------------------------------------ bottom sheet */
+
+.m-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(5, 6, 14, 0.45);
+  touch-action: manipulation;
+  animation: m-fade 160ms ease-out both;
+}
+.m-sheet {
+  width: 100%;
+  max-height: 70%;
+  overflow-y: auto;
+  padding: 6px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 20px);
+  border-radius: 18px 18px 0 0;
+  border-top: 1px solid var(--m-line);
+  background: #141830;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.45);
+  animation: m-rise 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  -webkit-user-select: text;
+  user-select: text;
+  outline: none;
+}
+.m-sheet-grip {
+  width: 40px;
+  height: 4px;
+  margin: 4px auto 8px;
+  border-radius: 2px;
+  background: var(--m-line);
+}
+.m-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.m-sheet-head h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.m-sheet-x {
+  border: 0;
+  font-size: 26px;
+}
+.m-sheet-body p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.m-sheet-actions {
+  justify-content: flex-end;
+}
+.m-sheet-actions .m-btn:last-child {
+  margin-left: 0;
+}
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* a short note for a tap on nothing (04 §10) */
+.m-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--m-tabbar) + 120px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--m-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: max-content;
+  max-width: calc(100% - 48px);
+  text-align: center;
+  pointer-events: none;
+  animation: m-fade 160ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-sheet,
+  .m-sheet-backdrop,
+  .m-toast {
+    animation: none;
+  }
+  .m-switch input,
+  .m-switch input::after {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------ Chapter 1 (VS-006) */
+
+:root {
+  --m-gold: #e0b354;
+  --m-paper: #f3ead6;
+  --m-ink: #3b2f2a;
+}
+
+.m-chapter-top {
+  align-items: center;
+}
+.m-top-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.m-top-title strong {
+  font-size: 16px;
+}
+.m-top-title .m-muted {
+  font-size: 13px;
+}
+.m-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--m-gold);
+  border-color: rgba(224, 179, 84, 0.5);
+  font-size: 18px;
+}
+.m-hint-btn span {
+  font-size: 14px;
+}
+.m-pulse {
+  animation: m-pulse 1.4s ease-in-out infinite;
+}
+@keyframes m-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(224, 179, 84, 0.25);
+    background: rgba(224, 179, 84, 0.15);
+  }
+}
+.m-btn-primary {
+  background: var(--m-accent);
+  border-color: var(--m-accent);
+  color: #07211b;
+  font-weight: 600;
+}
+.m-wide {
+  width: 100%;
+  margin-top: 8px;
+}
+.m-small {
+  font-size: 12px;
+}
+
+/* use mode: what the player holds, with a way out (04 §7) */
+.m-using {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--m-gold);
+  border-radius: 12px;
+  background: var(--m-panel);
+  pointer-events: auto;
+}
+.m-using span {
+  flex: 1;
+}
+.m-nudge {
+  margin: 0;
+  align-self: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--m-panel);
+  color: var(--m-gold);
+}
+
+/* full-screen layers over the scene */
+.m-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top) + 24px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 24px);
+  background: rgba(8, 10, 22, 0.96);
+  outline: none;
+  animation: m-fade 180ms ease-out both;
+}
+
+/* a found document: paper, ink, readable size */
+.m-paper {
+  background: #241d18;
+}
+.m-doc {
+  flex: 1;
+  padding: 24px 22px;
+  border-radius: 6px;
+  background: var(--m-paper);
+  color: var(--m-ink);
+  font: 17px/1.6 Georgia, 'Times New Roman', serif;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.m-doc h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+}
+.m-doc p {
+  margin: 0 0 12px;
+  white-space: pre-line;
+}
+.m-doc-table {
+  margin: 4px 0 12px;
+  border-collapse: collapse;
+}
+.m-doc-table td {
+  padding: 4px 12px 4px 0;
+  vertical-align: middle;
+}
+.m-doc-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+.m-doc-close {
+  margin-top: 16px;
+  align-self: stretch;
+}
+
+/* keypad (05 §5) */
+.m-keypad-layer {
+  justify-content: center;
+}
+.m-keypad {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  text-align: center;
+}
+.m-keypad h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.m-code {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.m-code-box {
+  width: 52px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--m-gold);
+  border-radius: 10px;
+  font: 600 30px/1 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--m-gold);
+  background: rgba(224, 179, 84, 0.06);
+}
+.m-shake {
+  animation: m-shake 360ms ease-in-out;
+}
+@keyframes m-shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+.m-keypad-msg {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--m-muted);
+}
+.m-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.m-key {
+  min-height: 58px;
+  font-size: 22px;
+}
+.m-key:nth-child(10),
+.m-key-ok {
+  font-size: 15px;
+}
+.m-key-ok {
+  background: var(--m-accent);
+  border-color: var(--m-accent);
+  color: #07211b;
+  font-weight: 600;
+}
+
+/* hints (04 §6) */
+.m-hints {
+  list-style: none;
+  margin: 4px 0 12px;
+  padding: 0;
+}
+.m-hints li {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(224, 179, 84, 0.08);
+}
+.m-hints p {
+  margin: 4px 0 0;
+}
+.m-hint-level {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--m-gold);
+}
+.m-hint-next {
+  width: 100%;
+  border-color: var(--m-gold);
+  color: var(--m-gold);
+}
+
+/* symbols in the journal and the inspect sheet */
+.m-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.m-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.m-symbol-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 54px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: rgba(243, 234, 214, 0.1);
+  color: var(--m-gold);
+}
+.m-symbol-box small {
+  color: var(--m-fg);
+  font-size: 12px;
+}
+.m-arrow {
+  color: var(--m-muted);
+}
+.m-glyph {
+  display: block;
+}
+.m-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2c2a3a;
+  color: var(--m-gold);
+  box-shadow: 0 0 0 2px #b08d57;
+}
+.m-seal-eye {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(10%);
+}
+
+/* lists, inventory */
+.m-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.m-tabpanel {
+  margin-top: 16px;
+}
+.m-card-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.m-item {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  border-color: rgba(224, 179, 84, 0.5); /* important items: a thin gold frame (04 §7) */
+}
+.m-item-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.m-item-used {
+  filter: grayscale(1);
+  opacity: 0.6;
+  border-color: var(--m-line);
+}
+.m-chapter-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.m-badge {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--m-line);
+  font-size: 12px;
+  color: var(--m-muted);
+}
+.m-badge-done {
+  border-color: var(--m-accent);
+  color: var(--m-accent);
+}
+
+/* records and the chapter end (05 §8) */
+.m-record-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 20px;
+  margin-bottom: 12px;
+  border: 1px solid #b08d57;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2a2438, #171a2e);
+  text-align: center;
+}
+.m-record-card h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--m-gold);
+}
+.m-record-card blockquote {
+  margin: 0;
+  font: italic 16px/1.55 Georgia, 'Times New Roman', serif;
+}
+.m-record-new {
+  animation: m-card 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes m-card {
+  from {
+    transform: translateY(24px) scale(0.94);
+    opacity: 0;
+  }
+}
+.m-end,
+.m-intro {
+  justify-content: center;
+  gap: 16px;
+}
+.m-end-kicker {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-accent);
+}
+.m-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+.m-stats div {
+  padding: 10px 6px;
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+  text-align: center;
+}
+.m-stats dt {
+  font-size: 12px;
+  color: var(--m-muted);
+}
+.m-stats dd {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.m-end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.m-intro h1 {
+  margin: 0;
+  text-align: center;
+  font: 600 28px/1.2 Georgia, 'Times New Roman', serif;
+  color: var(--m-gold);
+}
+.m-intro p {
+  margin: 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* the endless-world preview opened from Profile covers the chapter */
+.m-world {
+  z-index: 15;
+  background: var(--m-bg);
+}
+.m-world-link {
+  margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-overlay,
+  .m-shake,
+  .m-pulse,
+  .m-record-new {
+    animation: none;
+  }
+}

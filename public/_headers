@@ -1,0 +1,8 @@
+# Cloudflare Workers Static Assets: response headers for files served from dist/.
+# Vite puts a content hash in every file name under /assets/, so a changed file always gets a new
+# name and these can be cached by browsers for a year. index.html and other files keep the default
+# (revalidate on every visit) so a new deploy is picked up immediately.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable

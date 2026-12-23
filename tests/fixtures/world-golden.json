@@ -1,0 +1,437 @@
+{
+  "worldVersion": 25,
+  "cells": [
+    {
+      "x": 0,
+      "y": 0,
+      "mode": "endless",
+      "why": "start cell, seed grid row 0",
+      "seed": 412591378,
+      "conceptId": 1,
+      "templateId": "devOffice",
+      "room": "dev",
+      "landmark": null,
+      "outdoor": false,
+      "walls": [
+        "wall",
+        "wall"
+      ],
+      "floor": "wood",
+      "counts": [
+        20,
+        6,
+        18
+      ],
+      "story": "bug",
+      "hash": "74a7f6604dec2811"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "mode": "endless",
+      "why": "seed grid row 1, last column",
+      "seed": 3530212482,
+      "conceptId": 16,
+      "templateId": "barber",
+      "room": "barber",
+      "landmark": null,
+      "outdoor": false,
+      "walls": [
+        "door",
+        "door"
+      ],
+      "floor": "checker",
+      "counts": [
+        5,
+        13,
+        15
+      ],
+      "story": "robot",
+      "hash": "b3a935e3670b13a7"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "mode": "endless",
+      "why": "seed grid row 4 (travel)",
+      "seed": 2650586675,
+      "conceptId": 35,
+      "templateId": "yachtTour",
+      "room": "yacht",
+      "landmark": null,
+      "outdoor": true,
+      "walls": [
+        "low",
+        "low"
+      ],
+      "floor": "wood",
+      "counts": [
+        11,
+        11,
+        0
+      ],
+      "story": "dolphins",
+      "hash": "8506e548cc83f5fe"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "mode": "endless",
+      "why": "seed grid row 7",
+      "seed": 771832967,
+      "conceptId": 62,
+      "templateId": "dataCenter",
+      "room": "server",
+      "landmark": null,
+      "outdoor": false,
+      "walls": [
+        "door",
+        "door"
+      ],
+      "floor": "tile",
+      "counts": [
+        12,
+        2,
+        15
+      ],
+      "story": "server",
+      "hash": "e3e5fc1aaf0ff488"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "mode": "endless",
+      "why": "last seed grid cell",
+      "seed": 705442476,
+      "conceptId": 64,
+      "templateId": "orbit",
+      "room": "orbit",
+      "landmark": null,
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "space",
+      "counts": [
+        8,
+        1,
+        0
+      ],
+      "story": "earthrise",
+      "hash": "e69e2641ac18e95e"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "mode": "endless",
+      "why": "first cell outside the seed grid",
+      "seed": 728195751,
+      "conceptId": 782,
+      "templateId": "strokkur",
+      "room": "landmark",
+      "landmark": "strokkur",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "concrete",
+      "counts": [
+        9,
+        0,
+        0
+      ],
+      "story": "lmPigeons",
+      "hash": "830b4e74de7abb11"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "mode": "endless",
+      "why": "chunk edge, negative x",
+      "seed": 66285257,
+      "conceptId": 948,
+      "templateId": "uxmal",
+      "room": "landmark",
+      "landmark": "uxmal",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "grass",
+      "counts": [
+        10,
+        0,
+        0
+      ],
+      "story": "lmSelfie",
+      "hash": "ab8bb366745d0749"
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "mode": "endless",
+      "why": "negative quadrant",
+      "seed": 849893661,
+      "conceptId": 310,
+      "templateId": "etna",
+      "room": "landmark",
+      "landmark": "etna",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "concrete",
+      "counts": [
+        8,
+        0,
+        0
+      ],
+      "story": "lmPigeons",
+      "hash": "efcc0cbd93757309"
+    },
+    {
+      "x": -8,
+      "y": -9,
+      "mode": "endless",
+      "why": "chunk boundary at -8",
+      "seed": 4143450509,
+      "conceptId": 4,
+      "templateId": "hackerRoom",
+      "room": "server",
+      "landmark": null,
+      "outdoor": false,
+      "walls": [
+        "door",
+        "wall"
+      ],
+      "floor": "tile",
+      "counts": [
+        13,
+        5,
+        16
+      ],
+      "story": "robot",
+      "hash": "ed2cc5e4f5b07a15"
+    },
+    {
+      "x": 15,
+      "y": 16,
+      "mode": "endless",
+      "why": "chunk boundary at 15/16",
+      "seed": 1139261467,
+      "conceptId": 141,
+      "templateId": "spilledBlood",
+      "room": "landmark",
+      "landmark": "spilledBlood",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "grass",
+      "counts": [
+        13,
+        0,
+        0
+      ],
+      "story": "lmSelfie",
+      "hash": "7b78bd8146bcc495"
+    },
+    {
+      "x": 123,
+      "y": -456,
+      "mode": "endless",
+      "why": "mixed signs",
+      "seed": 3066430318,
+      "conceptId": 720,
+      "templateId": "nurembergCastle",
+      "room": "landmark",
+      "landmark": "nurembergCastle",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "concrete",
+      "counts": [
+        8,
+        0,
+        0
+      ],
+      "story": "lmGuide",
+      "hash": "7d095243761087a2"
+    },
+    {
+      "x": -4871,
+      "y": -1300,
+      "mode": "endless",
+      "why": "random-start territory",
+      "seed": 3536074185,
+      "conceptId": 134,
+      "templateId": "notreDame",
+      "room": "landmark",
+      "landmark": "notreDame",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "tile",
+      "counts": [
+        9,
+        0,
+        0
+      ],
+      "story": "lmSelfie",
+      "hash": "c3b024ee76817c25"
+    },
+    {
+      "x": 5000,
+      "y": -5000,
+      "mode": "endless",
+      "why": "edge of START_SPREAD",
+      "seed": 1861648292,
+      "conceptId": 799,
+      "templateId": "yazdWindcatchers",
+      "room": "landmark",
+      "landmark": "yazdWindcatchers",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "concrete",
+      "counts": [
+        6,
+        0,
+        0
+      ],
+      "story": "lmPigeons",
+      "hash": "8c79d6059b0e4660"
+    },
+    {
+      "x": 1000000,
+      "y": 7,
+      "mode": "endless",
+      "why": "far away",
+      "seed": 1430678608,
+      "conceptId": 757,
+      "templateId": "lalaMustafa",
+      "room": "landmark",
+      "landmark": "lalaMustafa",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "tile",
+      "counts": [
+        9,
+        0,
+        0
+      ],
+      "story": "lmSelfie",
+      "hash": "107282b79c800419"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "mode": "map",
+      "why": "world map origin",
+      "seed": 3560956110,
+      "conceptId": 67,
+      "templateId": "farm",
+      "room": "farmyard",
+      "landmark": null,
+      "outdoor": true,
+      "walls": [
+        "low",
+        "low"
+      ],
+      "floor": "grass",
+      "counts": [
+        27,
+        4,
+        0
+      ],
+      "story": "eggCount",
+      "hash": "9f25ddc224a208a8"
+    },
+    {
+      "x": -61,
+      "y": 8,
+      "mode": "map",
+      "why": "world map, west of origin",
+      "seed": 3657186774,
+      "conceptId": 8,
+      "templateId": "callCenter",
+      "room": "callcenter",
+      "landmark": null,
+      "outdoor": false,
+      "walls": [
+        "wall",
+        "door"
+      ],
+      "floor": "tile",
+      "counts": [
+        12,
+        7,
+        15
+      ],
+      "story": "hold",
+      "hash": "d60bc707a9d0b838"
+    },
+    {
+      "x": 250,
+      "y": -300,
+      "mode": "map",
+      "why": "world map, far east",
+      "seed": 1064253653,
+      "conceptId": 54,
+      "templateId": "spyHQ",
+      "room": "hacker",
+      "landmark": null,
+      "outdoor": false,
+      "walls": [
+        "door",
+        "door"
+      ],
+      "floor": "concrete",
+      "counts": [
+        12,
+        4,
+        15
+      ],
+      "story": "matrix",
+      "hash": "6225e8bf6cab78d4"
+    },
+    {
+      "x": -40,
+      "y": -93,
+      "mode": "map",
+      "why": "world map landmark gizaPyramid",
+      "seed": 2942554525,
+      "conceptId": 70,
+      "templateId": "gizaPyramid",
+      "room": "landmark",
+      "landmark": "gizaPyramid",
+      "outdoor": true,
+      "walls": [
+        "none",
+        "none"
+      ],
+      "floor": "concrete",
+      "counts": [
+        7,
+        0,
+        0
+      ],
+      "story": "lmPigeons",
+      "hash": "ce821cc1475a2920"
+    }
+  ]
+}

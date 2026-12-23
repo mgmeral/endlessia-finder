@@ -1,0 +1,20 @@
+node_modules
+dist
+dist-mobile
+coverage
+data/
+
+# environment settings: real files stay local, only the templates are committed
+.env
+.env.*
+!.env*.example
+
+# Cloudflare Workers (wrangler)
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# local start/stop scripts: pid files and logs
+.local/
+.DS_Store

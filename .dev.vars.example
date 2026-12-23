@@ -1,0 +1,7 @@
+# Local values for `npm run dev:worker` (wrangler dev).
+# Copy to .dev.vars (git-ignored). These override wrangler.toml [vars] locally only;
+# on Cloudflare the secrets are set with `npx wrangler secret put <NAME>`.
+APP_URL=http://localhost:8787
+SESSION_SECRET=local-only-change-me
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=

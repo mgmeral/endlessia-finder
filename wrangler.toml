@@ -1,0 +1,53 @@
+# Endlessia on Cloudflare Workers -> https://endlessia.fun (custom domain), alternative: https://endlessia.metehanmeral.workers.dev
+# The Express server (server/) keeps serving localhost:5173.
+#
+# Everything is at the top level on purpose (no [env.*] sections), so a plain
+#   npx wrangler deploy
+# (also the default deploy command of a Git-connected Worker in the dashboard) is always correct.
+#
+#   npm run dev:worker      -> build + local D1 + wrangler dev   (http://localhost:8787, values from .dev.vars)
+#   npm run deploy:workers  -> build + remote D1 migrations + wrangler deploy
+# Secrets (SESSION_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET) are never written here:
+#   npx wrangler secret put SESSION_SECRET      (or dashboard: Settings > Variables and secrets)
+name = "endlessia"
+main = "worker/index.ts"
+compatibility_date = "2025-11-01"
+account_id = "e6f4670d4967ee9b7f844bd563464524"
+workers_dev = true
+
+[vars]
+APP_ENV = "workers"
+APP_URL = "https://endlessia.fun"
+# Alternative addresses of the same Worker where Google sign-in also works (comma separated).
+# The workers.dev URL must be enabled in the dashboard (endlessia > Domains > Worker URL).
+ALT_URLS = "https://endlessia.metehanmeral.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "endlessia"
+# id of the D1 database created with `npx wrangler d1 create endlessia`
+database_id = "20787460-2dd5-4509-a065-ec342a3590d6"
+migrations_dir = "migrations"
+
+# Workers Rate Limiting (a loose filter, counted per Cloudflare location), per IP:
+# RL_AUTH native Google/Apple sign-in, RL_GUEST new native guests.
+[[ratelimits]]
+name = "RL_AUTH"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "RL_GUEST"
+namespace_id = "1004"
+simple = { limit = 5, period = 60 }
+
+# Nightly cleanup of expired native sessions and unreachable guests (worker/cleanup.ts, SEC-007), 03:17 UTC.
+[triggers]
+crons = ["17 3 * * *"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# "/" too: signed-in visitors are redirected from the home page straight into /world
+run_worker_first = ["/", "/api/*", "/auth/*"]
