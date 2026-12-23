@@ -1,7 +1,7 @@
 # Endlessia Mobil — Devam Notu
 
-> Yazıldığı tarih: 2026-11-24 · Güncelleme: 2026-12-05 · Dal: `v26.11.24` · HEAD: `fd00b0b`
-> **Proje yerel: push yok, PR yok. Hiçbir şey commit edilmedi.** Bütün iş çalışma ağacında duruyor.
+> Yazıldığı tarih: 2026-11-24 · Güncelleme: 2026-12-23
+> Depo: `github.com/mgmeral/endlessia-finder`. **coolmet'in deposuna ve servislerine hiçbir şey gönderilmez.** `wrangler.toml` hâlâ coolmet'in hesabını gösteriyor: `wrangler deploy` çalıştırma.
 > Bu not, kaldığımız yerden devam etmek için tek giriş noktası. Ayrıntılar `docs/mobile/` altında.
 
 ---
@@ -31,12 +31,14 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 | **SEC-007** gece temizliği | ✅ 2026-12-05, yerel; yayına alınmadı | `docs/mobile/SEC-007-IMPLEMENTATION-REPORT.md` |
 | **NATIVE-VAL-001 / Android (MuMu emülatörü)** | ◐ APK derlendi ve kuruldu; A1–A13, A15, A17 geçti; A14 kısmi; A16 kaldı (bilinen T-1). Ara öneri: Go (emülatör, koşullu). Gerçek cihaz testi **değil**. | MOB-001 raporu, "NATIVE-VAL-001" bölümü |
 
-## 2.0 Kaldığımız yer (2026-12-23): ÜÇ BÖLÜM
+## 2.0 Kaldığımız yer (2026-12-23): ON BÖLÜM
 
-- **Bölüm 2 "Yeraltı Arşivi"** `main`'de. **Bölüm 3 "Batık Sarnıç"** `bolum-3` dalında.
-- **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve kod ya da sıra (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
-- **Yeni puzzle tipi `sequence`** (Bölüm 3): beş renkli vana doğru sırayla açılır. Su ölçeğindeki çizgiler alttan yukarı okunur, kazan borusunun rengi sona kalır. Panel: `src/mobile/chapter/valves.tsx`; renkler: `src/assets/procedural/paints.ts`.
-- Bölüm 3 tarayıcıda telefon genişliğinde (390 ve 320 px) baştan sona oynandı. Emülatörde ve gerçek cihazda denenmedi.
+- **Bölüm 1–10 bitti;** ilk hikâye tamam. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler ve Bölüm 11'e açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
+- **Dallar:** Bölüm 1–2 `main`'de, Bölüm 3 `bolum-3`'te, Bölüm 4–10 `bolum-4-10`'da (`bolum-3`'ün devamı).
+- **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
+- **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
+- **Yedi kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita.
+- Bölüm 4–10 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
 - Aşağıdaki bölümler (§2.1 ve sonrası) o günkü durumu anlatır.
 
 ## 2.1 Önceki durum (2026-12-05, akşam): DİKEY DİLİM
@@ -125,7 +127,7 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 
 Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev ID'leri: `docs/mobile/08-IMPLEMENTATION-ROADMAP.md`.
 
-## 3. Çalışma ağacındaki değişiklikler (commit edilmedi)
+## 3. 2026-12-05'teki değişiklikler (artık commit edildi)
 
 **Yeni** (2026-11-29'da ayrıca: `docs/mobile/` altında yeni ve güncellenmiş belgeler; `android/app/build/` derleme çıktısı git dışı):
 - `capacitor.config.ts`, `mobile.html`, `vite.mobile.config.ts`, `vitest.config.ts`
@@ -150,15 +152,17 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 **Dokunulmayanlar:** `vite.config.ts`, `index.html`, `src/main.tsx`, `shared/`, veritabanı.
 
 
-## 4. Kararlar (2026-11-29: açık karar yok)
+## 4. Kararlar
 
-Tam liste ve bağımlılıklar: `docs/mobile/DECISION-CLOSURE-2026-11-29.md`.
+**2026-12-23:** Oyun 50 bölüm olacak. Bölüm 4–10'un mekânları: tren garı, kukla tiyatrosu, deniz feneri, sera, teleferik istasyonu, harita evi, Meridian'ın merkezi. E.V. devredilen bir unvandır. Belgeler dokununca doğrudan açılır.
+
+**2026-11-29:** Tam liste ve bağımlılıklar: `docs/mobile/DECISION-CLOSURE-2026-11-29.md`.
 
 - **STR-1 ürün önce:** Faz 1 oynanabilir ürün (Android + iOS, auth, puzzle motoru, Bölüm 1, tr+en, gerçek cihaz). Faz 2 temiz depo, yalnızca PO Faz 1'i kabul ettikten sonra. Bu depo silinmez, geçmişi yeniden yazılmaz.
 - ADR-001…012 onaylı. Süreler: kayıtlı 30 gün boşta + 180 gün mutlak, misafir 180 gün.
 - U-1 `capacitor-secure-storage-plugin` 0.14.2 (iki platformda cihaz doğrulaması şartı) · U-2 `@capgo/capacitor-social-login` (sunucuda token doğrulaması şartı) · U-3 secret yenilemesi zorunlu, geçmiş yeniden yazılmıyor · U-6 tr+en · U-9 üretimde misafir yok, geliştirme API zorunlu.
 - Ertelenenler: U-5 (M4), QA-F1 (`WORLD_VERSION` 24'te kalır).
-- Kısıtlar: ham token D1'e yazılmaz; CapacitorHttp, CORS ve bearer iki platformda çalışmadan kaldırılmaz; web çerezi korunur; commit/push/PR yok.
+- Kısıtlar: ham token D1'e yazılmaz; CapacitorHttp, CORS ve bearer iki platformda çalışmadan kaldırılmaz; web çerezi korunur. Push yalnızca `mgmeral/endlessia-finder`'a ve PO isteyince.
 
 ## 5. Senin yapman gerekenler
 
@@ -168,6 +172,15 @@ Tam liste ve bağımlılıklar: `docs/mobile/DECISION-CLOSURE-2026-11-29.md`.
 3. **iOS:** Mac'te Xcode 26 ve fiziksel iPhone.
 
 ## 6. Sıradaki adımlar
+
+**Şimdi (2026-12-23):**
+1. Bölüm 4–10'u PO oynar; takıldığı yerler düzeltilir.
+2. `bolum-3` ve `bolum-4-10` dallarını göndermek ve `main`'e almak (PO onayı gerekir).
+3. On bölümü telefonda denemek: dokunma, yazı boyu, hız.
+4. Bölüm 11 ve sonrası: ikinci hikâyenin çerçevesi, sonra bölümler tek tek.
+5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
+
+**Eski liste (2026-12-05):**
 
 0. ~~Karar: dikey dilim mi, mevcut plan mı~~ → (b) mevcut plan (2026-12-05)
 1. **NATIVE-VAL-001** (`docs/mobile/NATIVE-VALIDATION-TASK.md`): Android MuMu'da büyük ölçüde tamam (A14 tekrarı kaldı) → fiziksel Android cihaz → iOS → go/no-go

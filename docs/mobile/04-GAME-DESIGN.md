@@ -33,11 +33,38 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 - En az 1 kilitli nesne, kapı ya da mekanizma
 - Bir anlatı ödülü (StoryRecord)
 
-### 3.2 Üst anlatı: Meridian Cemiyeti (çalışma taslağı)
-- **Çekirdek fikir (korunur):** Cemiyet bilgiyi yok etmez, saklar. Her kaydı farklı bir yere, o yerin kendi diliyle (gökyüzü, müzik, harita, mekanizma) kilitler.
-- **Geliştirme önerisi:** Her kayıt bir **sembol** ve bir **isim** taşır. İlk 4 kayıttaki semboller ileride bir "Meridian anahtarı" oluşturur. Bölümler arası puzzle'lar (zor seviye) bu sembollerin birleştirilmesine dayanır.
+### 3.2 Üst anlatı: Meridian Cemiyeti
+- **Çekirdek fikir:** Cemiyet bilgiyi yok etmez, saklar. Her kaydı farklı bir yere, o yerin kendi diliyle (gökyüzü, saat, sahne, ışık, harita) kilitler.
 - **Ton:** Cemiyet kötü değil, gizemli. Oyuncu bir mirasın izini sürer.
-- **Kayıt 001'in sözü:** "Gökyüzüne bakmayı bırakanlar, yeryüzünde saklananları asla bulamayacak." Bu söz serinin ilk ipucudur; sonraki bölüm yeraltında ya da bir arşivde geçebilir. Bu bir öneri, karar değil.
+- **Oyun 50 bölüm olacak.** Meridian elli oda kurdu, her odaya bir kayıt koydu. Bölüm 1–10 ilk hikâyedir; Bölüm 10 oyunun sonu değildir.
+- **E.V. bir insan değil, bir unvandır:** Emanet Vekili (en: the Eternal Vigil). Kayıtları bekleyen kişi bu iki harfle imza atar ve nöbeti sıradakine bırakır. Şimdiye kadar dört bekçi oldu; Bölüm 10'un sonunda beşinci bekçi oyuncu olur.
+
+| Geldiği yıl | Bekçi | Göründüğü yer |
+|---|---|---|
+| 1911 | Gökbilimci | Bölüm 1 |
+| 1934 | Kuklacı | Bölüm 5 |
+| 1958 | Botanikçi | Bölüm 4, 7 |
+| 1987 | Haritacı | Bölüm 9; ilk on kaydı bulunsunlar diye saklayan kişi |
+
+- **E.V. kim sorusu Bölüm 10'a kadar açık kalır.** Metinler bekçinin cinsiyetini söylemez.
+- **Bölüm 11 için kapı:** Merkezdeki elli lambadan onu yanar, on birincisi göz kırpar. Son mektup "sıradaki oda seni çağırıyor" der. Öbür kırk odayı bekçiler de bulamadı.
+
+### 3.3 Bölümler
+
+| No | Başlık | Mekân | Asıl kilit | Koleksiyon |
+|---|---|---|---|---|
+| 1 | Sessiz Gözlemevi | Gözlemevi | Dört sembolden 4 haneli kod | Kartpostal |
+| 2 | Yeraltı Arşivi | Şehrin altındaki arşiv | Ayna yazısından kasa kodu | Okuyucu kartı |
+| 3 | Batık Sarnıç | Su altındaki sarnıç | Beş vananın sırası | Düdük |
+| 4 | Duran Saat | Terk edilmiş tren garı | Saati trenin gerçekten kalktığı ana kurmak | Bagaj etiketi |
+| 5 | İplerin Sahnesi | Kukla tiyatrosu | Beş kuklayı kancalarına asmak | Cam kukla gözü |
+| 6 | Işığın Dili | Deniz feneri | Bir geminin çağrısını ışıkla göndermek | Deniz camı |
+| 7 | Cam Bahçe | Botanik serası | Beş bitkiyi ışığa ve suya göre yerleştirmek | Kehribarda tohum |
+| 8 | Karşı Ağırlık | Dağdaki teleferik istasyonu | Karşı ağırlığı demir disklerle kurmak | Kar küresi |
+| 9 | Kâğıttan Dünya | Harita evi | Yolu ölçekle ve yönle izleyip iğneyi batırmak | Kâğıt gemi |
+| 10 | Meridian | Şehrin altındaki yuvarlak salon | Dört aşama: portreler, saat, ayna, kod | Meridian rozeti |
+
+Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski bölümleri hatırlaması gerekmez; gereken her bilgi salonda ve günlükte durur.
 
 ## 4. Zorluk ilerlemesi
 
@@ -45,7 +72,8 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 |---|---|---|---|---|---|
 | Kolay | 1–2 | 1–2 | Tek oda ya da iki komşu oda | Doğrudan (A → B) | Mercek tüpün içinde |
 | Orta | 1 (sonu), 3–5 | 2–3 | Birden fazla alan | İki belgeyi birleştir | Sembol tablosu + yazıt → kod |
-| Zor | 6+ | 3+ | Bölgeler arası | Çok aşamalı, sembol sistemleri, önceki kayıtlara referans | Kayıt 001 ve 003'ün sembollerini sıraya koy |
+| Zor | 6–9 | 3+ | Dört oda | Üç belgeyi birleştir, küçük bir hesap ya da eleme yap | Fatura + levha + kural → disklerin ağırlığı |
+| Final | 10 | 4+ | Beş oda | Birbirini açan dört kilit, önceki kayıtlardan izler | Portreler → saat → ayna → kod |
 
 **Adalet kuralları** (çözücü testi ve içerik incelemesiyle doğrulanır):
 1. Her cevap oyun içi bilgiden türetilebilir. Dış bilgi gerekmez.
@@ -63,9 +91,25 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 | `environmental-reveal` | Bir eşyayı ortamdaki bir hedefe uygular | Eşya envanterde mi, hedef doğru mu. Reveal payload'u döner. | ✔ mercekle yazıt |
 | `symbol-cipher` | Sembolleri sayılara ya da harflere çevirir (çıkarım düğümü). İsteğe bağlı olarak sembol dizisi gönderir. | Bağlı kilit çözüldüğünde tamamlanır; gönderim varsa dizi karşılaştırılır | ✔ (çıkarım) |
 | `numeric-lock` | N haneli kod girer | Cevap sırla eşleşiyor mu (sabit zamanlı) | ✔ arşiv kilidi |
-| `mechanical` | Parçaları döndürür ya da kaydırır | Son konfigürasyon hedefle eşleşiyor mu | P3 |
+| `mechanical` | Birkaç parçayı doğru konuma getirir (saat, kuklalar, bitkiler, harita, portreler) | Son konfigürasyon hedefle eşleşiyor mu | — (Bölüm 4, 5, 7, 9, 10) |
+| `signal` | Bir çağrıyı kısa ve uzun ışıkla gönderir | Işık dizisi eşleşiyor mu | — (Bölüm 6) |
+| `balance` | Diskleri asıp istenen ağırlığı kurar | Seçilen diskler hedefi veriyor mu | — (Bölüm 8) |
 | `sequence` | Adımları ipuçlarından çıkan sırayla yapar (Bölüm 3: renkli vanalar) | Dizi eşleşiyor mu | — (Bölüm 3) |
-| `multi-stage` | Alt puzzle'ları sırayla çözer | Her aşama kendi tipine göre doğrulanır | P3 |
+| `multi-stage` | Alt puzzle'ları sırayla çözer | Her aşama kendi tipine göre doğrulanır | Kullanılmıyor: Bölüm 10 bunu birbirini açan ayrı puzzle'larla yapar |
+
+Kilidin paneli `verb` ile seçilir (`shared/puzzle/model.ts`), paneller `src/mobile/chapter/locks/` altındadır:
+
+| `verb` | Panel | Bölüm |
+|---|---|---|
+| `keypad` | Tuş takımı | 1, 2, 10 |
+| `valves` | Renkli vanalar | 3 |
+| `clock` | Akrep ve yelkovan | 4, 10 |
+| `places` | Yerlere eşya koyma; bir eşya iki yere konmaz | 5, 7, 10 |
+| `lamp` | Kısa ve uzun ışık | 6 |
+| `weights` | Terazi ve diskler | 8 |
+| `map` | Haritada kare seçme | 9 |
+
+**Her oyun değişir** (`chapter-NNN/variant.ts`): başlangıç odası, gizli eşyanın yeri ve cevap. Varyant 0 tasarlanan oyundur. `tests/puzzle/variants.test.ts` her bölümü 300 varyantta dener: çözülebiliyor mu, üçüncü ipucu cevabı veriyor mu, 20'den fazla farklı cevap çıkıyor mu.
 
 ## 6. İpucu sistemi
 
@@ -98,7 +142,8 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 
 ## 9. Bölüm ilerlemesi ve koleksiyon
 
-- Bölüm listesi: kilitli ve açık bölümler, tamamlanma rozeti. Bölüm 2 MVP kapsamında değil, "Yakında" olarak görünür.
+- Bölüm listesi: kilitli ve açık bölümler, tamamlanma rozeti. Biten bölümler ve eski kayıtlar katlanır; liste 50 bölümde de kısa kalır.
+- Yeni bölüm eklemek: `shared/content/chapters/chapter-NNN/` (içerik, sır, varyant, metin, harita), `src/iso/chapters/` (eşyalar), `src/assets/procedural/chapters/` (duvar resimleri), `tests/puzzle/chapterNNN.test.ts`. Kod, liste ve ortak testler bölüm sayısına bağlı değildir.
 - Koleksiyon: StoryRecord'lar ve Collectible'lar (bölüm başına isteğe bağlı 1–3 adet, ör. gözlemevi kartpostalı). Collectible'lar puzzle zincirine bağlı değildir.
 
 ## 10. Arayüz ve deneyim ilkeleri (portre)
