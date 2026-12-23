@@ -102,6 +102,14 @@ export class LocalAuthority implements ChapterAuthority {
   }
 }
 
+/** The whole game over: every chapter loses its save; if the first one is being played it gets a new game. */
+export async function resetGame(chapters: readonly ChapterDef[], playing: ChapterAuthority, store?: ProgressStore) {
+  const fresh = await playing.reset();
+  const kept = playing.content === chapters[0].content ? playing.content : null;
+  for (const { content } of chapters) if (content !== kept) await new ChapterSave(content, store).clear();
+  return fresh;
+}
+
 /** A variant for a new game: any 31-bit number but 0 (the designed game). */
 export const randomVariant = () => 1 + Math.floor(Math.random() * 0x7ffffffe);
 

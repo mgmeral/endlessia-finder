@@ -20,8 +20,8 @@ export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean
   const [sure, setSure] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const [restart, setRestart] = useState(false);
-  const { reset, authority, ct } = useChapter();
+  const [restart, setRestart] = useState<'chapter' | 'game' | null>(null);
+  const { reset, resetAll, authority, ct } = useChapter();
   const nav = useNavigate();
 
   // the account may change while the tab is away (a guest session in the dev build), so look again
@@ -75,8 +75,11 @@ export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean
 
       <h2 className="m-section">{s.progressTitle}</h2>
       <p className="m-muted">{s.localSave}</p>
-      <button className="m-btn m-wide" onClick={() => setRestart(true)}>
+      <button className="m-btn m-wide" onClick={() => setRestart('chapter')}>
         {s.restartChapter}
+      </button>
+      <button className="m-btn m-wide" onClick={() => setRestart('game')}>
+        {s.restartGame}
       </button>
 
       <h2 className="m-section">{s.settingsTitle}</h2>
@@ -92,17 +95,17 @@ export function ProfileScreen({ s, active }: { s: MobileStrings; active: boolean
       )}
 
       {restart && (
-        <BottomSheet title={s.restartChapter} closeLabel={s.close} onClose={() => setRestart(false)}>
-          <p>{fill(s.restartWhat, { x: ct(authority.content.title) })}</p>
+        <BottomSheet title={restart === 'game' ? s.restartGame : s.restartChapter} closeLabel={s.close} onClose={() => setRestart(null)}>
+          <p>{restart === 'game' ? s.restartGameWhat : fill(s.restartWhat, { x: ct(authority.content.title) })}</p>
           <div className="m-row m-sheet-actions">
-            <button className="m-btn" onClick={() => setRestart(false)}>
+            <button className="m-btn" onClick={() => setRestart(null)}>
               {s.cancel}
             </button>
             <button
               className="m-btn m-btn-danger"
               onClick={() => {
-                setRestart(false);
-                void reset();
+                setRestart(null);
+                void (restart === 'game' ? resetAll() : reset());
                 nav('/explore', { replace: true });
               }}
             >

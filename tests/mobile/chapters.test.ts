@@ -5,7 +5,7 @@ import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { CHAPTER_002 } from '../../shared/content/chapters/chapter-002';
 import { initialState } from '../../shared/puzzle/engine';
 import { solve } from '../../shared/puzzle/graph';
-import { LocalAuthority } from '../../src/mobile/chapter/authority';
+import { LocalAuthority, resetGame } from '../../src/mobile/chapter/authority';
 import { chooseChapter, fillVars, nextChapter, overview, visibleRows } from '../../src/mobile/chapter/chapters';
 import { parseSave, progressKey, SAVE_VERSION, type ProgressStore } from '../../src/mobile/chapter/store';
 
@@ -76,6 +76,21 @@ describe('the variant of a game', () => {
     const two = await boot(store, 22);
     expect(two.s.variant).toBe(11);
     expect((await two.a.reset()).variant).toBe(22);
+  });
+
+  it('restarting the game forgets every chapter, whichever is played; the first is a new game', async () => {
+    for (const playing of [CHAPTER_001, CHAPTER_002]) {
+      const { data, store } = memory();
+      for (const c of LIST) data.set(progressKey(c.content.id), JSON.stringify({ v: SAVE_VERSION, state: done(c) }));
+      const a = new LocalAuthority(playing.content, (v) => playing.vary(v).secrets, store, () => 0, () => 33);
+      expect((await a.load()).status).toBe('completed');
+      await resetGame(LIST, a, store);
+      const left = LIST.map((c) => parseSave(data.get(progressKey(c.content.id)) ?? null, c.content)?.state);
+      expect(left.slice(1)).toEqual([undefined, undefined]);
+      if (playing === CHAPTER_001) expect(left[0]).toMatchObject({ variant: 33, status: 'active', solved: [], records: [] });
+      else expect(left[0]).toBeUndefined();
+      expect(rows(...left.filter((s) => !!s)).map((r) => r.status)).toEqual(['new', 'locked', 'locked']);
+    }
   });
 
   it('the lock takes the code of this game, not the designed one', async () => {

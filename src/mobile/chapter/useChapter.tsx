@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { CHAPTERS, type ChapterDef, type Variation } from '../../../shared/content/chapters';
 import type { Action, ChapterState, Id, Result } from '../../../shared/puzzle/model';
 import { lang } from '../../i18n';
-import { localAuthority, type ChapterAuthority } from './authority';
+import { localAuthority, resetGame, type ChapterAuthority } from './authority';
 import { CHOICE_KEY, chooseChapter, fillVars, overview, type ChapterRow } from './chapters';
 import { ChapterSave, preferencesStore, type ProgressStore } from './store';
 
@@ -23,6 +23,8 @@ interface ChapterCtx {
   act(action: Action): Promise<Result>;
   hint(level: 1 | 2 | 3): Promise<{ target: Id; text: string } | null>;
   reset(): Promise<void>;
+  /** Forget every chapter and play from the first one. */
+  resetAll(): Promise<void>;
   /** Item chosen with "Use" in the inventory; the next tap on the scene uses it. */
   using: Id | null;
   setUsing(item: Id | null): void;
@@ -140,12 +142,22 @@ export function ChapterProvider({ children, store = preferencesStore }: { childr
     void refresh();
   }, [authority, refresh]);
 
+  const resetAll = useCallback(async () => {
+    setUsing(null);
+    setJustCompleted(false);
+    const fresh = await resetGame(CHAPTERS, authority!, store);
+    await store.remove(CHOICE_KEY).catch(() => {});
+    if (chapter === CHAPTERS[0]) setState(fresh);
+    else setChapter(CHAPTERS[0]);
+    void refresh();
+  }, [authority, chapter, refresh, store]);
+
   const value = useMemo<ChapterCtx | null>(
     () =>
       chapter && authority && rows
-        ? { chapter, variation, chapters: rows, choose, authority, state, act, hint, reset, using, setUsing, ct, justCompleted, dismissCompleted: () => setJustCompleted(false) }
+        ? { chapter, variation, chapters: rows, choose, authority, state, act, hint, reset, resetAll, using, setUsing, ct, justCompleted, dismissCompleted: () => setJustCompleted(false) }
         : null,
-    [chapter, variation, rows, choose, authority, state, act, hint, reset, using, ct, justCompleted],
+    [chapter, variation, rows, choose, authority, state, act, hint, reset, resetAll, using, ct, justCompleted],
   );
   // nothing to show until the chapter list is read (a few ms from local storage)
   return value ? <Ctx.Provider value={value}>{children}</Ctx.Provider> : null;
