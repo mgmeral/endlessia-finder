@@ -37,7 +37,7 @@ const tr = {
   // B — ticket office
   'ch004.b-book.title': 'Unutulmuş kitap',
   'ch004.b-book.text': 'Kayıp eşyadan bir bitki kitabı. Sayfaların arasında bir kabarıklık var.',
-  'ch004.b-book.found': 'Sayfaların arasından kurutulmuş bir çiçekle zımbalanmamış bir bilet çıktı: "14 Nisan 1958 — {dest}". Arkasında iki harf var: E.V.',
+  'ch004.b-book.found': 'Sayfaların arasından kurutulmuş bir çiçek ve hiç kullanılmamış bir bilet çıktı: "14 Nisan 1958 — {dest}". Arkasında iki harf var: E.V.',
   'ch004.b-shelf.title': 'Kayıp eşya rafı',
   'ch004.b-shelf.text': 'Şemsiyeler, tek eldivenler, bir oyuncak ayı. Kimse geri gelip sormamış.',
   'ch004.b-counter.title': 'Gişe',

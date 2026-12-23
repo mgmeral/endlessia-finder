@@ -45,15 +45,17 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M30 28v18" stroke="#f6dc9a" strokeWidth="2" />
     </>
   ),
-  // a puppet folded over its crossed sticks
+  // a puppet wrapped in cloth, its strings on the bar and a name tag
   'item-lost-puppet': (
     <>
-      <path d="M14 8h36M32 2v14" stroke="#8a5a32" strokeWidth="5" strokeLinecap="round" />
-      <path d="M17 9l7 22M47 9l-7 22M32 14v9" stroke="#8b949c" strokeWidth="1.3" />
-      <circle cx="32" cy="29" r="8.5" fill="#f0c8a0" stroke={INK} strokeWidth="1.5" />
-      <path d="M29 28v2M35 28v2" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M24 38h16l6 20H18z" fill="#7a4a8c" stroke={INK} strokeWidth="1.5" />
-      <path d="M24 40L15 50M40 40l9 10" stroke="#7a4a8c" strokeWidth="5" strokeLinecap="round" />
+      <path d="M14 7h36M32 2v11" stroke="#8a5a32" strokeWidth="5" strokeLinecap="round" />
+      <path d="M17 8l9 17M47 8l-9 17M32 12v11" stroke="#cfc7b4" strokeWidth="1.3" />
+      <path d="M32 20c8 0 10 7 8 13l5 22c-6 6-20 6-26 0l5-22c-2-6 0-13 8-13z" fill="#e6dcc2" stroke={INK} strokeWidth="1.5" />
+      <path d="M24 34c5 3 11 3 16 0M22 44c7 4 14 1 21-3M29 23c-3 4-3 7-2 11" stroke="#a89a78" strokeWidth="1.5" fill="none" />
+      <path d="M23 35h18" stroke="#8c3f4a" strokeWidth="3" />
+      <path d="M39 36l7 6" stroke="#8c3f4a" strokeWidth="1.5" />
+      <path d="M43 42l12 3-3 11-12-3z" fill="#c9a14a" stroke={INK} strokeWidth="1.3" />
+      <path d="M44 47l7 2M43 50l5 1.3" stroke="#4a3208" strokeWidth="1.3" />
     </>
   ),
   // a large clear bulb with a coiled wire
