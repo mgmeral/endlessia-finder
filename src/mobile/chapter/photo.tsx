@@ -80,7 +80,7 @@ const LONG_TABLE = (
         </>
       }
     />
-    {/* sitting: the miller, the bell founder, the glassmaker, the toymaker, the child */}
+    {/* sitting: the miller, the bell founder, the glassmaker, the toymaker, the grandchild of the miller */}
     <Guest x={64} y={114} skin="#e0c8a0" coat="#e6d8ba" wears={<path d="M-15 -5q-7 -16 7 -15q9 -7 15 1q11 1 8 14q-15 -5 -30 0z" fill="#f7efdc" />} />
     <Guest
       x={132}

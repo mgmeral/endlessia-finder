@@ -166,7 +166,7 @@ const longTablePhoto = wall('longTablePhoto', 104, 53, (S) => {
     S(x + 1, y + 3, 1, 1, INK);
     S(x - 1, y + 5, 3, 1, '#a8503c');
   };
-  // behind: the driver, the journalist, the photographer, the postmaster, the child of the miller
+  // behind: the driver, the journalist, the photographer, the postmaster, the grandchild of the miller
   guest(26, 9, '#c98f66', '#22304a', '#2b3f66');
   guest(43, 9, '#f0c9a0', '#8a4a2a', '#5a6a4a');
   guest(65, 8, '#eec7a0', '#d8d2c4', '#3a3a40');
