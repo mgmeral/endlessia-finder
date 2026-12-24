@@ -31,14 +31,14 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 | **SEC-007** gece temizliği | ✅ 2026-12-05, yerel; yayına alınmadı | `docs/mobile/SEC-007-IMPLEMENTATION-REPORT.md` |
 | **NATIVE-VAL-001 / Android (MuMu emülatörü)** | ◐ APK derlendi ve kuruldu; A1–A13, A15, A17 geçti; A14 kısmi; A16 kaldı (bilinen T-1). Ara öneri: Go (emülatör, koşullu). Gerçek cihaz testi **değil**. | MOB-001 raporu, "NATIVE-VAL-001" bölümü |
 
-## 2.0 Kaldığımız yer (2026-12-24): ON BEŞ BÖLÜM
+## 2.0 Kaldığımız yer (2026-12-24): YİRMİ BÖLÜM
 
-- **Bölüm 1–15 bitti.** İlk hikâye (1–10) tamam; ikinci hikâye "Meridian'ı kim kurdu?" Bölüm 11'de başladı. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve Bölüm 16'ya açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
-- **Dallar:** Bölüm 1–15 `main`'de ve GitHub'da. Bölüm 16–20 `bolum-16-20` dalında yapılır.
+- **Bölüm 1–20 bitti.** İlk hikâye (1–10) tamam; ikinci hikâye "Meridian'ı kim kurdu?" Bölüm 11'de başladı, Bölüm 20'de mimarın yüzü göründü. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve Bölüm 21'e açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
+- **Dallar:** Bölüm 1–15 `main`'de ve GitHub'da. Bölüm 16–20 bitti; yalnızca bu bilgisayarda, `bolum-16-20` dalında. Gönderilmedi.
 - **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
 - **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
-- **On iki kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar.
-- Bölüm 4–15 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
+- **On yedi kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar, vitray, dişliler, adımlar, damgalar, maket.
+- Bölüm 4–20 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
 - Aşağıdaki bölümler (§2.1 ve sonrası) o günkü durumu anlatır.
 
 ## 2.1 Önceki durum (2026-12-05, akşam): DİKEY DİLİM
@@ -188,10 +188,11 @@ Mimarın yüzü Bölüm 20'de, adı Bölüm 50'de ortaya çıkar.
 ## 6. Sıradaki adımlar
 
 **Şimdi (2026-12-24):**
-1. Bölüm 4–15'i PO oynar; takıldığı yerler düzeltilir.
-2. On beş bölümü telefonda denemek: dokunma, yazı boyu, hız.
-3. Bölüm 16–20, sırayla (`bolum-16-20`).
-4. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
+1. Bölüm 4–20'yi PO oynar; takıldığı yerler düzeltilir.
+2. Yirmi bölümü telefonda denemek: dokunma, yazı boyu, hız.
+3. `bolum-16-20` dalını göndermek ve `main`'e almak (PO isteyince).
+4. Bölüm 21 ve sonrası: mekânları ve kilitleri PO seçer.
+5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
 
 **Eski liste (2026-12-05):**
 
