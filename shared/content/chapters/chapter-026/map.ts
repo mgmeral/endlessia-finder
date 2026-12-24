@@ -1,6 +1,6 @@
-import type { IsoCell, IsoItem } from '../../../world/iso/types';
+import type { IsoCell } from '../../../world/iso/types';
 import type { RoomKind } from '../../../world/types';
-import { WALL, art, door, item, room, type MapView, type RoomParts } from '../kit';
+import { WALL, art, dark, door, item, lantern, room, type MapView, type RoomParts } from '../kit';
 import { BOOTS, layout026 } from './variant';
 
 /**
@@ -16,11 +16,6 @@ import { BOOTS, layout026 } from './variant';
  */
 
 const cell = (x: number, y: number, kind: RoomKind, parts: RoomParts) => room('chapter-026', 0x0b26, x, y, kind, parts);
-
-/** The lanterns stand on the floor and light only what is right beside them. */
-const lantern = (i: number, j: number) => item('stormLantern', i, j, 6, 6, null);
-const dark = (level: number, items: IsoItem[], ...more: { i: number; j: number; z: number; r: number }[]) =>
-  level ? { level, lights: [...items.filter((o) => o.kind === 'stormLantern').map((o) => ({ i: o.i + 3, j: o.j + 3, z: 14, r: 92 })), ...more] } : undefined;
 
 const ROCK = { base: '#6a6058', trim: '#4a3a2c' };
 

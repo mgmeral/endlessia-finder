@@ -2082,6 +2082,60 @@ body {
   text-align: center;
 }
 
+/* the shadow table: the wall, the words of its shadow, five things on turntables */
+.m-shadow {
+  width: 100%;
+  max-width: calc(36vh * 1.35);
+  margin: 0 auto;
+}
+.m-shadow > svg {
+  display: block;
+  width: 100%;
+}
+.m-shadow[data-open] {
+  filter: drop-shadow(0 0 10px #ffd98a);
+}
+.m-shadow-part {
+  animation: m-shadow-in 0.25s ease-out;
+}
+@keyframes m-shadow-in {
+  from {
+    opacity: 0.2;
+  }
+}
+.m-shadow-words {
+  min-height: 2.7em;
+  margin: 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.m-shadow-things {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.m-shadow-things button {
+  min-width: 0;
+  padding: 4px 0;
+  border: 2px solid #8a6a3a;
+  border-radius: 10px;
+  background: #fff2cc;
+  color: #2f2416;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-shadow-things svg {
+  display: block;
+  width: 44px;
+  margin: 0 auto;
+}
+.m-shadow-thing {
+  transition: transform 0.25s ease-out;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
@@ -2376,6 +2430,7 @@ body {
   .m-garden-fly,
   .m-maze-way,
   .m-mirrors-ray,
+  .m-shadow-part,
   .m-record-new {
     animation: none;
   }
@@ -2384,7 +2439,8 @@ body {
   .m-hoist-cabin,
   .m-hoist-stack,
   .m-maze-gate,
-  .m-mirrors-glass {
+  .m-mirrors-glass,
+  .m-shadow-thing {
     transition: none;
   }
 }

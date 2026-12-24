@@ -6,6 +6,7 @@ import { BITS } from '../../shared/content/chapters/chapter-021/board';
 import { PLANTS } from '../../shared/content/chapters/chapter-024/board';
 import { MARKS, WAYS } from '../../shared/content/chapters/chapter-025/board';
 import { LEANS, ROOMS as MINE_ROOMS } from '../../shared/content/chapters/chapter-026/board';
+import { PARTS, SHADES } from '../../shared/content/chapters/chapter-027/board';
 import { iidOf } from '../../shared/content/chapters/kit';
 import type { LockVerb, PuzzleNode } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
@@ -64,6 +65,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return answer.toUpperCase().split(',').map((id, k) => `${k + 1} → ${id}`);
     case 'maze':
       return [answer.split(',').flatMap((v, k) => (v === 'h' ? [lock.controls![k].id.toUpperCase()] : [])).join(', ')];
+    case 'shadow':
+      return answer.split(',').map((x, k) => `${name('thing', PARTS[k])}: ${name(PARTS[k], x)}`);
     default:
       return [answer];
   }
@@ -121,6 +124,12 @@ export function textKeys(c: ChapterDef): Set<string> {
     if (verb === 'mirrors') {
       for (const x of [...MINE_ROOMS, 'lamp', 'deep']) add(`${key}.room.${x}`);
       for (const x of LEANS) add(`${key}.lean.${x}`);
+    }
+    if (verb === 'shadow') {
+      for (const p of PARTS) {
+        add(`${key}.thing.${p}`);
+        for (const x of SHADES[p]) add(`${key}.${p}.${x}`);
+      }
     }
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);

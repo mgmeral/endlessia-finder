@@ -1,5 +1,5 @@
 import type { ChapterContent } from '../../puzzle/model';
-import type { IsoCell, IsoItem, WallArt, WallSpec } from '../../world/iso/types';
+import type { Gloom, IsoCell, IsoItem, WallArt, WallSpec } from '../../world/iso/types';
 import type { RoomKind } from '../../world/types';
 
 /**
@@ -32,6 +32,12 @@ export const art = (wall: 'ne' | 'nw', at: number, z: number, asset: string, iid
 });
 export const WALL: WallSpec = { kind: 'wall', door: 0 };
 export const door = (at: number): WallSpec => ({ kind: 'door', door: at });
+
+/** The player's own lantern on the floor of a dark room. */
+export const lantern = (i: number, j: number) => item('stormLantern', i, j, 6, 6, null);
+/** The dark of a room that nobody has lit yet: only the lanterns among its things light what is right beside them. */
+export const dark = (level: number, items: readonly IsoItem[], ...more: Gloom['lights']): Gloom | undefined =>
+  level ? { level, lights: [...items.filter((o) => o.kind === 'stormLantern').map((o) => ({ i: o.i + 3, j: o.j + 3, z: 14, r: 92 })), ...more] } : undefined;
 
 /** What a chapter says about one of its rooms. */
 export type RoomParts = Pick<IsoCell, 'ne' | 'nw' | 'wall' | 'floor' | 'items' | 'art' | 'gloom'>;

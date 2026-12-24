@@ -296,6 +296,17 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M57 15c3.4 4.6 4.4 6.6 4.4 8.6a4.4 4.4 0 0 1 -8.8 0c0 -2 1 -4 4.4 -8.6z" fill="#f0c040" strokeWidth="2" />
     </g>
   ),
+  'item-pin-cap': (
+    <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M12 34V50C12 56 40 56 40 50V34" fill="#c9a14a" />
+      <path d="M12 43C16 48 36 48 40 43" fill="none" strokeWidth="1.8" />
+      <ellipse cx="26" cy="32" rx="14" ry="10" fill="#f0c85a" />
+      <ellipse cx="26" cy="32" rx="8.4" ry="5.8" fill="#d8ac40" strokeWidth="1.8" />
+      <circle cx="26" cy="32" r="2.2" fill="#fff6c8" />
+      <path d="M29.6 29.4L52 8M30.4 31.4L58 18" fill="none" stroke="#ffd23c" strokeWidth="3" />
+      <path d="M17 50V46" fill="none" stroke="#fff0b8" strokeWidth="3" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
