@@ -1803,6 +1803,152 @@ body {
   }
 }
 
+/* the dance of the bees: a comb with a clock on it, the bees, the map of the garden */
+.m-dance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.m-dance > svg {
+  flex: none;
+  width: 124px;
+}
+.m-dance text,
+.m-garden text {
+  fill: #2f2416;
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-dance text[data-now] {
+  fill: #8a1f1a;
+  font-size: 14px;
+}
+.m-dance-bee {
+  animation: m-dance-bee 1.8s ease-in infinite;
+}
+@keyframes m-dance-bee {
+  from {
+    transform: translateY(24px);
+  }
+  12% {
+    transform: translate(-3px, 16px);
+  }
+  24% {
+    transform: translate(3px, 8px);
+  }
+  36% {
+    transform: translate(-3px, 0);
+  }
+  48% {
+    transform: translate(3px, -8px);
+  }
+  62%,
+  80% {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+.m-bees {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  min-width: 0;
+}
+.m-bees button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 2px 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+}
+.m-bees button[aria-pressed='true'] {
+  border-color: #e2a92f;
+  background: rgb(226 169 47 / 0.28);
+}
+.m-bees button svg {
+  width: 26px;
+}
+.m-bees b {
+  min-width: 13px;
+}
+.m-bees p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+}
+.m-garden {
+  position: relative;
+  margin-top: 8px;
+}
+.m-garden > svg {
+  display: block;
+  width: 100%;
+  max-height: 38vh;
+  touch-action: manipulation;
+}
+.m-garden .m-garden-hour,
+.m-garden .m-garden-flag {
+  fill: #fff2cc;
+}
+.m-garden .m-garden-flag {
+  font-size: 9.5px;
+}
+.m-garden[data-open] {
+  filter: drop-shadow(0 0 10px #ffd98a);
+}
+.m-garden-fly {
+  transform: translate(var(--x), var(--y));
+  animation: m-garden-fly 1.1s ease-in-out;
+}
+@keyframes m-garden-fly {
+  from {
+    transform: none;
+  }
+}
+.m-garden button {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+}
+.m-garden button + button {
+  right: 0;
+  left: auto;
+}
+@media (max-height: 620px) {
+  .m-dance > svg {
+    width: 108px;
+  }
+  .m-garden {
+    margin-top: 4px;
+  }
+  .m-garden > svg {
+    max-height: 36vh;
+  }
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
@@ -2093,6 +2239,8 @@ body {
   .m-overlay,
   .m-shake,
   .m-pulse,
+  .m-dance-bee,
+  .m-garden-fly,
   .m-record-new {
     animation: none;
   }

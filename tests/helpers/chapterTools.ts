@@ -3,6 +3,7 @@ import type { ChapterDef } from '../../shared/content/chapters';
 import { SIGN, type Step } from '../../shared/content/chapters/chapter-018/board';
 import { ROOMS, arrows } from '../../shared/content/chapters/chapter-020/board';
 import { BITS } from '../../shared/content/chapters/chapter-021/board';
+import { PLANTS } from '../../shared/content/chapters/chapter-024/board';
 import { iidOf } from '../../shared/content/chapters/kit';
 import type { LockVerb, PuzzleNode } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
@@ -56,6 +57,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return [answer.toUpperCase().split(',').join(', ')];
     case 'cards':
       return answer.toUpperCase().match(/[A-I],[A-I]/g)!.map((pair) => pair.replace(',', ' + '));
+    case 'dance':
+      return answer.toUpperCase().split(',').map((id, k) => `${k + 1} → ${id}`);
     default:
       return [answer];
   }
@@ -105,6 +108,7 @@ export function textKeys(c: ChapterDef): Set<string> {
     if (verb === 'stamps') for (const x of p.steps!) add(`${key}.city.${x}`);
     if (verb === 'rooms') for (const x of ROOMS) add(`${key}.room.${x}`);
     if (verb === 'film') for (const x of BITS) for (const way of ['on', 'off']) add(`${key}.event.${x}-${way}`);
+    if (verb === 'dance') for (const x of PLANTS) add(`${key}.plant.${x}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

@@ -264,6 +264,15 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M10 57c4 -3 7 -3 11 0M36 57c4 -3 7 -3 11 0" fill="none" stroke="#dff3f2" strokeWidth="2" strokeLinecap="round" />
     </g>
   ),
+  'item-sun': (
+    <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round">
+      <path d="M32 3l5 10l10 -5l1 11l11 1l-5 10l8 7l-10 5l3 11l-11 -1l-3 10l-9 -7l-9 7l-3 -10l-11 1l3 -11l-10 -5l8 -7l-5 -10l11 -1l1 -11l10 5z" fill="#d9a83a" />
+      <circle cx="32" cy="32" r="16" fill="#ffd873" />
+      <path d="M26 27v3M38 27v3" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M24.5 36c3 5.4 12 5.4 15 0" fill="none" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M21 26c1.6 -3.4 4 -5 7 -6" fill="none" stroke="#fff6cf" strokeWidth="2.6" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

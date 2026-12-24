@@ -6,6 +6,7 @@ import { BellPanel } from './BellPanel';
 import { CardsPanel } from './CardsPanel';
 import { ClockPanel } from './ClockPanel';
 import { CordPanel } from './CordPanel';
+import { DancePanel } from './DancePanel';
 import { FilmPanel } from './FilmPanel';
 import { GearPanel } from './GearPanel';
 import { GlassPanel } from './GlassPanel';
@@ -45,4 +46,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   film: { label: 'joinFilm', Panel: FilmPanel },
   cards: { label: 'layCards', Panel: CardsPanel },
   pools: { label: 'openGates', Panel: PoolsPanel },
+  dance: { label: 'readDance', Panel: DancePanel },
 };
