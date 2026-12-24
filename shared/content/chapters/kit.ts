@@ -33,8 +33,11 @@ export const art = (wall: 'ne' | 'nw', at: number, z: number, asset: string, iid
 export const WALL: WallSpec = { kind: 'wall', door: 0 };
 export const door = (at: number): WallSpec => ({ kind: 'door', door: at });
 
+/** What a chapter says about one of its rooms. */
+export type RoomParts = Pick<IsoCell, 'ne' | 'nw' | 'wall' | 'floor' | 'items' | 'art' | 'gloom'>;
+
 /** A room of chapter `chapter` (its id, e.g. `chapter-001`); `seed` keeps the chapters' rooms apart. */
-export function room(chapter: string, seed: number, x: number, y: number, kind: RoomKind, parts: Pick<IsoCell, 'ne' | 'nw' | 'wall' | 'floor' | 'items' | 'art'>): IsoCell {
+export function room(chapter: string, seed: number, x: number, y: number, kind: RoomKind, parts: RoomParts): IsoCell {
   return {
     x,
     y,

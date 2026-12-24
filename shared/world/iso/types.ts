@@ -47,6 +47,12 @@ export interface WallArt {
   p: Record<string, string | number | boolean>;
 }
 
+/** A room without daylight: how black it is (0..1) and the lamps in it, each lighting a round patch of radius `r` px. */
+export interface Gloom {
+  level: number;
+  lights: { i: number; j: number; z: number; r: number }[];
+}
+
 export interface IsoCell {
   x: number;
   y: number;
@@ -65,4 +71,5 @@ export interface IsoCell {
   story: Story;
   /** Real-world landmark key (see landmarks.ts) when this cell is one. */
   landmark?: string;
+  gloom?: Gloom;
 }

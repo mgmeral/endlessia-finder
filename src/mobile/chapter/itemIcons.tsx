@@ -285,6 +285,17 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M50 14c5 -4 9 -3 11 0c-3 4 -8 4 -11 0z" fill="#6aa648" strokeWidth="2" />
     </g>
   ),
+  'item-oil-can': (
+    <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M24 30C24 18 36 20 54 9" fill="none" strokeWidth="6.4" />
+      <path d="M24 30C24 18 36 20 54 9" fill="none" stroke="#e2c67c" strokeWidth="2.6" />
+      <path d="M18 28H31L35 38H14Z" fill="#c9a14a" />
+      <path d="M8 38H41V54C41 57 39 59 36 59H13C10 59 8 57 8 54Z" fill="#e2b13c" />
+      <path d="M8 46H41" fill="none" strokeWidth="1.8" />
+      <path d="M14 42V53" fill="none" stroke="#fff0b8" strokeWidth="3" />
+      <path d="M57 15c3.4 4.6 4.4 6.6 4.4 8.6a4.4 4.4 0 0 1 -8.8 0c0 -2 1 -4 4.4 -8.6z" fill="#f0c040" strokeWidth="2" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

@@ -1,6 +1,6 @@
 import { Application, CanvasSource, Container, Sprite, Texture, TilingSprite } from 'pixi.js';
 import { ROOM, WALL_H } from '../../shared/world/iso/plan';
-import type { IsoCell, IsoPerson } from '../../shared/world/iso/types';
+import type { Gloom, IsoCell, IsoPerson } from '../../shared/world/iso/types';
 import { cellKey, hash } from '../../shared/world';
 import type { CellSource } from '../engine/sources';
 import { BAKE_OX, BAKE_OY, FLAT_KINDS, artSize, bakeRoom } from './bake';
@@ -288,6 +288,35 @@ function fogMask(floorOnly = false): Texture {
   return fogMaskTex;
 }
 
+/** The dark of a room without daylight, with warm holes in it where its lamps are. */
+function gloomTex({ level, lights }: Gloom): Texture {
+  const at = lights.map((l) => ({ x: ROOM_W / 2 + 8 + 2 * (l.i - l.j), y: WALL_H + 8 + l.i + l.j - l.z, r: l.r }));
+  return tex(
+    canvas(ROOM_W + 16, ROOM_H + WALL_H + 16, (ctx) => {
+      const img = ctx.createImageData(ROOM_W + 16, ROOM_H + WALL_H + 16);
+      const [cx, top] = [ROOM_W / 2 + 8, WALL_H + 8];
+      for (let y = 8; y <= top + ROOM_H; y++) {
+        const half = 2 * (y < top + ROOM_H / 2 ? Math.min(ROOM_H / 2, y - 7) : top + ROOM_H - y);
+        for (let x = cx - half; x < cx + half; x++) {
+          let dark = 1;
+          for (const l of at) {
+            const d = Math.hypot(x - l.x, (y - l.y) * 1.35) / l.r;
+            if (d < 1) dark *= d * d * (3 - 2 * d);
+          }
+          // in steps, like the rest of the picture
+          const k = (y * img.width + x) * 4;
+          const s = Math.round(dark * 10 + (((x >> 1) + (y >> 1)) & 1) * 0.5 - 0.25) / 10;
+          img.data[k] = 255 - 249 * Math.min(1, s * 2);
+          img.data[k + 1] = 170 - 161 * Math.min(1, s * 2);
+          img.data[k + 2] = 80 - 58 * Math.min(1, s * 2);
+          img.data[k + 3] = 255 * (0.1 + (level - 0.1) * Math.max(0, s));
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }),
+  );
+}
+
 /** How far each room's things have been drawn into the sprite cache. */
 const drawn = new WeakMap<IsoCell, number>();
 /** Draws a few things of a room per frame, so that opening it never stops the screen for long (share: ms). */
@@ -318,6 +347,7 @@ class RoomView {
   private shut: Container[] = [];
   private floorClip: Sprite | null = null;
   private bg: Sprite;
+  private gloom: Texture | null = null;
   monument: Sprite | null = null;
   /** Rolled fresh every time the room is built, so coming back brings new people, weather and story. */
   readonly weather: Weather | null;
@@ -406,6 +436,12 @@ class RoomView {
         if (sz) this.arts.push({ id: `a${k}`, wall: a.wall, at: a.at, z: a.z, w: sz.w, h: sz.h });
       });
     if (visit) this.addWeather();
+    if (room.gloom) {
+      const gloom = new Sprite((this.gloom = gloomTex(room.gloom)));
+      gloom.position.set(-ROOM_W / 2 - 8, -WALL_H - 8);
+      gloom.zIndex = 9e8;
+      this.container.addChild(gloom);
+    }
     if (!explored) {
       this.fog = new TilingSprite({ texture: fogTex, width: ROOM_W + 16, height: ROOM_H + WALL_H + 16 });
       this.fog.position.set(-ROOM_W / 2 - 8, -WALL_H - 8);
@@ -676,6 +712,7 @@ class RoomView {
   destroy() {
     this.container.destroy({ children: true });
     this.bake.destroy(true);
+    this.gloom?.destroy(true);
   }
 }
 
