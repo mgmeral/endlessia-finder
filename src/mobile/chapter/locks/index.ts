@@ -15,6 +15,7 @@ import { LampPanel } from './LampPanel';
 import { MapPanel } from './MapPanel';
 import { MazePanel } from './MazePanel';
 import { MirrorPanel } from './MirrorPanel';
+import { MoodPanel } from './MoodPanel';
 import { PlacePanel } from './PlacePanel';
 import { PlatePanel } from './PlatePanel';
 import { PointsPanel } from './PointsPanel';
@@ -57,4 +58,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   shadow: { label: 'castShadow', Panel: ShadowPanel },
   pour: { label: 'measureSyrup', Panel: PourPanel },
   fly: { label: 'takeOff', Panel: FlyPanel },
+  moods: { label: 'touchLamps', Panel: MoodPanel },
 };

@@ -324,6 +324,16 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M21 41C23 47 28 49.6 35 49.6C44 49.6 50 45 52.6 38M36.6 30C36.4 25 39 23 38 18.6" fill="none" stroke="#a8641c" strokeWidth="2.4" strokeDasharray="3.4 4.4" />
     </g>
   ),
+  'item-wing-nut': (
+    <g stroke={INK} strokeWidth="3.4" strokeLinejoin="round">
+      <path d="M25 36C20 32 8 30 6 18C5 10 13 7 18 12C23 17 25 25 28 30Z" fill="#f0cc6a" />
+      <path d="M39 36C44 32 56 30 58 18C59 10 51 7 46 12C41 17 39 25 36 30Z" fill="#d9b04c" />
+      <path d="M20 34H44L47 53H17Z" fill="#e4bc58" />
+      <ellipse cx="32" cy="34" rx="12" ry="5" fill="#f8e09a" />
+      <ellipse cx="32" cy="34" rx="5.4" ry="2.2" fill={INK} strokeWidth="1.6" />
+      <path d="M26 42V50M38 42V50" stroke="#94712c" strokeWidth="2.4" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
