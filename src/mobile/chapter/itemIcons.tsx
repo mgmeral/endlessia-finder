@@ -244,6 +244,16 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M43 44l9 -4.5" stroke="#c07a4e" strokeWidth="2.4" strokeLinecap="round" />
     </g>
   ),
+  'item-shuttle': (
+    <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" transform="rotate(-24 32 32)">
+      <path d="M2 32C12 18 52 18 62 32C52 46 12 46 2 32z" fill="#b97f4c" />
+      <path d="M14 32C20 25 44 25 50 32C44 39 20 39 14 32z" fill="#4a2f1c" />
+      <rect x="21" y="28" width="22" height="8" rx="2.5" fill="#c8463c" />
+      <path d="M26 28v8M31 28v8M36 28v8" stroke="#8a2822" strokeWidth="1.6" />
+      <path d="M2 32h4M58 32h4" stroke="#d8dde1" strokeWidth="3" strokeLinecap="round" />
+      <path d="M22 41.4c1.6 -2 3.2 -2 4.8 0s3.2 2 4.8 0s3.2 -2 4.8 0" fill="none" stroke="#f3dcb4" strokeWidth="1.8" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

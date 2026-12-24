@@ -53,6 +53,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return answer.split(',').map((doors) => arrows(Number(doors)));
     case 'film':
       return [answer.toUpperCase().split(',').join(', ')];
+    case 'cards':
+      return answer.toUpperCase().match(/[A-I],[A-I]/g)!.map((pair) => pair.replace(',', ' + '));
     default:
       return [answer];
   }

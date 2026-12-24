@@ -3,6 +3,7 @@ import type { LockVerb } from '../../../../shared/puzzle/model';
 import type { MobileStrings } from '../../strings';
 import { Keypad } from '../panels';
 import { BellPanel } from './BellPanel';
+import { CardsPanel } from './CardsPanel';
 import { ClockPanel } from './ClockPanel';
 import { CordPanel } from './CordPanel';
 import { FilmPanel } from './FilmPanel';
@@ -41,4 +42,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   stamps: { label: 'setStamps', Panel: StampPanel },
   rooms: { label: 'setRooms', Panel: RoomPanel },
   film: { label: 'joinFilm', Panel: FilmPanel },
+  cards: { label: 'layCards', Panel: CardsPanel },
 };
