@@ -31,14 +31,14 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 | **SEC-007** gece temizliği | ✅ 2026-12-05, yerel; yayına alınmadı | `docs/mobile/SEC-007-IMPLEMENTATION-REPORT.md` |
 | **NATIVE-VAL-001 / Android (MuMu emülatörü)** | ◐ APK derlendi ve kuruldu; A1–A13, A15, A17 geçti; A14 kısmi; A16 kaldı (bilinen T-1). Ara öneri: Go (emülatör, koşullu). Gerçek cihaz testi **değil**. | MOB-001 raporu, "NATIVE-VAL-001" bölümü |
 
-## 2.0 Kaldığımız yer (2026-12-24): YİRMİ BÖLÜM
+## 2.0 Kaldığımız yer (2026-12-24): YİRMİ BEŞ BÖLÜM, YOLUN YARISI
 
-- **Bölüm 1–20 bitti.** İlk hikâye (1–10) tamam; ikinci hikâye "Meridian'ı kim kurdu?" Bölüm 11'de başladı, Bölüm 20'de mimarın yüzü göründü. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve Bölüm 21'e açılan kapı: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
-- **Dallar:** Bölüm 1–15 `main`'de ve GitHub'da. Bölüm 16–20 bitti; yalnızca bu bilgisayarda, `bolum-16-20` dalında. Gönderilmedi.
+- **Bölüm 1–25 bitti.** İlk hikâye (1–10) ve ikinci hikâye "Meridian'ı kim kurdu?" (11–20) tamam. Üçüncü hikâye "Işığı kim yakıyor?" Bölüm 21'de başladı. Bölüm 25'in sonunda yer değişir: 26'dan sonra oyuncu lambayla önde yürür, ışık bekçisi bir oda arkadan gelir. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve ışık bekçisi: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
+- **Dallar:** Bölüm 1–20 `main`'de ve GitHub'da. Bölüm 21–25 bitti; yalnızca bu bilgisayarda, `bolum-21-25` dalında. Gönderilmedi.
 - **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
 - **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
-- **On yedi kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar, vitray, dişliler, adımlar, damgalar, maket.
-- Bölüm 4–20 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
+- **Yirmi iki kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar, vitray, dişliler, adımlar, damgalar, maket, film, kartlar, havuzlar, arı dansı, labirent.
+- Bölüm 4–25 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
 - Aşağıdaki bölümler (§2.1 ve sonrası) o günkü durumu anlatır.
 
 ## 2.1 Önceki durum (2026-12-05, akşam): DİKEY DİLİM
@@ -154,6 +154,18 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 
 ## 4. Kararlar
 
+**2026-12-24, Bölüm 21–25:** Yeni ana soru "Işığı kim yakıyor?".
+
+| Bölüm | Mekân | Kilit |
+|---|---|---|
+| 21 | Eski sinema | Kesilmiş film parçalarını sıraya dizmek |
+| 22 | Dokuma atölyesi | Delikli kartlarla eksik deseni dokutmak |
+| 23 | Kanal havuzları | Kapakları açıp tekneyi yukarı çıkarmak |
+| 24 | Arıcının evi | Arı dansından çiçeği bulmak |
+| 25 | Labirent bahçe | Dönen çit kapılarıyla ortaya yol açmak |
+
+Işık bekçisinin kim olduğu henüz kararlaştırılmadı; sıradaki hikâye kararı bu.
+
 **2026-12-24, Bölüm 16–20:**
 
 | Bölüm | Mekân | Kilit |
@@ -188,10 +200,10 @@ Mimarın yüzü Bölüm 20'de, adı Bölüm 50'de ortaya çıkar.
 ## 6. Sıradaki adımlar
 
 **Şimdi (2026-12-24):**
-1. Bölüm 4–20'yi PO oynar; takıldığı yerler düzeltilir.
-2. Yirmi bölümü telefonda denemek: dokunma, yazı boyu, hız.
-3. `bolum-16-20` dalını göndermek ve `main`'e almak (PO isteyince).
-4. Bölüm 21 ve sonrası: mekânları ve kilitleri PO seçer.
+1. Bölüm 4–25'i PO oynar; takıldığı yerler düzeltilir.
+2. Yirmi beş bölümü telefonda denemek: dokunma, yazı boyu, hız.
+3. `bolum-21-25` dalını göndermek ve `main`'e almak (PO isteyince).
+4. Bölüm 26 ve sonrası: ışık bekçisinin kim olduğunu, mekânları ve kilitleri PO seçer.
 5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
 
 **Eski liste (2026-12-05):**

@@ -29,8 +29,8 @@ export default defineConfig({
           include: ['tests/**/*.test.ts'],
           exclude: ['tests/worker/**'],
           environment: 'node',
-          // world generation is CPU-bound but fast; a generous ceiling keeps slow machines from flaking
-          testTimeout: 20_000,
+          // CPU-bound: 300 games of every chapter; a generous ceiling keeps busy machines from flaking
+          testTimeout: 60_000,
         },
       },
       {

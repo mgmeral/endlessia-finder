@@ -70,6 +70,22 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 
 - **Bölüm 21 için kapı:** Maketin yirmi odası aydınlık. Örtünün altında bir ışık daha yanıp sönüyor; yirmi birinci kayıt orada. Öbür otuz oda hâlâ örtünün altında.
 
+**Üçüncü hikâye (Bölüm 21'den başlar): Işığı kim yakıyor?**
+- **Işık bekçisi:** Oyuncudan hep bir oda önde yürüyen, tanımadığımız biri var. Lambaları o yakar, vitrinin tozunu o alır, sonra ayak sesini duyup çıkar. Her bölümün sonunda bir mektup bırakır; mürekkep hep ıslaktır. İmza yerinde küçük bir alev vardır.
+- **Mektup kuralı:** Her mektup ışık bekçisi hakkında bir iz verir ve sonraki kaydın yerini söyler. Adını sormamamızı ister. Metinler cinsiyetini söylemez.
+- **Oda kuralı:** Kilitli odada ışık bekçisinin az önce orada olduğu görülür (basamaklı tabure, küçük eldivenler, solda duran kaşık). Bu izler birbirini tutmalıdır.
+- **Kim olduğu henüz söylenmedi.** Bölüm 21–25'in izleri: kısa boylu, solak, artık genç değil; mimarı tanıyor; çocukken altından dere geçen bir evde uyudu.
+
+| Bölüm | Mektubun anlattığı |
+|---|---|
+| 21 | Yirmi odadır lambaları o yakıyor, oyuncudan bir oda önde. Yüzünü saklamayı, kulağının arkasında kalem olan eski bir dosttan öğrendi. |
+| 22 | Çocukken ustanın yanına oturdu, altına iki kalın kitap kondu. Düğümü sola atar. Her kayıtta halıya bir kare dokur; elli kare olunca halı biter. |
+| 23 | Işık niye yanıyor: oyuncu çıkınca oda kararmasın, hiç kimse gelmemiş gibi olmasın diye. Küçükken su sesiyle uyurdu. |
+| 24 | Bu yıl yalnızca yirmi beş mum aldı. Ortadaki evde bekleyeceğine söz verdi. |
+| 25 | Sözünü tuttu ama ayak sesini duyunca pencereden çıktı. Elli lambanın yirmi beşini yaktı; gerisini oyuncu yakacak. |
+
+- **Bölüm 26 için kapı ve dönüş:** Arka kapıda 26 yazar; o kapıyı kimse açmadı. Oyuncuya yanmamış bir lamba kalır. **Bundan sonra oyuncu önde yürür, ışık bekçisi bir oda arkadan gelir.** Bölüm 26'dan sonra odalar karanlık bulunur, ışığı oyuncu yakar.
+
 ### 3.3 Bölümler
 
 | No | Başlık | Mekân | Asıl kilit | Koleksiyon |
@@ -94,6 +110,11 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 | 18 | Unutkan Ördek | Oyuncakçı dükkânı | Kurmalı ördeğe adımlarını öğretip onu kapıya yürütmek | Çizgili topaç |
 | 19 | Bekleyen Mektup | Pul ve posta müzesi | Damgalara bakıp mektubun gezdiği şehirleri sıralamak | Mavi kuşlu pul |
 | 20 | Açık Kapı | Mimarın evi | Maketin odalarını döndürüp ışığı hepsine ulaştırmak | Kısa kurşun kalem |
+| 21 | Kesik Film | Eski sinema | Kesilmiş film parçalarını sıraya dizmek | Kedinin baktığı kare |
+| 22 | Yarım Halı | Dokuma atölyesi | Delikli kartları dizip eksik deseni dokutmak | Mavi nazar boncuğu |
+| 23 | Yokuş Yukarı Giden Kanal | Kanal havuzları | Kapakları doğru sırayla açıp havuzları eşitlemek | Şişedeki mesaj |
+| 24 | Arı Ne Dedi? | Arıcının evi | Dört arının dansından çiçekleri bulmak | Arı karnesi |
+| 25 | Çitlerin Ortası | Labirent bahçe | Dönen çit kapılarını ayarlayıp ortadaki eve yol açmak | Salyangozun oda anahtarı |
 
 Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski bölümleri hatırlaması gerekmez; gereken her bilgi salonda ve günlükte durur.
 
@@ -105,7 +126,7 @@ Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski böl�
 | Orta | 1 (sonu), 3–5 | 2–3 | Birden fazla alan | İki belgeyi birleştir | Sembol tablosu + yazıt → kod |
 | Zor | 6–9 | 3+ | Dört oda | Üç belgeyi birleştir, küçük bir hesap ya da eleme yap | Fatura + levha + kural → disklerin ağırlığı |
 | Final | 10 | 4+ | Beş oda | Birbirini açan dört kilit, önceki kayıtlardan izler | Portreler → saat → ayna → kod |
-| Zor | 11–20 | 3+ | Dört oda + kilitli oda | Belgelerden eleme; eksik ya da değişmiş bir bilgiyi bulma | İki hat planı + makasçının defteri → tek açık yol |
+| Zor | 11–25 | 3+ | Dört oda + kilitli oda | Belgelerden eleme; eksik ya da değişmiş bir bilgiyi bulma | İki hat planı + makasçının defteri → tek açık yol |
 
 **Adalet kuralları** (çözücü testi ve içerik incelemesiyle doğrulanır):
 1. Her cevap oyun içi bilgiden türetilebilir. Dış bilgi gerekmez.
@@ -123,11 +144,11 @@ Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski böl�
 | `environmental-reveal` | Bir eşyayı ortamdaki bir hedefe uygular | Eşya envanterde mi, hedef doğru mu. Reveal payload'u döner. | ✔ mercekle yazıt |
 | `symbol-cipher` | Sembolleri sayılara ya da harflere çevirir (çıkarım düğümü). İsteğe bağlı olarak sembol dizisi gönderir. | Bağlı kilit çözüldüğünde tamamlanır; gönderim varsa dizi karşılaştırılır | ✔ (çıkarım) |
 | `numeric-lock` | N haneli kod girer | Cevap sırla eşleşiyor mu (sabit zamanlı) | ✔ arşiv kilidi |
-| `mechanical` | Birkaç parçayı doğru konuma getirir (saat, kuklalar, bitkiler, harita, portreler, kordonlar, camlar, makaslar, vitray, dişliler) | Son konfigürasyon hedefle eşleşiyor mu | — (Bölüm 4, 5, 7, 9, 10, 11, 13, 15, 16, 17) |
+| `mechanical` | Birkaç parçayı doğru konuma getirir (saat, kuklalar, bitkiler, harita, portreler, kordonlar, camlar, makaslar, vitray, dişliler, çit kapıları) | Son konfigürasyon hedefle eşleşiyor mu | — (Bölüm 4, 5, 7, 9, 10, 11, 13, 15, 16, 17, 25) |
 | `signal` | Bir çağrıyı kısa ve uzun ışıkla gönderir | Işık dizisi eşleşiyor mu | — (Bölüm 6) |
 | `balance` | Diskleri asıp istenen ağırlığı kurar | Seçilen diskler hedefi veriyor mu | — (Bölüm 8) |
 | `sequence` | Adımları ipuçlarından çıkan sırayla yapar (Bölüm 3: renkli vanalar) | Dizi eşleşiyor mu | — (Bölüm 3) |
-| `row` | Bir diziyi kurar; aynı adım birden fazla kez gelebilir (çan vuruşları, harfler, adımlar, şehirler, odaların kapıları) | Dizi eşleşiyor mu | — (Bölüm 12, 14, 18, 19, 20) |
+| `row` | Bir diziyi kurar; aynı adım birden fazla kez gelebilir (çan vuruşları, harfler, adımlar, şehirler, odaların kapıları, film parçaları, kartlar, kapaklar, çiçekler) | Dizi eşleşiyor mu | — (Bölüm 12, 14, 18–24) |
 | `multi-stage` | Alt puzzle'ları sırayla çözer | Her aşama kendi tipine göre doğrulanır | Kullanılmıyor: Bölüm 10 bunu birbirini açan ayrı puzzle'larla yapar |
 
 Kilidin paneli `verb` ile seçilir (`shared/puzzle/model.ts`), paneller `src/mobile/chapter/locks/` altındadır:
@@ -151,6 +172,11 @@ Kilidin paneli `verb` ile seçilir (`shared/puzzle/model.ts`), paneller `src/mob
 | `steps` | Kurmalı ördek: tambura adım pimleri takma | 18 |
 | `stamps` | Zarf ve damgalar: şehirleri sıraya koyma | 19 |
 | `rooms` | Maket: odaları çeyrek tur döndürme | 20 |
+| `film` | Kurgu masası: film parçalarını sıraya koyup oynatma | 21 |
+| `cards` | Halı tezgâhı: delikli kartları dizip dokutma | 22 |
+| `pools` | Kapak masası: su kapaklarını sırayla açma | 23 |
+| `dance` | Bahçe masası: arının dansını okuyup çiçeğe bayrak dikme | 24 |
+| `maze` | Labirent masası: çit kapılarını çeyrek tur döndürme | 25 |
 
 Bir belgenin üstünde resim de durabilir (`documents[].picture`, çizimi `src/mobile/chapter/photo.tsx` içinde; Bölüm 20'nin portresi).
 
