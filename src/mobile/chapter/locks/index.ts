@@ -8,6 +8,7 @@ import { ClockPanel } from './ClockPanel';
 import { CordPanel } from './CordPanel';
 import { DancePanel } from './DancePanel';
 import { FilmPanel } from './FilmPanel';
+import { FlyPanel } from './FlyPanel';
 import { GearPanel } from './GearPanel';
 import { GlassPanel } from './GlassPanel';
 import { LampPanel } from './LampPanel';
@@ -55,4 +56,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   mirrors: { label: 'turnMirrors', Panel: MirrorPanel },
   shadow: { label: 'castShadow', Panel: ShadowPanel },
   pour: { label: 'measureSyrup', Panel: PourPanel },
+  fly: { label: 'takeOff', Panel: FlyPanel },
 };

@@ -316,6 +316,14 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M12 38C12 34 14 32 17 31M40 38C40 34 42 32 45 31" fill="none" stroke="#ffffff" strokeWidth="2.6" />
     </g>
   ),
+  'item-duck-patch': (
+    <g stroke={INK} strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M8 27L18 23C18 14 24 9 31 9C39 9 44 15 43 22C42 27 40 29 40 32C46 33 52 31 58 26C59 42 52 55 34 55C20 55 13 47 14 39C15 34 18 32 19 30Z" fill="#ffd23c" />
+      <path d="M8 27L18 23C18 26 18.6 28 19 30Z" fill="#f08a3a" />
+      <circle cx="29" cy="19" r="1.6" fill={INK} strokeWidth="2.4" />
+      <path d="M21 41C23 47 28 49.6 35 49.6C44 49.6 50 45 52.6 38M36.6 30C36.4 25 39 23 38 18.6" fill="none" stroke="#a8641c" strokeWidth="2.4" strokeDasharray="3.4 4.4" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

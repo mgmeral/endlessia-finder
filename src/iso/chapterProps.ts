@@ -32,6 +32,7 @@ import { CHAPTER_025_PROPS } from './chapters/chapter025';
 import { CHAPTER_026_PROPS } from './chapters/chapter026';
 import { CHAPTER_027_PROPS } from './chapters/chapter027';
 import { CHAPTER_028_PROPS } from './chapters/chapter028';
+import { CHAPTER_029_PROPS } from './chapters/chapter029';
 import { BRASS, HOLE, NAVY, STEEL, glint, lift, prop, type PropSet } from './chapters/kit';
 import { faceLabel } from './furniture-kit';
 import { h2, px, shade } from './raster';
@@ -638,6 +639,7 @@ const PROPS: PropSet = {
   ...CHAPTER_026_PROPS,
   ...CHAPTER_027_PROPS,
   ...CHAPTER_028_PROPS,
+  ...CHAPTER_029_PROPS,
 };
 
 export const chapterSprite = (it: IsoItem): KitSprite | null => PROPS[it.kind]?.(it) ?? null;

@@ -8,6 +8,7 @@ import { MARKS, WAYS } from '../../shared/content/chapters/chapter-025/board';
 import { LEANS, ROOMS as MINE_ROOMS } from '../../shared/content/chapters/chapter-026/board';
 import { PARTS, SHADES } from '../../shared/content/chapters/chapter-027/board';
 import { SYRUPS, VESSELS } from '../../shared/content/chapters/chapter-028/board';
+import { STOPS } from '../../shared/content/chapters/chapter-029/board';
 import { iidOf } from '../../shared/content/chapters/kit';
 import type { LockVerb, PuzzleNode } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
@@ -70,6 +71,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return answer.split(',').map((x, k) => `${name('thing', PARTS[k])}: ${name(PARTS[k], x)}`);
     case 'pour':
       return [name('syrup', answer.split(',')[0]), `${answer.split(',')[1]} ${lang === 'tr' ? 'kaşık' : 'spoons'}`];
+    case 'fly':
+      return answer.split(',').map((x) => name('place', x));
     default:
       return [answer];
   }
@@ -138,6 +141,7 @@ export function textKeys(c: ChapterDef): Set<string> {
       for (const x of SYRUPS) add(`${key}.syrup.${x}`);
       for (const x of VESSELS) add(`${key}.vessel.${x}`);
     }
+    if (verb === 'fly') for (const x of [...STOPS, 'hangar']) add(`${key}.place.${x}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

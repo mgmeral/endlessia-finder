@@ -2189,6 +2189,62 @@ body {
   transition: transform 0.45s ease-in-out;
 }
 
+/* the flight: the land from above, a balloon, and three things one can do about the wind */
+.m-fly {
+  width: 100%;
+  max-width: calc(46vh * 1.2);
+  margin: 0 auto;
+}
+.m-fly > svg {
+  display: block;
+  width: 100%;
+}
+.m-fly text {
+  font-size: 7.6px;
+  font-weight: 700;
+}
+.m-fly .m-fly-height {
+  font-size: 10px;
+}
+.m-fly-balloon {
+  transition: transform 0.45s ease-in-out;
+}
+.m-fly[data-open] {
+  filter: drop-shadow(0 0 10px #ffd98a);
+}
+.m-fly-moves {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.m-fly-moves button {
+  min-width: 0;
+  min-height: 48px;
+  padding: 2px 0;
+  border: 2px solid #8a6a3a;
+  border-radius: 10px;
+  background: #fff2cc;
+  color: #2f2416;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.m-fly-moves button:disabled {
+  opacity: 0.4;
+}
+.m-fly-moves b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.1;
+}
+.m-fly-state {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
@@ -2494,7 +2550,8 @@ body {
   .m-maze-gate,
   .m-mirrors-glass,
   .m-shadow-thing,
-  .m-pour-syrup {
+  .m-pour-syrup,
+  .m-fly-balloon {
     transition: none;
   }
 }
