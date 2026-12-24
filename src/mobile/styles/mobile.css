@@ -1949,6 +1949,70 @@ body {
   }
 }
 
+/* the hedge maze: a plan, with a round button on the post of every gate */
+.m-maze {
+  position: relative;
+  width: 100%;
+  max-width: calc(50vh * 0.93);
+  margin: 0 auto;
+}
+.m-maze > svg {
+  display: block;
+  width: 100%;
+}
+.m-maze text {
+  fill: #2f2416;
+  font-size: 7.8px;
+  font-weight: 700;
+}
+.m-maze .m-maze-in {
+  fill: currentColor;
+  font-size: 11px;
+}
+.m-maze-gate {
+  transition: transform 0.35s ease-in-out;
+}
+.m-maze button {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font: inherit;
+}
+.m-maze button span {
+  display: block;
+  width: 26px;
+  margin: auto;
+  border: 2px solid #1f4424;
+  border-radius: 50%;
+  background: #fff2cc;
+  color: #2f2416;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.m-maze[data-open] {
+  filter: drop-shadow(0 0 10px #ffd98a);
+}
+.m-maze-way {
+  fill: none;
+  stroke: #c8323c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: m-maze-way 0.7s ease-out;
+}
+@keyframes m-maze-way {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
@@ -2241,13 +2305,15 @@ body {
   .m-pulse,
   .m-dance-bee,
   .m-garden-fly,
+  .m-maze-way,
   .m-record-new {
     animation: none;
   }
   .m-tank-water,
   .m-wheel svg,
   .m-hoist-cabin,
-  .m-hoist-stack {
+  .m-hoist-stack,
+  .m-maze-gate {
     transition: none;
   }
 }

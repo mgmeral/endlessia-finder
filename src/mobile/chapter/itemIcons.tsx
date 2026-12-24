@@ -273,6 +273,18 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M21 26c1.6 -3.4 4 -5 7 -6" fill="none" stroke="#fff6cf" strokeWidth="2.6" strokeLinecap="round" />
     </g>
   ),
+  'item-shears': (
+    <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M30 34L38 6C44 12 42 24 36 37Z" fill="#c9d4dc" />
+      <path d="M34 34L26 6C20 12 22 24 28 37Z" fill="#e6eef2" />
+      <path d="M29 36L18 50M35 36L46 50" fill="none" strokeWidth="6.4" />
+      <path d="M29 36L18 50M35 36L46 50" fill="none" stroke="#8f9aa2" strokeWidth="2.6" />
+      <path d="M18 49L12 59M46 49L52 59" fill="none" strokeWidth="11" />
+      <path d="M18 49L12 59M46 49L52 59" fill="none" stroke="#c8463c" strokeWidth="6.6" />
+      <circle cx="32" cy="35" r="4" fill="#d9a83a" />
+      <path d="M50 14c5 -4 9 -3 11 0c-3 4 -8 4 -11 0z" fill="#6aa648" strokeWidth="2" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
