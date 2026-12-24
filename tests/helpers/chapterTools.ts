@@ -1,5 +1,6 @@
 /** What the tests of all chapters share: the text keys a chapter uses, its locks, and an answer as a player reads it. */
 import type { ChapterDef } from '../../shared/content/chapters';
+import { SIGN, type Step } from '../../shared/content/chapters/chapter-018/board';
 import { iidOf } from '../../shared/content/chapters/kit';
 import type { LockVerb, PuzzleNode } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
@@ -42,6 +43,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return answer.split(',').map((id) => name('pane', id));
     case 'gears':
       return answer.split(',').flatMap((v, k) => (v === 'off' ? [] : [`${lock.controls![k].id} → ${v}`]));
+    case 'steps':
+      return [answer.split(',').map((step) => SIGN[step as Step]).join(' ')];
     default:
       return [answer];
   }

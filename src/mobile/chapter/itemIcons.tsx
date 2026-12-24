@@ -198,6 +198,18 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M16 24c4-8 11-10 17-10-2 4-7 3-9 7-2 4-5 5-8 3zM40 48c4-1 7-4 9-8 1 5-3 10-9 8z" fill="#fbf4e2" />
     </g>
   ),
+  // the winding key of the duck: two ears like a butterfly, a small duck scratched in
+  'item-duck-key': (
+    <g stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M32 30C25 12 6 8 5 22c-1 13 17 15 27 8zM32 30C39 12 58 8 59 22c1 13-17 15-27 8z" fill="#d9ae4e" />
+      <circle cx="17" cy="22" r="5" fill="#241d15" />
+      <circle cx="47" cy="22" r="5" fill="#241d15" />
+      <path d="M28 26h8v32h-8z" fill="#c4953a" />
+      <path d="M36 46h8v5h-4v5h-4z" fill="#c4953a" />
+      <ellipse cx="32" cy="29" rx="8.5" ry="8" fill="#e6c36a" />
+      <path d="M26.5 28.6c1.6 1 2.4 0.4 2.2-1.4a2.1 2.1 0 1 1 3.8 0.6c1.6 0.8 3.6 0.6 5-0.6 0.4 3.6-1.6 5.6-4.4 5.6-3 0-5-1.6-6.6-4.2z" fill="#7a5a1c" stroke="none" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

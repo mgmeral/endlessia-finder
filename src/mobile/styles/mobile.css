@@ -1277,6 +1277,139 @@ body {
   line-height: 1.1;
 }
 
+/* the toy town: the board, the drum with its pegs, the three moves */
+.m-town {
+  display: block;
+  width: 100%;
+  max-width: min(300px, 38vh);
+  margin: 0 auto;
+  border-radius: 8px;
+  user-select: none;
+}
+.m-town-duck {
+  transition: transform 0.28s ease-in-out;
+}
+.m-town-bump {
+  animation: m-town-bump 0.4s ease-out;
+}
+@keyframes m-town-bump {
+  40% {
+    transform: translateY(-8px);
+  }
+}
+.m-town-num circle {
+  fill: #ffffff;
+  stroke: #241a12;
+  stroke-width: 1.4;
+}
+.m-town-num text {
+  text-anchor: middle;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #241a12;
+}
+.m-drum {
+  display: grid;
+  gap: 4px;
+}
+.m-peg {
+  position: relative;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--m-line);
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.3);
+  color: #ffffff;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+.m-peg[data-step='go'],
+.m-step[data-step='go'] b {
+  background: #3f7a3a;
+}
+.m-peg[data-step='left'],
+.m-step[data-step='left'] b {
+  background: #356f9c;
+}
+.m-peg[data-step='right'],
+.m-step[data-step='right'] b {
+  background: #a85a22;
+}
+.m-peg[data-caret] {
+  border-color: var(--m-accent);
+}
+.m-peg[data-caret]::before {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px -4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--m-accent);
+}
+.m-peg[data-now] {
+  outline: 3px solid #ffe08a;
+  outline-offset: -1px;
+}
+.m-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.m-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 4px 2px;
+  border: 1px solid var(--m-line);
+  border-radius: 8px;
+  background: none;
+  color: var(--m-fg);
+  font: inherit;
+}
+.m-step b {
+  width: 34px;
+  border-radius: 6px;
+  font-size: 20px;
+  line-height: 28px;
+}
+.m-step small {
+  font-size: 12px;
+  line-height: 1.2;
+}
+.m-step:disabled {
+  opacity: 0.45;
+}
+.m-peg:focus-visible,
+.m-step:focus-visible {
+  outline: 2px solid var(--m-accent);
+}
+@media (max-height: 620px) {
+  .m-town {
+    max-width: 32vh;
+  }
+  .m-town + .m-glass-side {
+    margin: 2px 0;
+  }
+  .m-peg {
+    height: 26px;
+  }
+  .m-step {
+    min-height: 46px;
+    gap: 0;
+    margin-top: -2px;
+  }
+  .m-step b {
+    line-height: 23px;
+  }
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
