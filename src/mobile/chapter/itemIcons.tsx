@@ -221,6 +221,17 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M15 38h16M15 42h9" stroke="#7d8fb0" strokeWidth="2.4" strokeLinecap="round" />
     </g>
   ),
+  // the cardboard door: it stands ajar in its frame, a pin is its handle
+  'item-paper-door': (
+    <g stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M14 58V6h36v52h-6V12H20v46z" fill="#c79a68" />
+      <path d="M20 12h24v46H20z" fill="#ffe08a" />
+      <path d="M20 12l19 6v45l-19-5z" fill="#a8683c" />
+      <path d="M24 19l11 3.4v13L24 33zM24 39l11 2.4v15L24 53z" fill="#8a5434" />
+      <circle cx="35.5" cy="40" r="3" fill="#ffffff" />
+      <path d="M14 14l-4 2M14 30l-3-1M50 24l4 1" fill="none" stroke="#7a5434" strokeWidth="1.2" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

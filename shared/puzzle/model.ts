@@ -10,7 +10,7 @@ export type TextKey = string;
 
 export type PuzzleType = 'hidden-object' | 'document' | 'environmental-reveal' | 'symbol-cipher' | 'numeric-lock' | 'sequence' | 'mechanical' | 'signal' | 'balance' | 'row';
 /** The kinds of lock a player can work, each with its own panel (src/mobile/chapter/locks). */
-export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map' | 'cords' | 'bells' | 'plates' | 'type' | 'points' | 'glass' | 'gears' | 'steps' | 'stamps';
+export type LockVerb = 'keypad' | 'valves' | 'clock' | 'places' | 'lamp' | 'weights' | 'map' | 'cords' | 'bells' | 'plates' | 'type' | 'points' | 'glass' | 'gears' | 'steps' | 'stamps' | 'rooms';
 
 /** What must be true before a puzzle can be solved. */
 export type Requirement =
@@ -89,8 +89,8 @@ export interface ChapterContent {
   areas: { id: Id; cell: { x: number; y: number }; title: TextKey }[];
   items: { id: Id; title: TextKey; text: TextKey }[];
   clues: { id: Id; kind: 'note' | 'symbol'; text: TextKey; show?: ClueShow }[];
-  /** `table`: symbol → value rows drawn under the text with the symbols' pictures (what the body says in words). */
-  documents: { id: Id; title: TextKey; body: TextKey; table?: { symbol: string; value: string }[] }[];
+  /** `table`: symbol → value rows drawn under the text with the symbols' pictures (what the body says in words); `picture`: over the text. */
+  documents: { id: Id; title: TextKey; body: TextKey; table?: { symbol: string; value: string }[]; picture?: Id }[];
   records: { id: Id; title: TextKey; quote: TextKey }[];
   collectibles: { id: Id; title: TextKey }[];
   interactions: Interaction[];

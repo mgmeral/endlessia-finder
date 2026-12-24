@@ -9,6 +9,7 @@ import { outcomeHaptic, tapHaptic } from '../settings';
 import type { MobileStrings } from '../strings';
 import { nextChapter } from './chapters';
 import { Glyph, Seal } from './icons';
+import { Photo } from './photo';
 import { useChapter } from './useChapter';
 
 /**
@@ -39,6 +40,7 @@ export function DocumentView({ s, doc, lead, onClose }: { s: MobileStrings; doc:
       {lead && <p className="m-doc-lead">{lead}</p>}
       <article className="m-doc">
         <h2>{ct(d.title)}</h2>
+        {d.picture && <Photo id={d.picture} />}
         {ct(d.body)
           .split('\n\n')
           .map((p, k) => (

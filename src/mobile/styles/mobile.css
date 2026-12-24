@@ -553,6 +553,12 @@ body {
   margin: 0 0 12px;
   white-space: pre-line;
 }
+.m-photo {
+  display: block;
+  width: calc(100% + 28px);
+  margin: 0 -14px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
 .m-doc-table {
   margin: 4px 0 12px;
   border-collapse: collapse;
@@ -1534,6 +1540,89 @@ body {
   .m-hand-stamp svg {
     width: 28px;
   }
+}
+
+/* the model of the house: twenty rooms on turning plates, the light of the front door */
+.m-model {
+  display: block;
+  width: 100%;
+  max-width: 48vh;
+  margin: 0 auto;
+  user-select: none;
+}
+.m-model-board {
+  fill: #a87848;
+  stroke: #5a3a20;
+  stroke-width: 2.5;
+}
+.m-model-cloth {
+  fill: #ece8de;
+  stroke: #a79f8c;
+  stroke-width: 1.6;
+}
+.m-model[data-open] .m-model-cloth {
+  fill: #fff3b8;
+}
+.m-model-light {
+  fill: #ffe08a;
+}
+.m-model-leaf {
+  fill: #7a4a28;
+  stroke: #7a4a28;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.m-room {
+  cursor: pointer;
+  outline: none;
+}
+.m-room-plate {
+  transform-origin: 0 0;
+  transition: transform 0.18s ease-out;
+}
+.m-room-floor {
+  fill: #6b6f78;
+  transition: fill 0.18s;
+}
+.m-room[data-lit] .m-room-floor {
+  fill: #ffd873;
+}
+.m-room-wall {
+  fill: none;
+  stroke: #33241a;
+  stroke-width: 4;
+}
+.m-room .m-glass-picture {
+  fill: #a9adb4;
+}
+.m-room[data-lit] .m-glass-picture {
+  fill: #ffffff;
+}
+.m-room[data-last] .m-room-wall {
+  stroke: #f4ecd6;
+}
+.m-room:focus-visible .m-room-wall {
+  stroke: #ffffff;
+}
+.m-model-side {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--m-muted);
+}
+.m-model-side span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-model-side b {
+  flex: none;
+  color: var(--m-fg);
 }
 
 /* hints (04 §6) */

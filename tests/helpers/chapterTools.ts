@@ -1,6 +1,7 @@
 /** What the tests of all chapters share: the text keys a chapter uses, its locks, and an answer as a player reads it. */
 import type { ChapterDef } from '../../shared/content/chapters';
 import { SIGN, type Step } from '../../shared/content/chapters/chapter-018/board';
+import { ROOMS, arrows } from '../../shared/content/chapters/chapter-020/board';
 import { iidOf } from '../../shared/content/chapters/kit';
 import type { LockVerb, PuzzleNode } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
@@ -47,6 +48,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return [answer.split(',').map((step) => SIGN[step as Step]).join(' ')];
     case 'stamps':
       return answer.split(',').map((id) => name('city', id));
+    case 'rooms':
+      return answer.split(',').map((doors) => arrows(Number(doors)));
     default:
       return [answer];
   }
@@ -94,6 +97,7 @@ export function textKeys(c: ChapterDef): Set<string> {
         for (const o of options ?? []) add(`${key}.pane.${o}`);
       }
     if (verb === 'stamps') for (const x of p.steps!) add(`${key}.city.${x}`);
+    if (verb === 'rooms') for (const x of ROOMS) add(`${key}.room.${x}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

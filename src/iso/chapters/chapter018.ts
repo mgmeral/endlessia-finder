@@ -24,7 +24,7 @@ const PICTURE: Readonly<Record<string, string>> = {
 };
 
 /** The wind-up duck, `s` steps from its middle to its breast; it looks to `face` as in the town (0 to the wall behind it). */
-function duck(k: Kit, i: number, j: number, z: number, face: number, s: number, key: boolean) {
+export function duck(k: Kit, i: number, j: number, z: number, face: number, s: number, key: boolean) {
   const [x, y] = [[0, -1], [1, 0], [0, 1], [-1, 0]][face];
   const at = (f: number, r: number, up: number): V3 => [i + (x * f - y * r) * s, j + (y * f + x * r) * s, z + up * s * ZS];
   const ell = (f: number, r: number, up: number, along: number, across: number, high: number, c: string) => {

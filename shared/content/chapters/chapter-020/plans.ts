@@ -1,0 +1,43 @@
+/**
+ * Plans of the model (Chapter 20): the place and the side of the front door, then the doors of the twenty
+ * rooms, row by row as hex digits. Found by a search over all such houses: every one can be finished in
+ * three or four ways, and two facts about neighbours, one of each kind, leave only one of them.
+ */
+export const PLANS: readonly string[] = [
+  '17 2 2eac42d4796d7bc11781',
+  '16 2 2c6ac47d45391792eab8',
+  '5 3 2c444ebbbd52e853a929',
+  '9 1 42eac52d2b7abec38291',
+  '10 3 2c4686bd7cbc7d129138',
+  '19 2 42c447ebb9152e82babc',
+  '10 3 4682c3be85e87a93aba8',
+  '5 3 46844d7c3d3d7ad29129',
+  '17 2 2ac682ed784517c3be91',
+  '15 2 468683beb82ebec69291',
+  '14 1 684683ad7c6ed17113a9',
+  '16 2 446847d7c513d7d2e911',
+  '9 1 46aac7d447517d13a938',
+  '14 1 686ac3ab856aeeb38138',
+  '19 1 6aac4542b97beec12913',
+  '18 2 2c6a86bd6856d7c113d1',
+  '17 2 2c46847bd47d47913d38',
+  '18 2 42ea8547c47bd7912978',
+  '4 1 446863d7e96917c3aa91',
+  '0 3 c468453be97eebc11381',
+  '16 2 2c42c2bbc56e83d17aa9',
+  '9 1 2aeac2ad4746d7939138',
+  '5 3 2c42ceb92d3eeed29111',
+  '17 2 2eaac2d4456bb9512ea9',
+  '14 1 2eaac43c453ebd729291',
+  '18 2 2eae86d2b853ee812978',
+  '14 1 442c457eb9553ee39291',
+  '18 2 46ac43d2bd6d685113e9',
+  '10 3 2c6846bbe9bec7c29111',
+  '15 2 2eac4454797bd7c52911',
+  '0 3 c46843d7ed2d1152baa9',
+  '9 1 2c2c42bed76ad15383a9',
+  '17 2 2c42c6bd4552bbd3ae81',
+  '16 2 2c6a86bb8452eed3e911',
+  '5 3 4686cbbc156ebed13811',
+  '4 1 446863bbc56e87d13a91',
+];
