@@ -74,7 +74,9 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 - **Işık bekçisi:** Oyuncudan hep bir oda önde yürüyen, tanımadığımız biri var. Lambaları o yakar, vitrinin tozunu o alır, sonra ayak sesini duyup çıkar. Her bölümün sonunda bir mektup bırakır; mürekkep hep ıslaktır. İmza yerinde küçük bir alev vardır.
 - **Mektup kuralı:** Her mektup ışık bekçisi hakkında bir iz verir ve sonraki kaydın yerini söyler. Adını sormamamızı ister. Metinler cinsiyetini söylemez.
 - **Oda kuralı:** Kilitli odada ışık bekçisinin az önce orada olduğu görülür (basamaklı tabure, küçük eldivenler, solda duran kaşık). Bu izler birbirini tutmalıdır.
-- **Kim olduğu henüz söylenmedi.** Bölüm 21–25'in izleri: kısa boylu, solak, artık genç değil; mimarı tanıyor; çocukken altından dere geçen bir evde uyudu.
+- **Kim olduğu Bölüm 30'da çıkar:** 1952'deki yemekte (Bölüm 20) sofrada uyuyakalan çocuk, Bölüm 17'deki değirmencinin torunu. O gece 7, bugün 81 yaşında. Ufak tefek, solak; çorapları ince, dizleri ağrılı. Mimarın paltosunu, kurşun kalemini ve tahta ördeği hâlâ saklıyor. Adını söylemez: ustanın taktığı **Fitil** (en: Wick) adını kullanır.
+- **Neden yakıyor:** Çocukken karanlıktan korkardı. Doktor reçeteye "her gece bir lamba, kendi eliyle" yazdı (1952). Mayıs 1953'te balondan elli karanlık pencere gördü, kumbarasını kırıp elli mum aldı. O yaz lambacı elli lamba yaptı; bu lambalarda bir mum tam bir yıl yanar.
+- **Ad kuralı:** Elli lamba birden yandığı gece iki ad yan yana yazılacak, önce mimarınki, sonra ışık bekçisininki. Bölüm 50'ye kadar ikisi de söylenmez.
 
 | Bölüm | Mektubun anlattığı |
 |---|---|
@@ -83,8 +85,17 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 | 23 | Işık niye yanıyor: oyuncu çıkınca oda kararmasın, hiç kimse gelmemiş gibi olmasın diye. Küçükken su sesiyle uyurdu. |
 | 24 | Bu yıl yalnızca yirmi beş mum aldı. Ortadaki evde bekleyeceğine söz verdi. |
 | 25 | Sözünü tuttu ama ayak sesini duyunca pencereden çıktı. Elli lambanın yirmi beşini yaktı; gerisini oyuncu yakacak. |
+| 26 | Bu kez bir oda arkadaydı ve ışığı oyuncunun yakışını izledi. Boyu kısa, gölgesi uzun. Karanlıktan korktuğu bir geceden söz eder. |
+| 27 | Gölgesi sır tutamadı: Tahta ördek onun. Ördeği daha önce başka bir çocuk büyütmüş; sol kanattaki diş izleri o çocuğun. |
+| 28 | Yarım kalan reçete ona yazılmıştı. Doktorun son satırı "her gece bir lamba"ydı; lamba yakmayı o yüzden bırakmadı. |
+| 29 | Sekiz yaşında, gece, balonla uçtu. "Işıkları yanmıyorsa ne işe yararlar?" diye sordu ve ertesi hafta elli mum aldı. |
+| 30 | Kim olduğunu söyler, kaçmaz, çay birlikte içilir. Artık atölyede, elli lambanın karşısında oturacak. |
 
 - **Bölüm 26 için kapı ve dönüş:** Arka kapıda 26 yazar; o kapıyı kimse açmadı. Oyuncuya yanmamış bir lamba kalır. **Bundan sonra oyuncu önde yürür, ışık bekçisi bir oda arkadan gelir.** Bölüm 26'dan sonra odalar karanlık bulunur, ışığı oyuncu yakar.
+
+Üçüncü hikâyede mimarın yılları da tamamlanır: 1921 maden aynaları (26), 1928 yarım halı (22), 1930 gölge müzesi (27), 1936 kanal havuzları (23), 1944 ilk petek (24), 1948 labirentin evi (25), kış 1952 yemek ve eczane (20, 28), Mayıs 1953 balon (29), yaz 1953 lambalar (30).
+
+- **Bölüm 31 için kapı:** Ustanın hesabında elli oda için **elli bir** lamba yazıyor. Fazla olanı 1953 yazında biri aldı; ne ad bıraktı ne para, yalnızca isli bir parmak izi. Işık bekçisi her gece kasabanın ışıklarını sayar, sonuç hep bir fazla çıkar. Fazla ışık, hiç ev olmayan bir yerde. "Elli birinci lamba kimde? Ben yakmayı bilirim. Bulmayı sen bilirsin."
 
 ### 3.3 Bölümler
 
@@ -115,6 +126,11 @@ Her bölümde şunlar zorunludur, ve bu kurallar içerik doğrulamasında (PUZ-0
 | 23 | Yokuş Yukarı Giden Kanal | Kanal havuzları | Kapakları doğru sırayla açıp havuzları eşitlemek | Şişedeki mesaj |
 | 24 | Arı Ne Dedi? | Arıcının evi | Dört arının dansından çiçekleri bulmak | Arı karnesi |
 | 25 | Çitlerin Ortası | Labirent bahçe | Dönen çit kapılarını ayarlayıp ortadaki eve yol açmak | Salyangozun oda anahtarı |
+| 26 | En Dipteki Oda | Eski maden | Aynaları çevirip gün ışığını en dibe ulaştırmak | 26 numaralı künye |
+| 27 | Aranan Gölge | Gölge müzesi | Üç eşyayı döndürüp duvarda tek bir gölge kurmak | Gölgesi uğur böceği olan düğme |
+| 28 | Yarım Kalmış Reçete | Eski eczane | Çizgisiz üç kapla şurubu ölçmek | Cesaret damlası |
+| 29 | Uyuyan Balon | Balon hangarı | Her yükseklikte başka esen rüzgârla üç yerin üstünden uçmak | Kavanozda küçük bir bulut |
+| 30 | Huysuz Lambalar | Lambacının atölyesi | Birbirini de değiştiren dokuz lambayı beş dokunuşla yakmak | Kutunun son kibriti |
 
 Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski bölümleri hatırlaması gerekmez; gereken her bilgi salonda ve günlükte durur.
 
@@ -126,7 +142,7 @@ Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski böl�
 | Orta | 1 (sonu), 3–5 | 2–3 | Birden fazla alan | İki belgeyi birleştir | Sembol tablosu + yazıt → kod |
 | Zor | 6–9 | 3+ | Dört oda | Üç belgeyi birleştir, küçük bir hesap ya da eleme yap | Fatura + levha + kural → disklerin ağırlığı |
 | Final | 10 | 4+ | Beş oda | Birbirini açan dört kilit, önceki kayıtlardan izler | Portreler → saat → ayna → kod |
-| Zor | 11–25 | 3+ | Dört oda + kilitli oda | Belgelerden eleme; eksik ya da değişmiş bir bilgiyi bulma | İki hat planı + makasçının defteri → tek açık yol |
+| Zor | 11–30 | 3+ | Dört oda + kilitli oda | Belgelerden eleme; eksik ya da değişmiş bir bilgiyi bulma | İki hat planı + makasçının defteri → tek açık yol |
 
 **Adalet kuralları** (çözücü testi ve içerik incelemesiyle doğrulanır):
 1. Her cevap oyun içi bilgiden türetilebilir. Dış bilgi gerekmez.
@@ -144,11 +160,11 @@ Bölüm 10'daki dokuz eşya önceki dokuz bölümden gelir. Oyuncunun eski böl�
 | `environmental-reveal` | Bir eşyayı ortamdaki bir hedefe uygular | Eşya envanterde mi, hedef doğru mu. Reveal payload'u döner. | ✔ mercekle yazıt |
 | `symbol-cipher` | Sembolleri sayılara ya da harflere çevirir (çıkarım düğümü). İsteğe bağlı olarak sembol dizisi gönderir. | Bağlı kilit çözüldüğünde tamamlanır; gönderim varsa dizi karşılaştırılır | ✔ (çıkarım) |
 | `numeric-lock` | N haneli kod girer | Cevap sırla eşleşiyor mu (sabit zamanlı) | ✔ arşiv kilidi |
-| `mechanical` | Birkaç parçayı doğru konuma getirir (saat, kuklalar, bitkiler, harita, portreler, kordonlar, camlar, makaslar, vitray, dişliler, çit kapıları) | Son konfigürasyon hedefle eşleşiyor mu | — (Bölüm 4, 5, 7, 9, 10, 11, 13, 15, 16, 17, 25) |
+| `mechanical` | Birkaç parçayı doğru konuma getirir (saat, kuklalar, bitkiler, harita, portreler, kordonlar, camlar, makaslar, vitray, dişliler, çit kapıları, gölge eşyaları, şurup) | Son konfigürasyon hedefle eşleşiyor mu | — (Bölüm 4, 5, 7, 9, 10, 11, 13, 15, 16, 17, 25, 27, 28) |
 | `signal` | Bir çağrıyı kısa ve uzun ışıkla gönderir | Işık dizisi eşleşiyor mu | — (Bölüm 6) |
 | `balance` | Diskleri asıp istenen ağırlığı kurar | Seçilen diskler hedefi veriyor mu | — (Bölüm 8) |
 | `sequence` | Adımları ipuçlarından çıkan sırayla yapar (Bölüm 3: renkli vanalar) | Dizi eşleşiyor mu | — (Bölüm 3) |
-| `row` | Bir diziyi kurar; aynı adım birden fazla kez gelebilir (çan vuruşları, harfler, adımlar, şehirler, odaların kapıları, film parçaları, kartlar, kapaklar, çiçekler) | Dizi eşleşiyor mu | — (Bölüm 12, 14, 18–24) |
+| `row` | Bir diziyi kurar; aynı adım birden fazla kez gelebilir (çan vuruşları, harfler, adımlar, şehirler, odaların kapıları, film parçaları, kartlar, kapaklar, çiçekler, aynalar, uçulan yerler, dokunulan lambalar) | Dizi eşleşiyor mu | — (Bölüm 12, 14, 18–24, 26, 29, 30) |
 | `multi-stage` | Alt puzzle'ları sırayla çözer | Her aşama kendi tipine göre doğrulanır | Kullanılmıyor: Bölüm 10 bunu birbirini açan ayrı puzzle'larla yapar |
 
 Kilidin paneli `verb` ile seçilir (`shared/puzzle/model.ts`), paneller `src/mobile/chapter/locks/` altındadır:
@@ -177,6 +193,11 @@ Kilidin paneli `verb` ile seçilir (`shared/puzzle/model.ts`), paneller `src/mob
 | `pools` | Kapak masası: su kapaklarını sırayla açma | 23 |
 | `dance` | Bahçe masası: arının dansını okuyup çiçeğe bayrak dikme | 24 |
 | `maze` | Labirent masası: çit kapılarını çeyrek tur döndürme | 25 |
+| `mirrors` | Maden kesiti: aynaları çevirip ışığı aşağı indirme | 26 |
+| `shadow` | Gölge masası: eşyaları döndürüp duvardaki gölgeyi kurma | 27 |
+| `pour` | Eczane tezgâhı: üç kap arasında sıvı aktarma | 28 |
+| `fly` | Rüzgâr haritası: balonu yükseltip alçaltarak uçurma | 29 |
+| `moods` | Lamba dolabı: birbirini de değiştiren lambalara dokunma | 30 |
 
 Bir belgenin üstünde resim de durabilir (`documents[].picture`, çizimi `src/mobile/chapter/photo.tsx` içinde; Bölüm 20'nin portresi).
 

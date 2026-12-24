@@ -31,14 +31,14 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 | **SEC-007** gece temizliği | ✅ 2026-12-05, yerel; yayına alınmadı | `docs/mobile/SEC-007-IMPLEMENTATION-REPORT.md` |
 | **NATIVE-VAL-001 / Android (MuMu emülatörü)** | ◐ APK derlendi ve kuruldu; A1–A13, A15, A17 geçti; A14 kısmi; A16 kaldı (bilinen T-1). Ara öneri: Go (emülatör, koşullu). Gerçek cihaz testi **değil**. | MOB-001 raporu, "NATIVE-VAL-001" bölümü |
 
-## 2.0 Kaldığımız yer (2026-12-24): YİRMİ BEŞ BÖLÜM, YOLUN YARISI
+## 2.0 Kaldığımız yer (2026-12-24): OTUZ BÖLÜM, ÜÇ HİKÂYE BİTTİ
 
-- **Bölüm 1–25 bitti.** İlk hikâye (1–10) ve ikinci hikâye "Meridian'ı kim kurdu?" (11–20) tamam. Üçüncü hikâye "Işığı kim yakıyor?" Bölüm 21'de başladı. Bölüm 25'in sonunda yer değişir: 26'dan sonra oyuncu lambayla önde yürür, ışık bekçisi bir oda arkadan gelir. Oyun 50 bölüm olacak. Bölüm listesi, bekçiler, mimar ve ışık bekçisi: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
-- **Dallar:** Bölüm 1–20 `main`'de ve GitHub'da. Bölüm 21–25 bitti; yalnızca bu bilgisayarda, `bolum-21-25` dalında. Gönderilmedi.
+- **Bölüm 1–30 bitti.** Üç hikâye tamam: ilk on kayıt (1–10), "Meridian'ı kim kurdu?" (11–20), "Işığı kim yakıyor?" (21–30). Işık bekçisiyle Bölüm 30'da tanışılır: değirmencinin torunu. Oyun 50 bölüm olacak; mimarın ve ışık bekçisinin adı Bölüm 50'de çıkar. Bölüm 31'in kapısı: "Elli birinci lamba kimde?" Bölüm listesi, bekçiler, mimar ve ışık bekçisi: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
+- **Dallar:** Bölüm 1–25 `main`'de ve GitHub'da. Bölüm 26–30 bitti; yalnızca bu bilgisayarda, `bolum-26-30` dalında. Gönderilmedi.
 - **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
 - **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
-- **Yirmi iki kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar, vitray, dişliler, adımlar, damgalar, maket, film, kartlar, havuzlar, arı dansı, labirent.
-- Bölüm 4–25 tarayıcıda telefon genişliğinde (390 px Türkçe, 320 px İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
+- **Yirmi yedi kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar, vitray, dişliler, adımlar, damgalar, maket, film, kartlar, havuzlar, arı dansı, labirent, aynalar, gölge, ölçü kapları, balon, huysuz lambalar.
+- Bölüm 4–30 tarayıcıda telefon genişliğinde (320 ve 390 px, Türkçe ve İngilizce) baştan sona oynandı. **Emülatörde ve gerçek cihazda denenmedi.**
 - Aşağıdaki bölümler (§2.1 ve sonrası) o günkü durumu anlatır.
 
 ## 2.1 Önceki durum (2026-12-05, akşam): DİKEY DİLİM
@@ -154,6 +154,16 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 
 ## 4. Kararlar
 
+**2026-12-24, Bölüm 26–30:** Işık bekçisi, 1952'deki yemekte uyuyan değirmencinin torunudur. Onunla Bölüm 30'da tanışılır.
+
+| Bölüm | Mekân | Kilit |
+|---|---|---|
+| 26 | Eski maden | Aynalarla ışığı dibe ulaştırmak |
+| 27 | Gölge müzesi | Eşyaları döndürüp gölge kurmak |
+| 28 | Eski eczane | Çizgisiz üç kapla sıvı ölçmek |
+| 29 | Balon hangarı | Yüksekliğe göre değişen rüzgârla uçmak |
+| 30 | Lambacının atölyesi | Komşularını da değiştiren lambaları yakmak |
+
 **2026-12-24, Bölüm 21–25:** Yeni ana soru "Işığı kim yakıyor?".
 
 | Bölüm | Mekân | Kilit |
@@ -163,8 +173,6 @@ Genel durum tablosu: `docs/mobile/00-STATUS-SUMMARY.md`. Yol haritası ve görev
 | 23 | Kanal havuzları | Kapakları açıp tekneyi yukarı çıkarmak |
 | 24 | Arıcının evi | Arı dansından çiçeği bulmak |
 | 25 | Labirent bahçe | Dönen çit kapılarıyla ortaya yol açmak |
-
-Işık bekçisinin kim olduğu henüz kararlaştırılmadı; sıradaki hikâye kararı bu.
 
 **2026-12-24, Bölüm 16–20:**
 
@@ -200,10 +208,10 @@ Mimarın yüzü Bölüm 20'de, adı Bölüm 50'de ortaya çıkar.
 ## 6. Sıradaki adımlar
 
 **Şimdi (2026-12-24):**
-1. Bölüm 4–25'i PO oynar; takıldığı yerler düzeltilir.
-2. Yirmi beş bölümü telefonda denemek: dokunma, yazı boyu, hız.
-3. `bolum-21-25` dalını göndermek ve `main`'e almak (PO isteyince).
-4. Bölüm 26 ve sonrası: ışık bekçisinin kim olduğunu, mekânları ve kilitleri PO seçer.
+1. Bölüm 4–30'u PO oynar; takıldığı yerler düzeltilir.
+2. Otuz bölümü telefonda denemek: dokunma, yazı boyu, hız.
+3. `bolum-26-30` dalını göndermek ve `main`'e almak (PO isteyince).
+4. Bölüm 31 ve sonrası: yeni ana soruyu, mekânları ve kilitleri PO seçer. Öneri: "Elli birinci lamba kimde?"
 5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
 
 **Eski liste (2026-12-05):**
