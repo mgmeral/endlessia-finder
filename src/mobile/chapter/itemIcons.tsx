@@ -254,6 +254,16 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M22 41.4c1.6 -2 3.2 -2 4.8 0s3.2 2 4.8 0s3.2 -2 4.8 0" fill="none" stroke="#f3dcb4" strokeWidth="1.8" strokeLinecap="round" />
     </g>
   ),
+  'item-float': (
+    <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round">
+      <path d="M32 11V5" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="32" cy="30" r="20" fill="#cf3b2e" />
+      <path d="M12.4 26c10 5 29.2 5 39.2 0v8.4c-10 5 -29.2 5 -39.2 0z" fill="#f6ead8" />
+      <path d="M20 20c2 -4 5 -6 9 -7" fill="none" stroke="#f9b7a8" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M4 50c5 -5 9 -5 14 0s9 5 14 0s9 -5 14 0s9 5 14 0v10H4z" fill="#5fa3ad" />
+      <path d="M10 57c4 -3 7 -3 11 0M36 57c4 -3 7 -3 11 0" fill="none" stroke="#dff3f2" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {

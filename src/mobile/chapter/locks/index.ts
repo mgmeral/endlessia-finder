@@ -14,6 +14,7 @@ import { MapPanel } from './MapPanel';
 import { PlacePanel } from './PlacePanel';
 import { PlatePanel } from './PlatePanel';
 import { PointsPanel } from './PointsPanel';
+import { PoolsPanel } from './PoolsPanel';
 import { RoomPanel } from './RoomPanel';
 import { StampPanel } from './StampPanel';
 import { StepPanel } from './StepPanel';
@@ -43,4 +44,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   rooms: { label: 'setRooms', Panel: RoomPanel },
   film: { label: 'joinFilm', Panel: FilmPanel },
   cards: { label: 'layCards', Panel: CardsPanel },
+  pools: { label: 'openGates', Panel: PoolsPanel },
 };
