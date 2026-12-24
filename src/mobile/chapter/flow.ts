@@ -78,6 +78,13 @@ export function inspectView(content: ChapterContent, state: ChapterState, iid: I
   return { title: text.title, text: text.text, verb, symbols: ids(payload?.symbols), code, colours: ids(payload?.colours) };
 }
 
+/** An item found by looking at a thing: the text from before the tap tells how, and stands above the one from now on. */
+export function foundText(content: ChapterContent, action: Action, r: Pick<Result, 'state' | 'solved' | 'gained'>): TextKey | null {
+  if (action.type !== 'examine' || !r.gained.items.length) return null;
+  const set = content.puzzles.filter((p) => r.solved.includes(p.id)).flatMap((p) => p.onSolve.flatMap((e) => (e.type === 'setFlag' ? [e.id] : [])));
+  return interactionText(content, { ...r.state, flags: r.state.flags.filter((f) => !set.includes(f)) }, action.iid)?.text ?? null;
+}
+
 /** 05 §5: after three wrong answers to a lock the hint button is highlighted, until it opens. */
 const LOCK_NUDGE_AFTER = 3;
 export function lockNudge(content: ChapterContent, state: ChapterState) {

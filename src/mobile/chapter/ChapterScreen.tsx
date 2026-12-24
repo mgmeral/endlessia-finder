@@ -11,7 +11,7 @@ import { onAppActive } from '../lifecycle';
 import { outcomeHaptic, tapHaptic } from '../settings';
 import type { MobileStrings } from '../strings';
 import { ChapterSource } from './ChapterSource';
-import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, opensPage, RoomTitle, startRoom } from './flow';
+import { actionForPick, foundText, gainedLines, inspectView, leavesUseMode, lockNudge, openAreaAt, opensPage, RoomTitle, startRoom } from './flow';
 import { Glyph } from './icons';
 import { LOCKS } from './locks';
 import { ChapterEnd, chapterLabel, DocumentView, HintSheet, Intro } from './panels';
@@ -40,7 +40,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [area, setArea] = useState<string | null>(null);
-  const [inspect, setInspect] = useState<{ iid: string; result?: Result } | null>(null);
+  const [inspect, setInspect] = useState<{ iid: string; result?: Result; found?: string | null } | null>(null);
   const [doc, setDoc] = useState<{ id: string; lead: string } | null>(null);
   const [lock, setLock] = useState<string | null>(null);
   const [hints, setHints] = useState(false);
@@ -153,7 +153,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
           if (held && leavesUseMode(r.outcome)) setUsing(null);
           const it = content.interactions.find((i) => i.iid === iid);
           if (it && opensPage(content, action, r)) void read(it);
-          else setInspect({ iid, result: r });
+          else setInspect({ iid, result: r, found: foundText(content, action, r) });
         });
       },
     }),
@@ -289,6 +289,7 @@ export function ChapterScreen({ s, visible, onRecords }: { s: MobileStrings; vis
 
       {inspect && inter && view && (
         <BottomSheet title={ct(view.title)} closeLabel={s.close} onClose={() => setInspect(null)}>
+          {inspect.found && <p>{ct(inspect.found)}</p>}
           <p>{ct(view.text)}</p>
           {view.symbols && <SymbolRow ids={view.symbols} arrows />}
           {view.code && <CodeRow code={view.code} />}

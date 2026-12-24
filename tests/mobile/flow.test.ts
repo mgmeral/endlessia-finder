@@ -9,13 +9,13 @@ import { CH001 } from '../../shared/content/chapters/chapter-001/content';
 import { CHAPTER_001 } from '../../shared/content/chapters/chapter-001';
 import { chapter001Cells } from '../../shared/content/chapters/chapter-001/map';
 import { CH001_SECRETS } from '../../shared/content/chapters/chapter-001/secret';
-import { initialState } from '../../shared/puzzle/engine';
+import { apply, initialState, interactionText } from '../../shared/puzzle/engine';
 import { solve } from '../../shared/puzzle/graph';
 import type { ChapterState } from '../../shared/puzzle/model';
 import type { IsoCell } from '../../shared/world/iso/types';
 import { LocalAuthority } from '../../src/mobile/chapter/authority';
 import { ChapterSource } from '../../src/mobile/chapter/ChapterSource';
-import { actionForPick, gainedLines, inspectView, leavesUseMode, lockNudge, opensPage, RoomTitle } from '../../src/mobile/chapter/flow';
+import { actionForPick, foundText, gainedLines, inspectView, leavesUseMode, lockNudge, opensPage, RoomTitle } from '../../src/mobile/chapter/flow';
 import type { ProgressStore } from '../../src/mobile/chapter/store';
 
 class MemoryStore implements ProgressStore {
@@ -212,6 +212,19 @@ describe('Chapter 1 played through the screen logic', () => {
       }
       expect(used, c.content.id).toBeGreaterThan(0);
       expect(offers()).toEqual([]);
+    }
+  });
+
+  it('every chapter: a find by looking tells how it was found, and only once', () => {
+    for (const { content, secrets, key } of CHAPTERS) {
+      let s = initialState(content, 0);
+      for (const action of solve(content, secrets, 1).actions) {
+        const r = apply(content, secrets, s, action, 0);
+        const before = action.type === 'examine' ? interactionText(content, s, action.iid)!.text : null;
+        expect(foundText(content, action, r), key).toBe(r.gained.items.length ? before : null);
+        if (action.type === 'examine') expect(foundText(content, action, apply(content, secrets, r.state, action, 0))).toBeNull();
+        s = r.state;
+      }
     }
   });
 
