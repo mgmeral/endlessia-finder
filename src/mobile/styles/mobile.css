@@ -1625,6 +1625,74 @@ body {
   color: var(--m-fg);
 }
 
+/* the cut film: a screen, nine pieces of two pictures */
+.m-film-screen {
+  display: block;
+  width: 100%;
+  max-width: 26vh;
+  margin: 0 auto;
+}
+.m-film-screen[data-open] {
+  filter: drop-shadow(0 0 10px #ffd98a);
+}
+.m-film {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.m-film button {
+  min-width: 0;
+  padding: 2px;
+  border: 2px solid var(--m-line);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+.m-film button[data-in] {
+  border-color: var(--m-accent);
+}
+.m-film button[data-now] {
+  background: #ffd873;
+  color: #20262a;
+}
+.m-film button:focus-visible {
+  outline: 2px solid var(--m-accent);
+}
+.m-film svg {
+  display: block;
+  width: 100%;
+}
+.m-film span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding: 0 4px;
+}
+.m-film i {
+  min-width: 18px;
+  font-style: normal;
+  font-weight: 700;
+}
+.m-film [data-in] i {
+  border-radius: 9px;
+  background: var(--m-accent);
+  color: #10131a;
+}
+@media (max-height: 620px) {
+  .m-film-screen {
+    max-width: 21vh;
+  }
+  .m-film-screen + .m-glass-side {
+    margin: 2px 0;
+  }
+  .m-film {
+    gap: 4px;
+  }
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;

@@ -232,6 +232,18 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M14 14l-4 2M14 30l-3-1M50 24l4 1" fill="none" stroke="#7a5434" strokeWidth="1.2" />
     </g>
   ),
+  // the crank of the projector: a square end, a bent arm, a wooden grip
+  'item-crank': (
+    <g stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M8 12h14v14H8z" fill="#f0d488" />
+      <path d="M12 16h6v6h-6z" fill="#7a5a1c" />
+      <path d="M15 22c8 0 9 3 13 9l12 16l-7 5l-13 -17c-3 -5 -5 -7 -9 -7z" fill="#c9963f" />
+      <path d="M20 26c3 1 5 4 7 7l9 12" fill="none" stroke="#f0d488" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="37" cy="49" r="6" fill="#e0b354" />
+      <path d="M36 44l16 -8c5 -2 8 5 4 8l-16 9z" fill="#8a4a2a" />
+      <path d="M43 44l9 -4.5" stroke="#c07a4e" strokeWidth="2.4" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
