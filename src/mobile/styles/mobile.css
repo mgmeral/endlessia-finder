@@ -1410,6 +1410,132 @@ body {
   }
 }
 
+/* the waiting letter: the envelope, what a mark says, the strip, the hand stamps */
+.m-mail {
+  display: block;
+  width: 100%;
+  max-width: min(330px, 56vh);
+  margin: 0 auto;
+  user-select: none;
+  animation: m-mail-turn 0.24s ease-out;
+}
+@keyframes m-mail-turn {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+.m-mail-to {
+  text-anchor: middle;
+  font: italic 22px/1 Georgia, 'Times New Roman', serif;
+}
+.m-mark {
+  cursor: pointer;
+  outline: none;
+}
+.m-mark-date {
+  text-anchor: middle;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.m-mark-ring {
+  fill: none;
+  stroke: #d9480f;
+  stroke-width: 3;
+  pointer-events: none;
+}
+.m-mark:focus-visible circle:first-child {
+  stroke: #d9480f;
+  stroke-width: 7;
+}
+.m-mail-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.m-mail-side p {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--m-muted);
+}
+.m-mail-side b {
+  color: var(--m-fg);
+}
+.m-mail-side .m-btn {
+  width: auto;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.m-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #fbf4e0;
+}
+.m-strip[data-open] {
+  box-shadow: 0 0 14px #9dffb0;
+}
+.m-strip button {
+  height: 38px;
+  min-width: 0;
+  padding: 0;
+  border: 1.5px dashed #b9a77e;
+  border-radius: 6px;
+  background: none;
+  color: #8d7b58;
+  font: inherit;
+  font-size: 14px;
+}
+.m-strip button svg {
+  display: block;
+  height: 34px;
+  margin: 0 auto;
+}
+.m-hand-stamp svg {
+  width: 38px;
+}
+.m-strip button:focus-visible {
+  outline: 2px solid var(--m-accent);
+}
+@media (max-height: 620px) {
+  .m-keypad {
+    gap: 8px;
+  }
+  .m-mail {
+    max-width: 40vh;
+  }
+  .m-mail-side {
+    margin: 2px 0;
+  }
+  .m-strip {
+    margin-bottom: 5px;
+    padding: 3px;
+  }
+  .m-strip button {
+    height: 31px;
+  }
+  .m-strip button svg {
+    height: 28px;
+  }
+  .m-hand-stamp {
+    min-height: 46px;
+    padding: 2px;
+  }
+  .m-hand-stamp svg {
+    width: 28px;
+  }
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;

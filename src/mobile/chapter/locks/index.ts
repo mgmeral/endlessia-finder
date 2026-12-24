@@ -12,6 +12,7 @@ import { MapPanel } from './MapPanel';
 import { PlacePanel } from './PlacePanel';
 import { PlatePanel } from './PlatePanel';
 import { PointsPanel } from './PointsPanel';
+import { StampPanel } from './StampPanel';
 import { StepPanel } from './StepPanel';
 import { TypePanel } from './TypePanel';
 import type { LockProps } from './useLock';
@@ -35,4 +36,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   glass: { label: 'setGlass', Panel: GlassPanel },
   gears: { label: 'setGears', Panel: GearPanel },
   steps: { label: 'setSteps', Panel: StepPanel },
+  stamps: { label: 'setStamps', Panel: StampPanel },
 };

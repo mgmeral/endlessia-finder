@@ -45,6 +45,8 @@ export function readable(c: ChapterDef, lock: PuzzleNode, answer: string, lang: 
       return answer.split(',').flatMap((v, k) => (v === 'off' ? [] : [`${lock.controls![k].id} → ${v}`]));
     case 'steps':
       return [answer.split(',').map((step) => SIGN[step as Step]).join(' ')];
+    case 'stamps':
+      return answer.split(',').map((id) => name('city', id));
     default:
       return [answer];
   }
@@ -91,6 +93,7 @@ export function textKeys(c: ChapterDef): Set<string> {
         add(`${key}.at.${id}`);
         for (const o of options ?? []) add(`${key}.pane.${o}`);
       }
+    if (verb === 'stamps') for (const x of p.steps!) add(`${key}.city.${x}`);
     if (verb === 'map') {
       for (const r of Object.values(secrets.reveals) as { marks?: object }[]) for (const m of Object.keys(r.marks ?? {})) add(`${key}.mark.${m}`);
     }

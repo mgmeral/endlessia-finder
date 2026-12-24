@@ -210,6 +210,17 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M26.5 28.6c1.6 1 2.4 0.4 2.2-1.4a2.1 2.1 0 1 1 3.8 0.6c1.6 0.8 3.6 0.6 5-0.6 0.4 3.6-1.6 5.6-4.4 5.6-3 0-5-1.6-6.6-4.2z" fill="#7a5a1c" stroke="none" />
     </g>
   ),
+  // the ink pad: an open tin, a wet black pad
+  'item-ink-pad': (
+    <g stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M8 30L14 7h36l6 23z" fill="#5a98a4" />
+      <path d="M17 24l3-12h24l3 12z" fill="#8fc0c8" />
+      <circle cx="32" cy="18" r="4.5" fill="#efe6cc" />
+      <path d="M5 30h54v24a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#3f7a86" />
+      <path d="M10 34h44v16H10z" fill="#17171c" />
+      <path d="M15 38h16M15 42h9" stroke="#7d8fb0" strokeWidth="2.4" strokeLinecap="round" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
