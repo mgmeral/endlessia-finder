@@ -34,7 +34,8 @@ Endlessia'yı portre yönünde oynanan, bölüm tabanlı bir **mobil gizem macer
 ## 2.0 Kaldığımız yer (2026-12-24): OTUZ BÖLÜM, ÜÇ HİKÂYE BİTTİ
 
 - **Bölüm 1–30 bitti.** Üç hikâye tamam: ilk on kayıt (1–10), "Meridian'ı kim kurdu?" (11–20), "Işığı kim yakıyor?" (21–30). Işık bekçisiyle Bölüm 30'da tanışılır: değirmencinin torunu. Oyun 50 bölüm olacak; mimarın ve ışık bekçisinin adı Bölüm 50'de çıkar. Bölüm 31'in kapısı: "Elli birinci lamba kimde?" Bölüm listesi, bekçiler, mimar ve ışık bekçisi: `docs/mobile/04-GAME-DESIGN.md` §3.2 ve §3.3.
-- **Dallar:** Bölüm 1–25 `main`'de ve GitHub'da. Bölüm 26–30 bitti; yalnızca bu bilgisayarda, `bolum-26-30` dalında. Gönderilmedi.
+- **Dallar:** Bölüm 1–25 `main`'de. Bölüm 26–30 GitHub'da `bolum-26-30` dalında (2026-12-24'te gönderildi), **henüz `main`'e alınmadı**. Dal `main`'in doğrudan devamı; birleştirme düz ileri sarma olur.
+- **Son kontrol (2026-12-24):** `npm run check` geçti: 980 test + 1 todo, iki derleme.
 - **Mobil uygulama sunucusuz:** bölümler, ilerleme ve cevaplar cihazda. Web sürümünün sunucu kodu duruyor.
 - **Her oyun değişir:** başlangıç odası, gizli eşyanın yeri ve cevap (`chapter-NNN/variant.ts`). Varyant 0 tasarlanan oyundur.
 - **Yirmi yedi kilit paneli** (`src/mobile/chapter/locks/`): tuş takımı, vanalar, saat, yerler, ışık, ağırlıklar, harita, kordonlar, çanlar, camlar, harfler, makaslar, vitray, dişliler, adımlar, damgalar, maket, film, kartlar, havuzlar, arı dansı, labirent, aynalar, gölge, ölçü kapları, balon, huysuz lambalar.
@@ -210,8 +211,8 @@ Mimarın yüzü Bölüm 20'de, adı Bölüm 50'de ortaya çıkar.
 **Şimdi (2026-12-24):**
 1. Bölüm 4–30'u PO oynar; takıldığı yerler düzeltilir.
 2. Otuz bölümü telefonda denemek: dokunma, yazı boyu, hız.
-3. `bolum-26-30` dalını göndermek ve `main`'e almak (PO isteyince).
-4. Bölüm 31 ve sonrası: yeni ana soruyu, mekânları ve kilitleri PO seçer. Öneri: "Elli birinci lamba kimde?"
+3. `bolum-26-30` dalını `main`'e almak (PO isteyince).
+4. Bölüm 31 ve sonrası için PO'dan beklenen kararlar: (a) dördüncü hikâyenin sorusu, öneri "Elli birinci lamba kimde?"; (b) Bölüm 31–35'in mekânları ve kilitleri. Kararlar gelmeden 31'e başlanmaz.
 5. Kendi Cloudflare hesabımız ve `wrangler.toml` (yalnızca web sürümü yayına alınacaksa).
 
 **Eski liste (2026-12-05):**
