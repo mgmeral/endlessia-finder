@@ -18,6 +18,7 @@ import { PlacePanel } from './PlacePanel';
 import { PlatePanel } from './PlatePanel';
 import { PointsPanel } from './PointsPanel';
 import { PoolsPanel } from './PoolsPanel';
+import { PourPanel } from './PourPanel';
 import { RoomPanel } from './RoomPanel';
 import { ShadowPanel } from './ShadowPanel';
 import { StampPanel } from './StampPanel';
@@ -53,4 +54,5 @@ export const LOCKS: Record<LockVerb, { label: keyof MobileStrings; Panel: Compon
   maze: { label: 'turnHedges', Panel: MazePanel },
   mirrors: { label: 'turnMirrors', Panel: MirrorPanel },
   shadow: { label: 'castShadow', Panel: ShadowPanel },
+  pour: { label: 'measureSyrup', Panel: PourPanel },
 };

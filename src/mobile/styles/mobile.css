@@ -2136,6 +2136,59 @@ body {
   transition: transform 0.25s ease-out;
 }
 
+/* the pharmacist's counter: five syrups with a face, three glasses without a line */
+.m-pour-syrups {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.m-pour-syrups button,
+.m-pour button {
+  min-width: 0;
+  padding: 4px 0;
+  border: 2px solid #8a6a3a;
+  border-radius: 10px;
+  background: #fff2cc;
+  color: #2f2416;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-pour-syrups button[aria-pressed='true'],
+.m-pour button[aria-pressed='true'] {
+  background: #ffd98a;
+  box-shadow: 0 0 0 3px #2f2416;
+}
+.m-pour-syrups svg {
+  display: block;
+  width: 36px;
+  margin: 0 auto;
+}
+.m-pour {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.m-pour button {
+  font-size: 13px;
+}
+.m-pour button[aria-pressed='true'] svg {
+  transform: translateY(-4px);
+}
+.m-pour svg {
+  display: block;
+  max-width: 100%;
+  height: min(26vh, 170px);
+  margin: 0 auto;
+}
+.m-pour[data-open] {
+  filter: drop-shadow(0 0 10px #ffd98a);
+}
+.m-pour-syrup {
+  transition: transform 0.45s ease-in-out;
+}
+
 /* hints (04 §6) */
 .m-hints {
   list-style: none;
@@ -2440,7 +2493,8 @@ body {
   .m-hoist-stack,
   .m-maze-gate,
   .m-mirrors-glass,
-  .m-shadow-thing {
+  .m-shadow-thing,
+  .m-pour-syrup {
     transition: none;
   }
 }

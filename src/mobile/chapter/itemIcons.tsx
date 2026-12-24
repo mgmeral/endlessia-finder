@@ -307,6 +307,15 @@ const ITEMS: Record<string, ReactNode> = {
       <path d="M17 50V46" fill="none" stroke="#fff0b8" strokeWidth="3" />
     </g>
   ),
+  'item-reading-glasses': (
+    <g stroke={INK} strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M8 28C9 16 16 12 22 12M56 28C55 16 48 12 42 12" fill="none" strokeWidth="3" />
+      <circle cx="18" cy="38" r="12.4" fill="#d6f0f6" />
+      <circle cx="46" cy="38" r="12.4" fill="#d6f0f6" />
+      <path d="M30 35.6C31 32.6 33 32.6 34 35.6" fill="none" />
+      <path d="M12 38C12 34 14 32 17 31M40 38C40 34 42 32 45 31" fill="none" stroke="#ffffff" strokeWidth="2.6" />
+    </g>
+  ),
 };
 
 export function ItemIcon({ id, size = 56 }: { id: string; size?: number }) {
